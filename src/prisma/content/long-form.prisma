@@ -1,0 +1,10 @@
+// use prisma-8
+
+model LongForm {
+    contentId String @id
+    content ContentBase @relation(fields: [contentId], references: [id])
+
+    excerpt String?
+
+    @@map("long_form")
+}

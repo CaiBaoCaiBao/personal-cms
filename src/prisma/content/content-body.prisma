@@ -1,0 +1,11 @@
+// use prisma-8
+
+model ContentBody {
+    contentId String @id
+    content ContentBase @relation(fields: [contentId], references: [id])
+
+    htmlBody String
+    jsonBody Json
+
+    @@map("content_body")
+}

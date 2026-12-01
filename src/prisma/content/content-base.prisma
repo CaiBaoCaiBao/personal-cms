@@ -1,0 +1,24 @@
+// use prisma-8
+
+model ContentBase {
+    id String @id @onCreate(uuid(7))
+    title String
+    slug String @unique
+    type String
+    status String
+    body ContentBody?
+    publishedAt DateTime?
+    archivedAt DateTime?
+
+    createdAt DateTime           @default(now()) @onCreate(now())
+    updatedAt temporal.UpdatedAt
+    deletedAt DateTime?
+
+    // 内容类型
+    longForm LongForm?
+
+    @@map("content_base")
+}
+
+// type 作为内容模型标识符，在 zod 做枚举约束
+// status 作为内容状态标识符，在 zod 做枚举约束
