@@ -1,6 +1,6 @@
 import "server-only";
 import { FieldInputTypes } from "@/prisma/contract";
-import { db } from "@/prisma/db";
+import { db, Tx } from "@/prisma/db";
 import { mapPrismaError } from "@/lib/server";
 import { PaginationQuery } from "@/type/globals.type";
 import {
@@ -32,18 +32,18 @@ export type ContentBaseQueryOne =
 
 
 export class ContentBaseDao {
-    static async insert(data: ContentBaseInput): Promise<string> {
+    static async insert(data: ContentBaseInput, orm: Tx["orm"] = db.orm): Promise<string> {
         try {
-            const contentBase = await db.orm.public.ContentBase.create(data);
+            const contentBase = await orm.public.ContentBase.create(data);
             return contentBase.id;
         } catch (e) {
             throw mapPrismaError(e, "CONTENT");
         }
     };
 
-    static async update(id: string, data: Partial<ContentBaseInput>): Promise<void> {
+    static async update(id: string, data: Partial<ContentBaseInput>, orm: Tx["orm"] = db.orm): Promise<void> {
         try {
-            await db.orm.public.ContentBase
+            await orm.public.ContentBase
                 .where({ id })
                 .update(data);
         } catch (e) {
@@ -51,9 +51,9 @@ export class ContentBaseDao {
         }
     };
 
-    static async logicDelete(id: string): Promise<void> {
+    static async logicDelete(id: string, orm: Tx["orm"] = db.orm): Promise<void> {
         try {
-            await db.orm.public.ContentBase
+            await orm.public.ContentBase
                 .where({ id })
                 .update({ deletedAt: new Date() });
         } catch (e) {
@@ -61,9 +61,9 @@ export class ContentBaseDao {
         }
     };
 
-    static async remove(id: string): Promise<void> {
+    static async remove(id: string, orm: Tx["orm"] = db.orm): Promise<void> {
         try {
-            await db.orm.public.ContentBase
+            await orm.public.ContentBase
                 .where({ id })
                 .delete();
         } catch (e) {
