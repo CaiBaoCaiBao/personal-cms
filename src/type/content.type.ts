@@ -15,3 +15,13 @@ export const contentBaseFields = contentBaseColumns(
 );
 export type ContentBaseListRow = Row<ContentBaseOutput, typeof contentBaseListFields>;
 export type ContentBaseRow = Row<ContentBaseOutput, typeof contentBaseFields>;
+
+// ===========================================================================
+// ========================= ContentBody =====================================
+// ===========================================================================
+type ContentBodyOutput = FieldOutputTypes["public"]["ContentBody"];
+const contentBodyColumns = columns<ContentBodyOutput>();
+export const contentBodyFields = contentBodyColumns(
+    "contentId", "htmlBody", "jsonBody"
+);
+export type ContentBodyRow = Row<ContentBodyOutput, typeof contentBodyFields>;
