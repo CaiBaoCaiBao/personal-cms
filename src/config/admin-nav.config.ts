@@ -23,7 +23,7 @@ export type NavGroupConfig = {
     icon?: LucideIcon;
     href?: string;
     match: Exclude<MatchModule, "contain">;
-    children:NavItemConfig[]
+    children: NavItemConfig[]
 }
 
 export type AppNavConfig = NavItemConfig | NavGroupConfig;
@@ -52,7 +52,7 @@ export const adminNavConfig: AppNavConfig[] = [
                 label: "Long Form",
                 icon: Book,
                 href: "/admin/content/long-form",
-                match: "exact",
+                match: "prefix",
             },
         ],
     },
