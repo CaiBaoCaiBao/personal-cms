@@ -2,8 +2,10 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { serverEnvConfig } from "@/config/server-env.config";
 import { clientEnvConfig } from "@/config/client-env.config";
-import "../style/globals.css";
 import { StrictMode } from "react";
+import Provider from "./provider";
+
+import "../style/globals.css";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -30,7 +32,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full flex flex-col">
         <StrictMode>
-          {children}
+          <Provider>
+            {children}
+          </Provider>
         </StrictMode>
       </body>
     </html>
