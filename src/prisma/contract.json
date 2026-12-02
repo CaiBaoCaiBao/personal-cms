@@ -199,7 +199,7 @@
               "jsonBody": {
                 "nullable": false,
                 "type": {
-                  "codecId": "pg/json@1",
+                  "codecId": "pg/jsonb@1",
                   "kind": "scalar"
                 }
               }
@@ -395,8 +395,8 @@
                   "nullable": false
                 },
                 "jsonBody": {
-                  "codecId": "pg/json@1",
-                  "dataType": "pg/json",
+                  "codecId": "pg/jsonb@1",
+                  "dataType": "pg/jsonb",
                   "nullable": false
                 }
               },
@@ -477,7 +477,7 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "0500ae8fc3f504769839d8b3fc43a9704c2ebe8e8fca7f1329fd31898cc70869"
+    "storageHash": "4276d7af560c6dc90d753c68c6e3c4da31722e70c7d100c9e42d47afca5a582f"
   },
   "execution": {
     "executionHash": "2f5ef6ac15a75aee86fc56ce1ef694d46f1a5208141d1eca2bb769fe45f33684",

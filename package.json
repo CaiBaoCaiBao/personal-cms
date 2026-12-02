@@ -12,6 +12,9 @@
   "dependencies": {
     "@prisma/orm-family-sql": "8.0.0-rc.25",
     "@prisma/orm-postgres": "8.0.0-rc.25",
+    "@tiptap/pm": "^3.35.1",
+    "@tiptap/react": "^3.35.1",
+    "@tiptap/starter-kit": "^3.35.1",
     "dotenv": "^18.0.10",
     "next": "16.4.6",
     "pg": "^8.23.1",

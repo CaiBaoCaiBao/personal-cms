@@ -5,7 +5,7 @@ model ContentBody {
     content ContentBase @relation(fields: [contentId], references: [id])
 
     htmlBody String
-    jsonBody Json
+    jsonBody Jsonb
 
     @@map("content_body")
 }

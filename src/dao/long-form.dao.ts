@@ -2,6 +2,7 @@ import "server-only";
 import { FieldInputTypes } from "@/prisma/contract";
 import { db, Tx } from "@/prisma/db";
 import { mapPrismaError } from "@/lib/server";
+import { longFormFields, LongFormRow } from "@/type/content.type";
 
 type LongFormFields = FieldInputTypes["public"]["LongForm"];
 export type LongFormInput = Pick<
@@ -34,10 +35,11 @@ export class LongFormDao {
         }
     };
 
-    static async queryOne(contentId: string){
+    static async queryOne(contentId: string): Promise<LongFormRow | null> {
         try {
             return await db.orm.public.LongForm
                 .whereUnique({ contentId })
+                .select(...longFormFields)
                 .first();
         } catch (e) {
             throw mapPrismaError(e, "CONTENT");

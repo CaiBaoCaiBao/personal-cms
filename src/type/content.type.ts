@@ -25,3 +25,13 @@ export const contentBodyFields = contentBodyColumns(
     "contentId", "htmlBody", "jsonBody"
 );
 export type ContentBodyRow = Row<ContentBodyOutput, typeof contentBodyFields>;
+
+// ===========================================================================
+// ========================= LongForm =====================================
+// ===========================================================================
+type LongFormOutput = FieldOutputTypes["public"]["LongForm"];
+const longFormColumns = columns<LongFormOutput>();
+export const longFormFields = longFormColumns(
+    "contentId", "excerpt"
+);
+export type LongFormRow = Row<LongFormOutput, typeof longFormFields>;
