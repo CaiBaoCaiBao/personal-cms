@@ -10,7 +10,6 @@ import {
     contentBaseFields
 } from "@/type/content.type";
 import { orderByField } from "@prisma/orm-postgres/orm-client";
-import { and } from "@prisma/orm-postgres/orm-client";
 
 type ContentBaseFields = FieldInputTypes["public"]["ContentBase"];
 
@@ -104,16 +103,6 @@ export class ContentBaseDao {
             query = query.orderBy(orderByRule);
         }
         try {
-            await db.orm.public.ContentBase
-                .where((base) => and(
-                    data.title ? base.title.ilike(`%${data.title}%`) : base.title.isNotNull(),
-                    data.createdFrom ? base.createdAt.gte(new Date(data.createdFrom)) : base.createdAt.isNotNull(),
-                    data.createdTo ? base.createdAt.lte(new Date(data.createdTo)) : base.createdAt.isNotNull(),
-                    base.deletedAt.isNull(),
-                ))
-                .orderBy((base) => base.publishedAt.desc())
-                .all();
-
             const list = await query.select(...contentBaseListFields).all();
             const { total } = await filtered.aggregate((agg) => ({ total: agg.count() }));
             return { list, total };
