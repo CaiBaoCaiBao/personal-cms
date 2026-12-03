@@ -39,7 +39,9 @@ export default function Provider({ children }: { children: React.ReactNode }) {
     return (
         <ActionsContext.Provider value={actions}>
             <StateContext.Provider value={state}>
-                {children}
+                <div className="flex min-h-full flex-1 flex-col py-4 px-2 sm:px-4">
+                    {children}
+                </div>
             </StateContext.Provider>
         </ActionsContext.Provider>
     )

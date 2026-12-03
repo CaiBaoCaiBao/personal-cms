@@ -6,7 +6,7 @@ interface Props {
 
 export default function Provider({ children }: Props) {
     return (
-        <SidebarProvider>
+        <SidebarProvider className="h-svh overflow-hidden">
             {children}
         </SidebarProvider>
     )

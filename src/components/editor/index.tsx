@@ -8,12 +8,16 @@ import {
     useEditor
 } from "@tiptap/react";
 import { cn } from "@/lib";
+import style from "./style.module.css";
 
 interface Props {
     editable?: boolean;
     content?: Content;
     children?: React.ReactNode;
+    /** 外壳容器 class（高度、布局应加在这里） */
     className?: string;
+    /** 可编辑区 ProseMirror class */
+    contentClassName?: string;
     onUpdate?: (html: string, json: Record<string, any>) => void;
 }
 
@@ -23,6 +27,7 @@ function EditorRoot(props: Props) {
         editable = true,
         content = "<p></p>",
         className,
+        contentClassName,
         onUpdate
     } = props;
     const editor = useEditor({
@@ -34,9 +39,10 @@ function EditorRoot(props: Props) {
             attributes: {
                 role: "textbox",
                 class: cn(
+                    style.tiptap,
                     "focus-visible:outline-none",
                     "focus-visible:ring-0",
-                    className
+                    contentClassName
                 ),
             }
         },
@@ -50,7 +56,7 @@ function EditorRoot(props: Props) {
 
     return (
         <Tiptap editor={editor}>
-            <div className="flex h-full min-h-0 flex-1 flex-col">
+            <div className={cn("flex min-h-full flex-1 flex-col", className)}>
                 {children}
             </div>
         </Tiptap>
@@ -58,11 +64,12 @@ function EditorRoot(props: Props) {
 }
 
 function EditorBody(props: React.ComponentProps<typeof TiptapContent>) {
-    return (<TiptapContent
-        {...props}
-        className={cn(props.className)}
-    />)
-
+    return (
+        <TiptapContent
+            {...props}
+            className={cn("min-h-0 flex-1", props.className)}
+        />
+    )
 }
 
 export const Editor = {

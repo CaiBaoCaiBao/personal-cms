@@ -89,7 +89,7 @@ export function AppHeaderFrame({ className, children }: AppHeaderFrameProps) {
             <HeaderStateContext.Provider value={state}>
                 <div className={cn("grid min-h-0 flex-1 grid-rows-[auto_minmax(0,1fr)] overflow-hidden", className)}>
                     <div ref={setHost} />
-                    <div className="min-h-0 overflow-auto">
+                    <div className="flex min-h-0 flex-col overflow-auto">
                         {children}
                     </div>
                 </div>
