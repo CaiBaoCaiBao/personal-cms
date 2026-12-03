@@ -22,3 +22,5 @@ export const constBodySchema = z.object({
     htmlBody: z.string().min(1, "HTML内容不能为空"),
     jsonBody: tipTapNodeSchema,
 });
+
+export type JsonBody = z.input<typeof tipTapNodeSchema>;
