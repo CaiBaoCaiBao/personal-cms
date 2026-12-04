@@ -60,6 +60,13 @@ function ScopedFloatingMenu({
             editor={editor}
             pluginKey={pluginKey}
             shouldShow={shouldShow}
+            options={{
+                placement: "top-start",
+                offset: 8,
+                flip: {
+                    fallbackPlacements: ["bottom-start"],
+                },
+            }}
             data-slot="editor-floating-menu"
             data-scope={scope}
             data-not-typeset=""

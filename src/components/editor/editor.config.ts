@@ -7,6 +7,8 @@ import {
     Heading1,
     Heading2,
     Heading3,
+    Code,
+    Quote,
     ImagePlus,
 } from "lucide-react";
 
@@ -63,13 +65,25 @@ export const editorMenuConfig: EditorConfig[] = [
                 label: "Bold",
                 icon: Bold,
                 scope: ["fixed", "paragraph-floating", "paragraph-bubble", "heading-bubble"],
-            }
+            },
+            {
+                id: "code",
+                label: "Code",
+                icon: Code,
+                scope: ["fixed", "paragraph-floating", "paragraph-bubble", "heading-bubble"],
+            },
         ]
     },
     {
         id: "block",
         group: "block",
         children: [
+            {
+                id: "quote",
+                label: "Quote",
+                icon: Quote,
+                scope: ["fixed", "paragraph-floating", "paragraph-bubble", "heading-bubble"],
+            },
             {
                 id: "heading",
                 label: "Heading",
