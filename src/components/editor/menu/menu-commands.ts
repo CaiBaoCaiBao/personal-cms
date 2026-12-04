@@ -1,4 +1,5 @@
 import type { Editor } from "@tiptap/react";
+import { HIGHLIGHT_COLORS } from "../constant";
 
 export type MenuCommand = {
     run: (editor: Editor) => void;
@@ -25,15 +26,35 @@ export const menuCommands: Record<string, MenuCommand> = {
         isActive: (e) => e.isActive("italic"),
         isDisabled: (e) => !e.can().toggleItalic(),
     },
-    highlight: {
-        run: (e) => e.chain().focus().toggleHighlight({ color: "yellow" }).run(),
-        isActive: (e) => e.isActive("highlight", { color: "yellow" }),
-        isDisabled: (e) => !e.can().toggleHighlight(),
-    },
+    ...Object.fromEntries(
+        HIGHLIGHT_COLORS.map(({ id, color }) => [
+            id,
+            {
+                run: (e: Editor) => e.chain().focus().toggleHighlight({ color }).run(),
+                isActive: (e: Editor) => e.isActive("highlight", { color }),
+                isDisabled: (e: Editor) => !e.can().toggleHighlight(),
+            } satisfies MenuCommand,
+        ]),
+    ),
     code: {
         run: (e) => e.chain().focus().toggleCode().run(),
         isActive: (e) => e.isActive("code"),
         isDisabled: (e) => !e.can().toggleCode(),
+    },
+    underline: {
+        run: (e) => e.chain().focus().toggleUnderline().run(),
+        isActive: (e) => e.isActive("underline"),
+        isDisabled: (e) => !e.can().toggleUnderline(),
+    },
+    superscript: {
+        run: (e) => e.chain().focus().unsetSubscript().toggleSuperscript().run(),
+        isActive: (e) => e.isActive("superscript"),
+        isDisabled: (e) => !e.isActive("subscript") && !e.can().toggleSuperscript(),
+    },
+    subscript: {
+        run: (e) => e.chain().focus().unsetSuperscript().toggleSubscript().run(),
+        isActive: (e) => e.isActive("subscript"),
+        isDisabled: (e) => !e.isActive("superscript") && !e.can().toggleSubscript(),
     },
     quote: {
         run: (e) => e.chain().focus().toggleBlockquote().run(),

@@ -31,7 +31,7 @@ export function MenuBtn({ item, command, editor }: Props) {
                 render={<Button
                     size="icon-xs"
                     onClick={() => command.run(editor)}
-                    variant={isActive ? "default" : "outline"}
+                    variant={isActive ? "secondary" : "outline"}
                     disabled={isDisabled}
                     aria-label={item.label}
                 >

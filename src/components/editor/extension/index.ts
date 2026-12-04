@@ -5,8 +5,33 @@ import Typography from '@tiptap/extension-typography';
 import FindAndReplace from '@tiptap/extension-find-and-replace';
 import { getHierarchicalIndexes, TableOfContents } from '@tiptap/extension-table-of-contents';
 import Highlight from '@tiptap/extension-highlight';
+import { Code } from '@tiptap/extension-code';
+import Superscript from '@tiptap/extension-superscript';
+import Subscript from '@tiptap/extension-subscript';
 
 import { TocItem } from "../type";
+
+const InlineCode = Code.extend({
+    excludes: "bold italic strike underline link code superscript subscript",
+});
+
+const SuperscriptMark = Superscript.extend({
+    excludes: "subscript",
+    addKeyboardShortcuts() {
+        return {
+            "Mod-.": () => this.editor.chain().focus().unsetSubscript().toggleSuperscript().run(),
+        };
+    },
+});
+
+const SubscriptMark = Subscript.extend({
+    excludes: "superscript",
+    addKeyboardShortcuts() {
+        return {
+            "Mod-,": () => this.editor.chain().focus().unsetSuperscript().toggleSubscript().run(),
+        };
+    },
+});
 interface Props {
     placeholder?: string;
     setToc?: (toc: TocItem[]) => void;
@@ -20,10 +45,12 @@ export const editorExtensions = (props: Props): Extensions => {
 
     return [
         StarterKit.configure({
+            code: false,
             heading: {
                 levels: [1, 2, 3],
             },
         }),
+        InlineCode,
         // 占位符
         Placeholder.configure({
             placeholder: ({ node }) => {
@@ -61,6 +88,9 @@ export const editorExtensions = (props: Props): Extensions => {
                     }))
                 );
             }
-        })
+        }),
+        // 上下标
+        SuperscriptMark,
+        SubscriptMark,
     ]
 }

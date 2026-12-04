@@ -13,7 +13,21 @@ import {
 } from "@tiptap/react";
 import { Button } from "@/components/ui/button";
 import { ChevronDown } from "lucide-react";
+import { cn } from "cn";
 import { menuCommands } from "./menu-commands";
+
+function ColorSwatch({ color, active }: { color: string; active?: boolean }) {
+    return (
+        <span
+            aria-hidden
+            className={cn(
+                "size-3 shrink-0 rounded-[3px] ring-1 ring-foreground/25",
+                active && "ring-2 ring-foreground",
+            )}
+            style={{ backgroundColor: color }}
+        />
+    );
+}
 
 interface Props {
     item: MenuDropdownOptions;
@@ -39,9 +53,13 @@ export function MenuDropdown({ item, editor }: Props) {
                     <Button
                         aria-label={triggerLabel}
                         size="xs"
-                        variant={isActive ? "default" : "outline"}
+                        variant={isActive ? "secondary" : "outline"}
                     >
-                        <TriggerIcon />
+                        {activeOption?.color ? (
+                            <ColorSwatch color={activeOption.color} active />
+                        ) : (
+                            <TriggerIcon />
+                        )}
                         <ChevronDown />
                         <span className="sr-only">{triggerLabel}</span>
                     </Button>
@@ -59,9 +77,13 @@ export function MenuDropdown({ item, editor }: Props) {
                             key={option.id}
                             disabled={command.isDisabled?.(editor)}
                             onClick={() => command.run(editor)}
-                            className={active ? "bg-accent" : undefined}
+                            className={active ? "secondary" : undefined}
                         >
-                            <OptionIcon />
+                            {option.color ? (
+                                <ColorSwatch color={option.color} active={active} />
+                            ) : OptionIcon ? (
+                                <OptionIcon />
+                            ) : null}
                             {option.label}
                         </DropdownMenuItem>
                     );

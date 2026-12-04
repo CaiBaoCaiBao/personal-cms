@@ -1,3 +1,4 @@
+import { HIGHLIGHT_COLORS } from "./constant";
 import {
     type LucideIcon,
     Undo,
@@ -12,6 +13,9 @@ import {
     Italic,
     Highlighter,
     ImagePlus,
+    Underline,
+    Superscript,
+    Subscript,
 } from "lucide-react";
 
 export type BubbleMenuScope = "paragraph-bubble" | "heading-bubble";
@@ -30,7 +34,8 @@ type MenuBtnOptions = {
 export type MenuItem = {
     id: string;
     label: string;
-    icon: LucideIcon;
+    icon?: LucideIcon;
+    color?: string;
 }
 
 type EditorConfig = {
@@ -75,9 +80,21 @@ export const editorMenuConfig: EditorConfig[] = [
                 scope: ["fixed", "paragraph-floating", "paragraph-bubble", "heading-bubble"],
             },
             {
-                id: "highlight",
-                label: "Highlight",
-                icon: Highlighter,
+                id: "underline",
+                label: "Underline",
+                icon: Underline,
+                scope: ["fixed", "paragraph-floating", "paragraph-bubble", "heading-bubble"],
+            },
+            {
+                id: "superscript",
+                label: "Superscript",
+                icon: Superscript,
+                scope: ["fixed", "paragraph-floating", "paragraph-bubble", "heading-bubble"],
+            },
+            {
+                id: "subscript",
+                label: "Subscript",
+                icon: Subscript,
                 scope: ["fixed", "paragraph-floating", "paragraph-bubble", "heading-bubble"],
             },
             {
@@ -85,6 +102,17 @@ export const editorMenuConfig: EditorConfig[] = [
                 label: "Code",
                 icon: Code,
                 scope: ["fixed", "paragraph-floating", "paragraph-bubble", "heading-bubble"],
+            },
+            {
+                id: "highlight",
+                label: "Highlight",
+                icon: Highlighter,
+                scope: ["fixed", "paragraph-floating", "paragraph-bubble", "heading-bubble"],
+                items: HIGHLIGHT_COLORS.map(({ id, label, color }) => ({
+                    id,
+                    label,
+                    color,
+                })),
             },
         ]
     },

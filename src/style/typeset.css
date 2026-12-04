@@ -282,6 +282,12 @@
         border-radius: min(calc(var(--radius, 0.5em) * 0.6), 0.35em);
         padding: 0.125em 0.3em;
       }
+      /* Highlight supplies the color; don't paint the code chip over it. */
+      &:where(:not(pre) > code:has(mark)),
+      &:where(mark > code) {
+        background-color: transparent;
+        padding: 0;
+      }
   
       /* Code blocks. */
       &:where(pre) {

@@ -6,11 +6,18 @@ export type MenuBtnOptions = {
     icon: LucideIcon;
 }
 
+export type MenuDropdownItem = {
+    id: string;
+    label: string;
+    icon?: LucideIcon;
+    color?: string;
+}
+
 export type MenuDropdownOptions = {
     id: string;
     label: string;
     icon: LucideIcon;
-    items: MenuBtnOptions[];
+    items: MenuDropdownItem[];
 }
 
 export type TocItem = {
