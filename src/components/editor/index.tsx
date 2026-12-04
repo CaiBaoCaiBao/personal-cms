@@ -9,6 +9,7 @@ import {
 } from "@tiptap/react";
 import { cn } from "@/lib";
 import style from "./style.module.css";
+import { useRef } from "react";
 
 interface Props {
     editable?: boolean;
@@ -19,6 +20,7 @@ interface Props {
     /** 可编辑区 ProseMirror class */
     contentClassName?: string;
     onUpdate?: (html: string, json: Record<string, any>) => void;
+    onOpenFind?: () => void;
 }
 
 function EditorRoot(props: Props) {
@@ -28,10 +30,15 @@ function EditorRoot(props: Props) {
         content = "<p></p>",
         className,
         contentClassName,
-        onUpdate
+        onUpdate,
+        onOpenFind
     } = props;
+    const onOpenFindRef = useRef(onOpenFind);
+    onOpenFindRef.current = onOpenFind;
     const editor = useEditor({
-        extensions: editorExtensions({}),
+        extensions: editorExtensions({
+            placeholder: "Please enter content..."
+        }),
         editable,
         immediatelyRender: false,
         content,
@@ -44,6 +51,14 @@ function EditorRoot(props: Props) {
                     "focus-visible:ring-0",
                     contentClassName
                 ),
+            },
+            handleKeyDown(_, event) {
+                if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "f") {
+                    event.preventDefault();
+                    onOpenFindRef.current?.();
+                    return true;
+                }
+                return false;
             }
         },
         onUpdate: ({ editor }) => {
@@ -56,7 +71,7 @@ function EditorRoot(props: Props) {
 
     return (
         <Tiptap editor={editor}>
-            <div className={cn("flex min-h-full flex-1 flex-col", className)}>
+            <div className={cn("flex min-h-full flex-1 flex-col typeset typeset-article", className)}>
                 {children}
             </div>
         </Tiptap>

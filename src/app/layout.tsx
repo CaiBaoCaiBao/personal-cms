@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Roboto, Merriweather, Oxanium } from "next/font/google";
 import { serverEnvConfig } from "@/config/server-env.config";
 import { clientEnvConfig } from "@/config/client-env.config";
 import { StrictMode } from "react";
@@ -7,15 +7,20 @@ import Provider from "./provider";
 
 import "../style/globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const roboto = Roboto({
   subsets: ["latin"],
-});
+  variable: "--font-roboto",
+})
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const merriweather = Merriweather({
   subsets: ["latin"],
-});
+  variable: "--font-merriweather",
+})
+
+const oxanium = Oxanium({
+  subsets: ["latin"],
+  variable: "--font-oxanium",
+})
 
 const appTitle = `${clientEnvConfig.app.name}${serverEnvConfig.node.isPro ? "" : " - " + serverEnvConfig.node.env}`;
 
@@ -28,7 +33,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${roboto.variable} ${merriweather.variable} ${oxanium.variable} h-full antialiased`}
       suppressHydrationWarning
     >
       <body className="min-h-full flex flex-col">
