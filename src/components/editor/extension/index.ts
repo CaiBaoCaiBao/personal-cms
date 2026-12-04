@@ -4,6 +4,8 @@ import { Placeholder } from '@tiptap/extensions';
 import Typography from '@tiptap/extension-typography';
 import FindAndReplace from '@tiptap/extension-find-and-replace';
 import { getHierarchicalIndexes, TableOfContents } from '@tiptap/extension-table-of-contents';
+import Highlight from '@tiptap/extension-highlight';
+
 import { TocItem } from "../type";
 interface Props {
     placeholder?: string;
@@ -32,6 +34,10 @@ export const editorExtensions = (props: Props): Extensions => {
             },
             showOnlyWhenEditable: true,
             dataAttribute: "placeholder",
+        }),
+        // 高亮
+        Highlight.configure({
+            multicolor: true,
         }),
         // 排版
         Typography,

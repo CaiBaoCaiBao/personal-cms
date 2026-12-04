@@ -20,6 +20,16 @@ export const menuCommands: Record<string, MenuCommand> = {
         isActive: (e) => e.isActive("bold"),
         isDisabled: (e) => !e.can().toggleBold(),
     },
+    italic: {
+        run: (e) => e.chain().focus().toggleItalic().run(),
+        isActive: (e) => e.isActive("italic"),
+        isDisabled: (e) => !e.can().toggleItalic(),
+    },
+    highlight: {
+        run: (e) => e.chain().focus().toggleHighlight({ color: "yellow" }).run(),
+        isActive: (e) => e.isActive("highlight", { color: "yellow" }),
+        isDisabled: (e) => !e.can().toggleHighlight(),
+    },
     code: {
         run: (e) => e.chain().focus().toggleCode().run(),
         isActive: (e) => e.isActive("code"),

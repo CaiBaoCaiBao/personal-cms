@@ -8,7 +8,7 @@ import {
     useEditor
 } from "@tiptap/react";
 import { cn } from "@/lib";
-import style from "./style.module.css";
+import "./style.css";
 import { useRef } from "react";
 import { TocItem } from "./type";
 
@@ -50,7 +50,6 @@ function EditorRoot(props: Props) {
             attributes: {
                 role: "textbox",
                 class: cn(
-                    style.tiptap,
                     "focus-visible:outline-none",
                     "focus-visible:ring-0",
                     contentClassName

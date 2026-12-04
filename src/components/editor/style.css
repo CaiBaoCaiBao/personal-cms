@@ -2,7 +2,7 @@
     text-indent: 2em;
 }
 
-.tiptap :global(.find-and-replace-result-current) {
+.tiptap .find-and-replace-result-current {
     scroll-margin-top: 5.5rem;
     scroll-margin-bottom: 1.5rem;
 }

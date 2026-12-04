@@ -9,6 +9,8 @@ import {
     Heading3,
     Code,
     Quote,
+    Italic,
+    Highlighter,
     ImagePlus,
 } from "lucide-react";
 
@@ -64,6 +66,18 @@ export const editorMenuConfig: EditorConfig[] = [
                 id: "bold",
                 label: "Bold",
                 icon: Bold,
+                scope: ["fixed", "paragraph-floating", "paragraph-bubble", "heading-bubble"],
+            },
+            {
+                id: "italic",
+                label: "Italic",
+                icon: Italic,
+                scope: ["fixed", "paragraph-floating", "paragraph-bubble", "heading-bubble"],
+            },
+            {
+                id: "highlight",
+                label: "Highlight",
+                icon: Highlighter,
                 scope: ["fixed", "paragraph-floating", "paragraph-bubble", "heading-bubble"],
             },
             {
