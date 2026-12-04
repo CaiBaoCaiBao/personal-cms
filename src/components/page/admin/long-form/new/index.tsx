@@ -31,6 +31,8 @@ export function NewLongForm() {
                     focusRequest={findRequest}
                     onVisibleChange={setFindVisible}
                 />
+                <EditorMenuBar.FloatingMenus />
+                <EditorMenuBar.BubbleMenus />
                 <Editor.Body />
             </Editor.Root>
         </>

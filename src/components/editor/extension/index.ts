@@ -36,5 +36,6 @@ export const editorExtensions = (props: Props): Extensions => {
         FindAndReplace.configure({
             injectCSS: true,
         }),
+        // 浮动菜单
     ]
 }

@@ -8,7 +8,10 @@ import {
     ImagePlus,
 } from "lucide-react";
 
-type MenuItemScope = "fixed" | "bubble" | "floating";
+export type BubbleMenuScope = "paragraph-bubble" | "heading-bubble";
+export type FloatingMenuScope = "global-floating" | "paragraph-floating" | "heading-floating";
+
+type MenuItemScope = "fixed" | BubbleMenuScope | FloatingMenuScope;
 
 type MenuBtnOptions = {
     id: string;
@@ -57,7 +60,7 @@ export const editorMenuConfig: EditorConfig[] = [
                 id: "bold",
                 label: "Bold",
                 icon: Bold,
-                scope: ["fixed", "floating", "bubble"],
+                scope: ["fixed", "paragraph-floating", "paragraph-bubble", "heading-bubble"],
             }
         ]
     },
@@ -69,7 +72,7 @@ export const editorMenuConfig: EditorConfig[] = [
                 id: "heading",
                 label: "Heading",
                 icon: Heading,
-                scope: ["fixed", "floating", "bubble"],
+                scope: ["fixed", "paragraph-floating", "heading-floating", "paragraph-bubble", "heading-bubble"],
                 items: [
                     {
                         id: "heading-1",
