@@ -1,40 +1,51 @@
 "use client";
 
 import { Editor } from "@/components/editor";
-import { useCallback } from "react";
-import { useNewLongFormActions } from "./context";
+import { useCallback, useState } from "react";
+import { useNewLongFormActions, useNewLongFormState } from "./context";
 import { EditorMenuBar } from "@/components/editor/menu";
 import { Textarea } from "@/components/ui/textarea";
 import { FindAndReplaceControls } from "@/components/find-and-replace";
-import { useState } from "react";
+import { ToC } from "@/components/toc";
+import { TocItem } from "@/components/editor/type";
 
 export function NewLongForm() {
-    const { setContent } = useNewLongFormActions();
+    const { tocOpen } = useNewLongFormState();
+    const { setContent, setTocOpen } = useNewLongFormActions();
     const onUpdate = useCallback((html: string, json: Record<string, any> | null) => {
         setContent(html, json);
     }, [setContent]);
     const [findVisible, setFindVisible] = useState(false);
     const [findRequest, setFindRequest] = useState(0);
+    const [toc, setToc] = useState<TocItem[]>([]);
+
     return (
-        <>
-            <Textarea placeholder="" />
-            <Editor.Root
-                onOpenFind={() => {
-                    setFindVisible(true);
-                    setFindRequest((n) => n + 1);
-                }}
-                onUpdate={onUpdate}
-                contentClassName="flex min-h-full flex-1 flex-col"
-            >
-                <FindAndReplaceControls
-                    visible={findVisible}
-                    focusRequest={findRequest}
-                    onVisibleChange={setFindVisible}
-                />
-                <EditorMenuBar.FloatingMenus />
-                <EditorMenuBar.BubbleMenus />
-                <Editor.Body />
-            </Editor.Root>
-        </>
-    )
+        <div className="flex min-h-0 flex-1">
+            <ToC toc={toc} open={tocOpen} onOpenChange={setTocOpen} />
+
+            <div className="min-h-0 min-w-0 flex-1 overflow-y-auto pl-4">
+                <div className="flex min-h-full flex-col gap-3">
+                    <Textarea placeholder="Title" />
+                    <Editor.Root
+                        className="min-h-0 flex-1"
+                        onOpenFind={() => {
+                            setFindVisible(true);
+                            setFindRequest((n) => n + 1);
+                        }}
+                        setToc={setToc}
+                        onUpdate={onUpdate}
+                    >
+                        <FindAndReplaceControls
+                            visible={findVisible}
+                            focusRequest={findRequest}
+                            onVisibleChange={setFindVisible}
+                        />
+                        <EditorMenuBar.FloatingMenus />
+                        <EditorMenuBar.BubbleMenus />
+                        <Editor.Body />
+                    </Editor.Root>
+                </div>
+            </div>
+        </div>
+    );
 }

@@ -12,3 +12,13 @@ export type MenuDropdownOptions = {
     icon: LucideIcon;
     items: MenuBtnOptions[];
 }
+
+export type TocItem = {
+    id: string;
+    textContent: string;
+    level: number;
+    itemIndex: number;
+    isActive: boolean;
+    isScrolledOver: boolean;
+    pos: number;
+}

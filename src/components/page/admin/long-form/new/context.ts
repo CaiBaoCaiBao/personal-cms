@@ -8,12 +8,15 @@ export type ContentSnapshot = {
 
 export type NewLongFormContextState = {
     contentStatus: ContentStatus;
+    tocOpen: boolean;
 };
 
 export type NewLongFormContextActions = {
     setContentStatus: (status: ContentStatus) => void;
     setContent: (html: string, json: Record<string, any> | null) => void;
     getContent: () => ContentSnapshot;
+    setTocOpen: (open: boolean) => void;
+    toggleToc: () => void;
 }
 
 /** @description 创建 NewLongForm 页面的状态上下文对象 */

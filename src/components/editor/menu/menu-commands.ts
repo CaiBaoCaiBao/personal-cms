@@ -24,6 +24,14 @@ export const menuCommands: Record<string, MenuCommand> = {
         run: (e) => e.chain().focus().toggleHeading({ level: 1 }).run(),
         isActive: (e) => e.isActive("heading", { level: 1 }),
     },
+    "heading-2": {
+        run: (e) => e.chain().focus().toggleHeading({ level: 2 }).run(),
+        isActive: (e) => e.isActive("heading", { level: 2 }),
+    },
+    "heading-3": {
+        run: (e) => e.chain().focus().toggleHeading({ level: 3 }).run(),
+        isActive: (e) => e.isActive("heading", { level: 3 }),
+    },
     // image: {
     //     run: (e) => e.chain().focus().insertImageUpload().run(),
     //     isActive: (e) => e.isActive("imageUpload"),

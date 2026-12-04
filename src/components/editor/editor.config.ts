@@ -5,6 +5,8 @@ import {
     Bold,
     Heading,
     Heading1,
+    Heading2,
+    Heading3,
     ImagePlus,
 } from "lucide-react";
 
@@ -78,6 +80,16 @@ export const editorMenuConfig: EditorConfig[] = [
                         id: "heading-1",
                         label: "Heading 1",
                         icon: Heading1,
+                    },
+                    {
+                        id: "heading-2",
+                        label: "Heading 2",
+                        icon: Heading2,
+                    },
+                    {
+                        id: "heading-3",
+                        label: "Heading 3",
+                        icon: Heading3,
                     }
                 ]
             }

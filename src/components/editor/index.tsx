@@ -10,6 +10,7 @@ import {
 import { cn } from "@/lib";
 import style from "./style.module.css";
 import { useRef } from "react";
+import { TocItem } from "./type";
 
 interface Props {
     editable?: boolean;
@@ -21,6 +22,7 @@ interface Props {
     contentClassName?: string;
     onUpdate?: (html: string, json: Record<string, any>) => void;
     onOpenFind?: () => void;
+    setToc?: (toc: TocItem[]) => void;
 }
 
 function EditorRoot(props: Props) {
@@ -31,13 +33,15 @@ function EditorRoot(props: Props) {
         className,
         contentClassName,
         onUpdate,
-        onOpenFind
+        onOpenFind,
+        setToc
     } = props;
     const onOpenFindRef = useRef(onOpenFind);
     onOpenFindRef.current = onOpenFind;
     const editor = useEditor({
         extensions: editorExtensions({
-            placeholder: "Please enter content..."
+            placeholder: "Please enter content...",
+            setToc
         }),
         editable,
         immediatelyRender: false,
