@@ -42,7 +42,7 @@ export function MenuDropdown({ item, editor }: Props) {
                 ?.id ?? null,
     });
     const activeOption = item.items.find((option) => option.id === activeId);
-    const TriggerIcon = activeOption?.icon ?? item.icon;
+    const TriggerIcon = item.icon;
     const triggerLabel = activeOption?.label ?? item.label;
     const isActive = Boolean(activeOption);
 
@@ -65,7 +65,7 @@ export function MenuDropdown({ item, editor }: Props) {
                     </Button>
                 }
             />
-            <DropdownMenuContent>
+            <DropdownMenuContent className="w-auto min-w-32 origin-top-left duration-0 data-open:animate-none data-closed:animate-none">
                 {item.items.map((option) => {
                     const command = menuCommands[option.id];
                     if (!command) return null;
