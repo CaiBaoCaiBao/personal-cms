@@ -44,6 +44,26 @@ const bubbleToolbarGroups = editorMenuConfig
     }))
     .filter((group) => group.children.length > 0);
 
+const bubbleTextBlockTypes = new Set(["paragraph", "heading"]);
+
+function isSupportedTextSelection(doc: EditorState["doc"], from: number, to: number) {
+    const types = new Set<string>();
+
+    doc.nodesBetween(from, to, (node) => {
+        if (!node.isTextblock) return;
+        types.add(node.type.name);
+        return false;
+    });
+
+    if (types.size === 0) return false;
+
+    for (const type of types) {
+        if (!bubbleTextBlockTypes.has(type)) return false;
+    }
+
+    return true;
+}
+
 function shouldShowTextBlock({
     editor,
     view,
@@ -74,10 +94,7 @@ function shouldShowTextBlock({
         return false;
     }
 
-    const $from = doc.resolve(from);
-    const $to = doc.resolve(to);
-    const typeName = $from.parent.type.name;
-    return (typeName === "paragraph" || typeName === "heading") && $from.sameParent($to);
+    return isSupportedTextSelection(doc, from, to);
 }
 
 function keepEditorSelection(event: { preventDefault: () => void }) {
