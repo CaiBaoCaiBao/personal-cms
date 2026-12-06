@@ -5,7 +5,7 @@ import { useCallback, useState } from "react";
 import { useNewLongFormActions, useNewLongFormState } from "./context";
 import { EditorMenuBar } from "@/components/editor/menu";
 import { Textarea } from "@/components/ui/textarea";
-import { FindAndReplaceControls } from "@/components/find-and-replace";
+import { FindAndReplaceControls } from "@/components/editor/ui/find-and-replace";
 import { ToC } from "@/components/toc";
 import { TocItem } from "@/components/editor/type";
 import { LinkPanel } from "@/components/editor/ui/link";
