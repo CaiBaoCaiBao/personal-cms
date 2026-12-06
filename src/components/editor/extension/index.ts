@@ -9,6 +9,8 @@ import { Code } from '@tiptap/extension-code';
 import Superscript from '@tiptap/extension-superscript';
 import Subscript from '@tiptap/extension-subscript';
 import LinkExtension from "./link";
+import TextColor from "./text-color";
+import { Color, TextStyle } from '@tiptap/extension-text-style';
 
 import { TocItem } from "../type";
 
@@ -51,6 +53,11 @@ export const editorExtensions = (props: Props): Extensions => {
             },
             code: false,
             link: false,
+            paragraph: {
+                HTMLAttributes: {
+                    class: "px-2 py-1 rounded-md",
+                }
+            }
         }),
         InlineCode,
         // 占位符
@@ -101,5 +108,9 @@ export const editorExtensions = (props: Props): Extensions => {
             protocols: ['http', 'https', 'mailto', 'tel'],
             defaultProtocol: 'https',
         }),
+        // 文本样式
+        TextStyle,
+        Color,
+        TextColor,
     ]
 }

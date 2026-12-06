@@ -16,13 +16,12 @@ import { ChevronDown } from "lucide-react";
 import { cn } from "cn";
 import { menuCommands } from "./menu-commands";
 
-function ColorSwatch({ color, active }: { color: string; active?: boolean }) {
+function ColorSwatch({ color }: { color: string }) {
     return (
         <span
             aria-hidden
             className={cn(
                 "size-3 shrink-0 rounded-[3px] ring-1 ring-foreground/25",
-                active && "ring-2 ring-foreground",
             )}
             style={{ backgroundColor: color }}
         />
@@ -53,19 +52,23 @@ export function MenuDropdown({ item, editor }: Props) {
                     <Button
                         aria-label={triggerLabel}
                         size="xs"
+                        className="w-full justify-start"
                         variant={isActive ? "secondary" : "outline"}
                     >
                         {activeOption?.color ? (
-                            <ColorSwatch color={activeOption.color} active />
+                            <ColorSwatch color={activeOption.color} />
                         ) : (
                             <TriggerIcon />
                         )}
-                        <ChevronDown />
-                        <span className="sr-only">{triggerLabel}</span>
+                        {triggerLabel}
                     </Button>
                 }
             />
-            <DropdownMenuContent className="w-auto min-w-32 origin-top-left duration-0 data-open:animate-none data-closed:animate-none">
+            <DropdownMenuContent
+                side="right"
+                sideOffset={10}
+                className="w-auto min-w-32 origin-top-left duration-0 data-open:animate-none data-closed:animate-none"
+            >
                 {item.items.map((option) => {
                     const command = menuCommands[option.id];
                     if (!command) return null;
@@ -80,7 +83,7 @@ export function MenuDropdown({ item, editor }: Props) {
                             className={active ? "secondary" : undefined}
                         >
                             {option.color ? (
-                                <ColorSwatch color={option.color} active={active} />
+                                <ColorSwatch color={option.color} />
                             ) : OptionIcon ? (
                                 <OptionIcon />
                             ) : null}

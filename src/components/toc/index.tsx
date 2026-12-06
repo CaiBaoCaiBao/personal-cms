@@ -46,8 +46,8 @@ function TocList({
 
     if (toc.length === 0) {
         return (
-            <p className="px-2 py-6 text-center text-xs text-muted-foreground">
-                Headings will appear here
+            <p className="px-3 py-8 text-center text-xs leading-relaxed text-muted-foreground/80">
+                Headings you add will show up here
             </p>
         );
     }
@@ -98,7 +98,7 @@ function TocPanel({
         <aside
             data-slot="toc"
             className={cn(
-                "flex h-full min-h-0 w-[240px] shrink-0 flex-col border-r border-border bg-background",
+                "flex h-full min-h-0 w-[240px] shrink-0 flex-col border-r border-border bg-muted/20",
                 className,
             )}
         >

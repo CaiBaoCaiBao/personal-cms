@@ -7,7 +7,6 @@ import {
     type Editor,
 } from "@tiptap/react";
 import type { MenuBtnOptions } from "../type";
-import { Tooltip, TooltipTrigger, TooltipContent } from "@/components/ui/tooltip";
 
 interface Props {
     item: MenuBtnOptions;
@@ -26,23 +25,17 @@ export function MenuBtn({ item, command, editor }: Props) {
     });
 
     return (
-        <Tooltip>
-            <TooltipTrigger
-                render={<Button
-                    size="icon-xs"
-                    onMouseDown={(event) => event.preventDefault()}
-                    onClick={() => command.run(editor)}
-                    variant={isActive ? "secondary" : "outline"}
-                    disabled={isDisabled}
-                    aria-label={item.label}
-                >
-                    <Icon />
-                    <span className="sr-only">{item.label}</span>
-                </Button>}
-            />
-            <TooltipContent>
-                {item.label}
-            </TooltipContent>
-        </Tooltip>
-    )
+        <Button
+            size="xs"
+            className="w-full justify-start"
+            onMouseDown={(event) => event.preventDefault()}
+            onClick={() => command.run(editor)}
+            variant={isActive ? "secondary" : "outline"}
+            disabled={isDisabled}
+            aria-label={item.label}
+        >
+            <Icon />
+            {item.label}
+        </Button>
+    );
 }

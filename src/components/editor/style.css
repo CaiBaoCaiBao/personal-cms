@@ -20,7 +20,8 @@
     font-weight: inherit;
 }
 
-.tiptap .link-panel-selection {
+.tiptap .link-panel-selection,
+.tiptap .color-panel-selection {
     background-color: color-mix(in oklab, currentColor 16%, transparent);
     border-radius: 0.125em;
 }

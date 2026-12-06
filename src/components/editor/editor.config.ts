@@ -1,4 +1,3 @@
-import { HIGHLIGHT_COLORS } from "./constant";
 import {
     type LucideIcon,
     Undo,
@@ -11,38 +10,42 @@ import {
     Code,
     Quote,
     Italic,
-    Highlighter,
-    ImagePlus,
+    Baseline,
     Underline,
     Superscript,
     Subscript,
     Link,
+    Strikethrough,
+    Type,
 } from "lucide-react";
 
-export type BubbleMenuScope = "paragraph-bubble" | "heading-bubble";
-export type FloatingMenuScope = "global-floating" | "paragraph-floating" | "heading-floating";
+export type MenuScope = "fixed" | "global-floating" | "paragraph-floating" | "heading-floating";
 
-type MenuItemScope = "fixed" | BubbleMenuScope | FloatingMenuScope;
-
-type MenuBtnOptions = {
-    id: string;
-    label: string;
-    icon: LucideIcon;
-    scope: MenuItemScope[];
-    items?: MenuItem[];
-}
+/** 选区工具栏上的位置。同一组里的项挨在一起，组与组之间有分隔线。 */
+export type BubbleSlot = "block" | "inline" | "swatch" | "more";
 
 export type MenuItem = {
     id: string;
     label: string;
+    /** 选区工具栏按钮上的短文案，例如 H1 */
+    short?: string;
     icon?: LucideIcon;
     color?: string;
+}
+
+export type MenuButtonConfig = {
+    id: string;
+    label: string;
+    icon: LucideIcon;
+    scope: MenuScope[];
+    bubble?: BubbleSlot;
+    items?: MenuItem[];
 }
 
 type EditorConfig = {
     id: string;
     group: string;
-    children: MenuBtnOptions[];
+    children: MenuButtonConfig[];
 }
 
 export const editorMenuConfig: EditorConfig[] = [
@@ -65,97 +68,130 @@ export const editorMenuConfig: EditorConfig[] = [
         ]
     },
     {
-        id: "inline",
-        group: "inline",
-        children: [
-            {
-                id: "bold",
-                label: "Bold",
-                icon: Bold,
-                scope: ["fixed", "paragraph-floating", "paragraph-bubble", "heading-bubble"],
-            },
-            {
-                id: "italic",
-                label: "Italic",
-                icon: Italic,
-                scope: ["fixed", "paragraph-floating", "paragraph-bubble", "heading-bubble"],
-            },
-            {
-                id: "underline",
-                label: "Underline",
-                icon: Underline,
-                scope: ["fixed", "paragraph-floating", "paragraph-bubble", "heading-bubble"],
-            },
-            {
-                id: "superscript",
-                label: "Superscript",
-                icon: Superscript,
-                scope: ["fixed", "paragraph-floating", "paragraph-bubble", "heading-bubble"],
-            },
-            {
-                id: "subscript",
-                label: "Subscript",
-                icon: Subscript,
-                scope: ["fixed", "paragraph-floating", "paragraph-bubble", "heading-bubble"],
-            },
-            {
-                id: "code",
-                label: "Code",
-                icon: Code,
-                scope: ["fixed", "paragraph-floating", "paragraph-bubble", "heading-bubble"],
-            },
-            {
-                id: "link",
-                label: "Link",
-                icon: Link,
-                scope: ["fixed", "paragraph-bubble", "heading-bubble"],
-            },
-            {
-                id: "highlight",
-                label: "Highlight",
-                icon: Highlighter,
-                scope: ["fixed", "paragraph-floating", "paragraph-bubble", "heading-bubble"],
-                items: HIGHLIGHT_COLORS.map(({ id, label, color }) => ({
-                    id,
-                    label,
-                    color,
-                })),
-            },
-        ]
-    },
-    {
         id: "block",
         group: "block",
         children: [
             {
-                id: "quote",
-                label: "Quote",
-                icon: Quote,
-                scope: ["fixed", "paragraph-floating", "paragraph-bubble", "heading-bubble"],
-            },
-            {
                 id: "heading",
                 label: "Heading",
                 icon: Heading,
-                scope: ["fixed", "paragraph-floating", "heading-floating", "paragraph-bubble", "heading-bubble"],
+                scope: ["fixed", "paragraph-floating", "heading-floating"],
+                bubble: "block",
                 items: [
+                    {
+                        id: "paragraph",
+                        label: "Text",
+                        short: "Text",
+                        icon: Type,
+                    },
                     {
                         id: "heading-1",
                         label: "Heading 1",
+                        short: "H1",
                         icon: Heading1,
                     },
                     {
                         id: "heading-2",
                         label: "Heading 2",
+                        short: "H2",
                         icon: Heading2,
                     },
                     {
                         id: "heading-3",
                         label: "Heading 3",
+                        short: "H3",
                         icon: Heading3,
                     }
                 ]
-            }
+            },
+        ]
+    },
+    {
+        id: "marks",
+        group: "marks",
+        children: [
+            {
+                id: "bold",
+                label: "Bold",
+                icon: Bold,
+                scope: ["fixed", "paragraph-floating"],
+                bubble: "inline",
+            },
+            {
+                id: "italic",
+                label: "Italic",
+                icon: Italic,
+                scope: ["fixed", "paragraph-floating"],
+                bubble: "inline",
+            },
+            {
+                id: "underline",
+                label: "Underline",
+                icon: Underline,
+                scope: ["fixed", "paragraph-floating"],
+                bubble: "inline",
+            },
+            {
+                id: "strikethrough",
+                label: "Strikethrough",
+                icon: Strikethrough,
+                scope: ["fixed", "paragraph-floating"],
+                bubble: "inline",
+            },
+            {
+                id: "code",
+                label: "Code",
+                icon: Code,
+                scope: ["fixed", "paragraph-floating"],
+                bubble: "inline",
+            },
+        ]
+    },
+    {
+        id: "annotate",
+        group: "annotate",
+        children: [
+            {
+                id: "color",
+                label: "Color",
+                icon: Baseline,
+                scope: ["fixed", "paragraph-floating"],
+                bubble: "swatch",
+            },
+            {
+                id: "link",
+                label: "Link",
+                icon: Link,
+                scope: ["fixed"],
+                bubble: "inline",
+            },
+        ]
+    },
+    {
+        id: "more",
+        group: "more",
+        children: [
+            {
+                id: "superscript",
+                label: "Superscript",
+                icon: Superscript,
+                scope: ["fixed", "paragraph-floating"],
+                bubble: "more",
+            },
+            {
+                id: "subscript",
+                label: "Subscript",
+                icon: Subscript,
+                scope: ["fixed", "paragraph-floating"],
+                bubble: "more",
+            },
+            {
+                id: "quote",
+                label: "Quote",
+                icon: Quote,
+                scope: ["fixed", "paragraph-floating"],
+                bubble: "more",
+            },
         ]
     },
     // {
@@ -166,7 +202,8 @@ export const editorMenuConfig: EditorConfig[] = [
     //             id: "image",
     //             label: "Add Image",
     //             icon: ImagePlus,
-    //             scope: ["fixed", "floating", "bubble"],
+    //             scope: ["fixed"],
+    //             bubble: "inline",
     //         }
     //     ]
     // }

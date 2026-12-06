@@ -8,14 +8,17 @@ import { MenuBtn } from "./menu-btn";
 import { menuCommands } from "./menu-commands";
 
 const floatingMenuClassName =
-    "z-30 flex w-max items-center rounded-xl border bg-popover p-1 text-popover-foreground shadow-lg select-none [&_[data-slot=button].bg-background]:border-transparent [&_[data-slot=button].bg-background]:bg-transparent [&_[data-slot=button].bg-background]:shadow-none";
+    "z-30 flex w-max min-w-36 flex-col items-stretch rounded-xl border bg-popover p-1 text-popover-foreground shadow-lg select-none [&_[data-slot=button].bg-background]:border-transparent [&_[data-slot=button].bg-background]:bg-transparent [&_[data-slot=button].bg-background]:shadow-none";
 
 const floatingMenuOptions = {
-    placement: "top-start" as const,
+    placement: "left-start" as const,
     offset: 8,
     flip: {
-        fallbackPlacements: ["bottom-start" as const],
+        fallbackPlacements: ["bottom-start", "top-end"] as Array<
+            "bottom-start" | "top-end"
+        >,
     },
+    shift: { padding: 8 },
 };
 
 function isEmptyRootBlock(state: EditorState) {
@@ -45,6 +48,7 @@ function shouldShowEmptyBlock({
     state: EditorState;
     element?: HTMLElement;
 }) {
+    if (editor.storage.link.open || editor.storage.textColor?.open) return false;
     const menuHasFocus = !!element?.contains(document.activeElement);
     return editor.isEditable && (view.hasFocus() || menuHasFocus) && isEmptyRootBlock(state);
 }
@@ -62,13 +66,10 @@ function FloatingMenuItems({ editor }: { editor: Editor }) {
         .filter((group) => group.children.length > 0);
 
     return groups.map((group, index) => (
-        <div key={group.id} className="flex items-center">
-            {index > 0 && (
-                <div className="mx-1 h-4 w-px shrink-0 bg-border" aria-hidden />
-            )}
-            <div className="flex items-center gap-0.5">
-                {group.children.map((btn) =>
-                    btn.items?.length ? (
+        <div key={group.id} className="flex flex-col gap-0.5">
+            {group.children.map((btn) => {
+                if (btn.items?.length) {
+                    return (
                         <MenuDropdown
                             key={btn.id}
                             editor={editor}
@@ -79,16 +80,21 @@ function FloatingMenuItems({ editor }: { editor: Editor }) {
                                 items: btn.items,
                             }}
                         />
-                    ) : (
-                        <MenuBtn
-                            key={btn.id}
-                            editor={editor}
-                            item={btn}
-                            command={menuCommands[btn.id]}
-                        />
-                    ),
-                )}
-            </div>
+                    );
+                }
+
+                const command = menuCommands[btn.id];
+                if (!command) return null;
+
+                return (
+                    <MenuBtn
+                        key={btn.id}
+                        editor={editor}
+                        item={btn}
+                        command={command}
+                    />
+                );
+            })}
         </div>
     ));
 }
