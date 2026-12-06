@@ -233,6 +233,56 @@ function BlockTypeItem({
     );
 }
 
+function AlignMenu({ editor, item }: { editor: Editor; item: MenuButtonConfig }) {
+    const options = item.items ?? [];
+    const activeId = useEditorState({
+        editor,
+        selector: ({ editor: current }) =>
+            options.find((option) => menuCommands[option.id]?.isActive?.(current))?.id
+            ?? options[0]?.id
+            ?? null,
+    });
+    const active = options.find((option) => option.id === activeId) ?? options[0];
+    if (!active) return null;
+    const Icon = active.icon ?? item.icon;
+
+    return (
+        <DropdownMenu
+            modal={false}
+            onOpenChange={(open) => onToolbarMenuOpenChange(editor, open)}
+            onOpenChangeComplete={(open) => onToolbarMenuOpenChangeComplete(editor, open)}
+        >
+            <DropdownMenuTrigger
+                render={
+                    <Button
+                        size="icon-sm"
+                        variant="ghost"
+                        aria-label={active.label}
+                        onMouseDown={keepEditorSelection}
+                    />
+                }
+            >
+                <Icon />
+            </DropdownMenuTrigger>
+            <DropdownMenuContent
+                side="bottom"
+                align="start"
+                sideOffset={8}
+                className="min-w-36 duration-0 data-open:animate-none data-closed:animate-none"
+            >
+                {options.map((option) => (
+                    <BlockTypeItem
+                        key={option.id}
+                        editor={editor}
+                        option={option}
+                        active={option.id === activeId}
+                    />
+                ))}
+            </DropdownMenuContent>
+        </DropdownMenu>
+    );
+}
+
 function ColorMenu({ editor, item }: { editor: Editor; item: MenuButtonConfig }) {
     const command = menuCommands[item.id];
     const Icon = item.icon;
@@ -351,6 +401,9 @@ function BubbleToolbar({ editor }: { editor: Editor }) {
                             group.children.map((child) => {
                                 if (child.bubble === "block") {
                                     return <BlockTypeMenu key={child.id} editor={editor} item={child} />;
+                                }
+                                if (child.bubble === "align") {
+                                    return <AlignMenu key={child.id} editor={editor} item={child} />;
                                 }
                                 if (child.bubble === "swatch") {
                                     return <ColorMenu key={child.id} editor={editor} item={child} />;

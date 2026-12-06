@@ -82,6 +82,26 @@ export const menuCommands: Record<string, MenuCommand> = {
         isActive: (e) => e.isActive("blockquote"),
         isDisabled: (e) => !e.can().toggleBlockquote(),
     },
+    "align-left": {
+        run: (e) => e.chain().focus().setTextAlign("left").run(),
+        isActive: (e) => e.isActive({ textAlign: "left" }),
+        isDisabled: (e) => !e.can().setTextAlign("left"),
+    },
+    "align-center": {
+        run: (e) => e.chain().focus().setTextAlign("center").run(),
+        isActive: (e) => e.isActive({ textAlign: "center" }),
+        isDisabled: (e) => !e.can().setTextAlign("center"),
+    },
+    "align-right": {
+        run: (e) => e.chain().focus().setTextAlign("right").run(),
+        isActive: (e) => e.isActive({ textAlign: "right" }),
+        isDisabled: (e) => !e.can().setTextAlign("right"),
+    },
+    "align-justify": {
+        run: (e) => e.chain().focus().setTextAlign("justify").run(),
+        isActive: (e) => e.isActive({ textAlign: "justify" }),
+        isDisabled: (e) => !e.can().setTextAlign("justify"),
+    },
     paragraph: {
         run: (e) => e.chain().focus().setParagraph().run(),
         isActive: (e) => e.isActive("paragraph"),

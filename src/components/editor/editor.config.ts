@@ -17,12 +17,16 @@ import {
     Link,
     Strikethrough,
     Type,
+    TextAlignStart,
+    TextAlignCenter,
+    TextAlignEnd,
+    TextAlignJustify
 } from "lucide-react";
 
 export type MenuScope = "fixed" | "global-floating" | "paragraph-floating" | "heading-floating";
 
 /** 选区工具栏上的位置。同一组里的项挨在一起，组与组之间有分隔线。 */
-export type BubbleSlot = "block" | "inline" | "swatch" | "more";
+export type BubbleSlot = "block" | "inline" | "swatch" | "align" | "more";
 
 export type MenuItem = {
     id: string;
@@ -103,6 +107,41 @@ export const editorMenuConfig: EditorConfig[] = [
                         icon: Heading3,
                     }
                 ]
+            },
+        ]
+    },
+    {
+        id: "align",
+        group: "align",
+        children: [
+            {
+                id: "align",
+                label: "Align",
+                icon: TextAlignStart,
+                scope: ["fixed", "paragraph-floating", "heading-floating"],
+                bubble: "align",
+                items: [
+                    {
+                        id: "align-left",
+                        label: "Align left",
+                        icon: TextAlignStart,
+                    },
+                    {
+                        id: "align-center",
+                        label: "Align center",
+                        icon: TextAlignCenter,
+                    },
+                    {
+                        id: "align-right",
+                        label: "Align right",
+                        icon: TextAlignEnd,
+                    },
+                    {
+                        id: "align-justify",
+                        label: "Align justify",
+                        icon: TextAlignJustify,
+                    },
+                ],
             },
         ]
     },

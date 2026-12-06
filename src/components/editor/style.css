@@ -2,6 +2,31 @@
     text-indent: 2em;
 }
 
+.tiptap p[style*="text-align: center"],
+.tiptap p[style*="text-align: right"],
+.tiptap p[style*="text-align: end"] {
+    text-indent: 0;
+}
+
+.tiptap :is(p, h1, h2, h3)[style*="text-align: center"].is-empty,
+.tiptap :is(p, h1, h2, h3)[style*="text-align: right"].is-empty,
+.tiptap :is(p, h1, h2, h3)[style*="text-align: end"].is-empty {
+    position: relative;
+}
+
+.tiptap :is(p, h1, h2, h3)[style*="text-align: center"].is-empty::before,
+.tiptap :is(p, h1, h2, h3)[style*="text-align: right"].is-empty::before,
+.tiptap :is(p, h1, h2, h3)[style*="text-align: end"].is-empty::before {
+    position: absolute;
+    inset-inline: 0;
+    box-sizing: border-box;
+    padding-inline: inherit;
+    float: none;
+    width: auto;
+    height: auto;
+    text-align: inherit;
+}
+
 .tiptap .find-and-replace-result-current {
     scroll-margin-top: 5.5rem;
     scroll-margin-bottom: 1.5rem;

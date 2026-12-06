@@ -11,6 +11,7 @@ import Subscript from '@tiptap/extension-subscript';
 import LinkExtension from "./link";
 import TextColor from "./text-color";
 import { Color, TextStyle } from '@tiptap/extension-text-style';
+import TextAlign from '@tiptap/extension-text-align';
 
 import { TocItem } from "../type";
 
@@ -112,5 +113,10 @@ export const editorExtensions = (props: Props): Extensions => {
         TextStyle,
         Color,
         TextColor,
+        // 文本对齐
+        TextAlign.configure({
+            types: ['heading', 'paragraph'],
+            defaultAlignment: "left"
+        }),
     ]
 }
