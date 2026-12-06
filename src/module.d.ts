@@ -4,6 +4,8 @@ declare module "@tiptap/core" {
     interface Storage {
         link: {
             open: boolean;
+            from: number;
+            to: number;
         }
     }
     interface Commands<ReturnType> {

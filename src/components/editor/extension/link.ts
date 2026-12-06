@@ -1,8 +1,15 @@
 import Link from "@tiptap/extension-link";
 import { Plugin, PluginKey } from "@tiptap/pm/state";
+import { Decoration, DecorationSet } from "@tiptap/pm/view";
 
 const linkPanelPluginKey = new PluginKey("linkPanelUi");
 const CLICK_DRAG_PX = 5;
+
+type LinkPanelPluginState = {
+    open: boolean;
+    from: number;
+    to: number;
+};
 
 function isLinkElement(target: EventTarget | null, root: HTMLElement) {
     if (!(target instanceof Element)) return null;
@@ -16,6 +23,8 @@ const LinkExtension = Link.extend({
         return {
             ...this.parent?.(),
             open: false,
+            from: 0,
+            to: 0,
         };
     },
 
@@ -25,19 +34,23 @@ const LinkExtension = Link.extend({
             openLinkPanel:
                 () =>
                     ({ editor, commands, dispatch, tr }) => {
-                        if (editor.state.selection.empty && editor.isActive("link")) {
+                        if (tr.selection.empty && editor.isActive("link")) {
                             commands.extendMarkRange("link");
                         }
-                        if (!dispatch) return true;
                         editor.storage.link.open = true;
+                        editor.storage.link.from = tr.selection.from;
+                        editor.storage.link.to = tr.selection.to;
+                        if (!dispatch) return true;
                         dispatch(tr.setMeta("linkPanel", true));
                         return true;
                     },
             closeLinkPanel:
                 () =>
                     ({ editor, dispatch, tr }) => {
-                        if (!dispatch) return true;
                         editor.storage.link.open = false;
+                        editor.storage.link.from = 0;
+                        editor.storage.link.to = 0;
+                        if (!dispatch) return true;
                         dispatch(tr.setMeta("linkPanel", true));
                         return true;
                     },
@@ -63,7 +76,35 @@ const LinkExtension = Link.extend({
             ...(this.parent?.() ?? []),
             new Plugin({
                 key: linkPanelPluginKey,
+                state: {
+                    init(): LinkPanelPluginState {
+                        return { open: false, from: 0, to: 0 };
+                    },
+                    apply(tr, prev): LinkPanelPluginState {
+                        const meta = tr.getMeta("linkPanel");
+                        if (meta) {
+                            return {
+                                open: editor.storage.link.open,
+                                from: editor.storage.link.from,
+                                to: editor.storage.link.to,
+                            };
+                        }
+                        if (!prev.open || !tr.docChanged) return prev;
+                        return {
+                            ...prev,
+                            from: tr.mapping.map(prev.from),
+                            to: tr.mapping.map(prev.to),
+                        };
+                    },
+                },
                 props: {
+                    decorations(state) {
+                        const value = linkPanelPluginKey.getState(state) as LinkPanelPluginState | undefined;
+                        if (!value?.open || value.from >= value.to) return DecorationSet.empty;
+                        return DecorationSet.create(state.doc, [
+                            Decoration.inline(value.from, value.to, { class: "link-panel-selection" }),
+                        ]);
+                    },
                     handleKeyDown: (_view, event) => {
                         if (event.key !== "Escape" || !editor.storage.link.open) return false;
                         editor.commands.closeLinkPanel();

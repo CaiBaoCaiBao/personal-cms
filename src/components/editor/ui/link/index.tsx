@@ -11,7 +11,7 @@ export function LinkPanel() {
         isMobile,
         url,
         error,
-        coords,
+        anchor,
         openHref,
         close,
         apply,
@@ -20,7 +20,7 @@ export function LinkPanel() {
     } = useLinkPanel();
 
     return (
-        <LinkPanelShell open={open} isMobile={isMobile} coords={coords} onClose={close}>
+        <LinkPanelShell open={open} isMobile={isMobile} anchor={anchor} onClose={close}>
             <LinkForm
                 url={url}
                 error={error}

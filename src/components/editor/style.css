@@ -15,8 +15,14 @@
     pointer-events: none;
 }
 
-.tiptap a {
+.typeset .tiptap a {
     color: #257ad0;
+    font-weight: inherit;
+}
+
+.tiptap .link-panel-selection {
+    background-color: color-mix(in oklab, currentColor 16%, transparent);
+    border-radius: 0.125em;
 }
 
 .tiptap a:hover {
