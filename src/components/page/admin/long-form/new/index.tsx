@@ -31,8 +31,10 @@ export function NewLongForm() {
                     placeholder="Title"
                     rows={1}
                     className={cn(
-                        "min-h-0 resize-none rounded-none border-0 bg-transparent px-0 py-2 font-heading text-[1.75em] font-semibold leading-[1.3] shadow-none placeholder:text-muted-foreground/40 focus-visible:border-transparent focus-visible:ring-0 dark:bg-transparent md:text-[1.75em]",
-                        "focus-visible:outline-none focus-visible:ring-0"
+                        "min-h-0 resize-none rounded-none border-0 px-0 py-2 shadow-none",
+                        "focus-visible:outline-none focus-visible:ring-0 focus-visible:border-transparent",
+                        "placeholder:text-muted-foreground/40 dark:bg-transparent bg-transparent",
+                        "font-heading text-[1.75em] md:text-[1.75em] font-semibold"
                     )}
                 />
                 <Editor.Root
