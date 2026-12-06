@@ -8,6 +8,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { FindAndReplaceControls } from "@/components/find-and-replace";
 import { ToC } from "@/components/toc";
 import { TocItem } from "@/components/editor/type";
+import { LinkPanel } from "@/components/editor/ui/link";
 
 export function NewLongForm() {
     const { tocOpen } = useNewLongFormState();
@@ -42,6 +43,7 @@ export function NewLongForm() {
                         />
                         <EditorMenuBar.FloatingMenus />
                         <EditorMenuBar.BubbleMenus />
+                        <LinkPanel />
                         <Editor.Body />
                     </Editor.Root>
                 </div>

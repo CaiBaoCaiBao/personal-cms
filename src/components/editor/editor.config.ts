@@ -16,6 +16,7 @@ import {
     Underline,
     Superscript,
     Subscript,
+    Link,
 } from "lucide-react";
 
 export type BubbleMenuScope = "paragraph-bubble" | "heading-bubble";
@@ -102,6 +103,12 @@ export const editorMenuConfig: EditorConfig[] = [
                 label: "Code",
                 icon: Code,
                 scope: ["fixed", "paragraph-floating", "paragraph-bubble", "heading-bubble"],
+            },
+            {
+                id: "link",
+                label: "Link",
+                icon: Link,
+                scope: ["fixed", "paragraph-bubble", "heading-bubble"],
             },
             {
                 id: "highlight",

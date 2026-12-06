@@ -8,6 +8,7 @@ import Highlight from '@tiptap/extension-highlight';
 import { Code } from '@tiptap/extension-code';
 import Superscript from '@tiptap/extension-superscript';
 import Subscript from '@tiptap/extension-subscript';
+import LinkExtension from "./link";
 
 import { TocItem } from "../type";
 
@@ -45,10 +46,11 @@ export const editorExtensions = (props: Props): Extensions => {
 
     return [
         StarterKit.configure({
-            code: false,
             heading: {
                 levels: [1, 2, 3],
             },
+            code: false,
+            link: false,
         }),
         InlineCode,
         // 占位符
@@ -92,5 +94,12 @@ export const editorExtensions = (props: Props): Extensions => {
         // 上下标
         SuperscriptMark,
         SubscriptMark,
+        // 链接
+        LinkExtension.configure({
+            openOnClick: false,
+            autolink: false,
+            protocols: ['http', 'https', 'mailto', 'tel'],
+            defaultProtocol: 'https',
+        }),
     ]
 }

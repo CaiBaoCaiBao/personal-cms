@@ -14,3 +14,11 @@
     height: 0;
     pointer-events: none;
 }
+
+.tiptap a {
+    color: #257ad0;
+}
+
+.tiptap a:hover {
+    text-decoration: underline;
+}

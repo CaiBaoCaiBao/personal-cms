@@ -36,6 +36,14 @@ export const menuCommands: Record<string, MenuCommand> = {
             } satisfies MenuCommand,
         ]),
     ),
+    link: {
+        run: (e) => {
+            if (e.storage.link.open) e.commands.closeLinkPanel();
+            else e.commands.openLinkPanel();
+        },
+        isActive: (e) => e.isActive("link") || e.storage.link.open,
+        isDisabled: (e) => !e.can().toggleLink(),
+    },
     code: {
         run: (e) => e.chain().focus().toggleCode().run(),
         isActive: (e) => e.isActive("code"),

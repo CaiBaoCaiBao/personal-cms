@@ -23,7 +23,13 @@ function showOnTextBlock(typeName: string) {
         const isEmptyTextBlock = selection instanceof TextSelection && !doc.textBetween(from, to).length;
         const menuHasFocus = !!element?.contains(document.activeElement);
 
-        if (!(view.hasFocus() || menuHasFocus) || selection.empty || isEmptyTextBlock || !editor.isEditable) {
+        if (
+            editor.storage.link.open ||
+            !(view.hasFocus() || menuHasFocus) ||
+            selection.empty ||
+            isEmptyTextBlock ||
+            !editor.isEditable
+        ) {
             return false;
         }
 

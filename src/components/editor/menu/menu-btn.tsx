@@ -30,6 +30,7 @@ export function MenuBtn({ item, command, editor }: Props) {
             <TooltipTrigger
                 render={<Button
                     size="icon-xs"
+                    onMouseDown={(event) => event.preventDefault()}
                     onClick={() => command.run(editor)}
                     variant={isActive ? "secondary" : "outline"}
                     disabled={isDisabled}
