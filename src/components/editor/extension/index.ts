@@ -12,7 +12,8 @@ import LinkExtension from "./link";
 import TextColor from "./text-color";
 import { Color, TextStyle } from '@tiptap/extension-text-style';
 import TextAlign from '@tiptap/extension-text-align';
-
+import { ListKit } from '@tiptap/extension-list';
+import TaskCheckCascade from "./task-check-cascade";
 import { TocItem } from "../type";
 
 const InlineCode = Code.extend({
@@ -54,11 +55,15 @@ export const editorExtensions = (props: Props): Extensions => {
             },
             code: false,
             link: false,
+            bulletList: false,
+            orderedList: false,
+            listItem: false,
+            listKeymap: false,
             paragraph: {
                 HTMLAttributes: {
                     class: "px-2 py-1 rounded-md",
                 }
-            }
+            },
         }),
         InlineCode,
         // 占位符
@@ -118,5 +123,11 @@ export const editorExtensions = (props: Props): Extensions => {
             types: ['heading', 'paragraph'],
             defaultAlignment: "left"
         }),
+        ListKit.configure({
+            taskItem: {
+                nested: true,
+            },
+        }),
+        TaskCheckCascade,
     ]
 }

@@ -21,6 +21,6 @@ declare module "@tiptap/core" {
         textColor: {
             openColorPanel: () => ReturnType;
             closeColorPanel: () => ReturnType;
-        }
+        };
     }
 }

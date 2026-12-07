@@ -1,7 +1,7 @@
-.tiptap p {
+/* .tiptap p {
     text-indent: 2em;
 }
-
+ */
 .tiptap p[style*="text-align: center"],
 .tiptap p[style*="text-align: right"],
 .tiptap p[style*="text-align: end"] {
@@ -43,6 +43,76 @@
 .typeset .tiptap a {
     color: #257ad0;
     font-weight: inherit;
+}
+
+.typeset.typeset-article .tiptap :is(ul, ol) {
+    margin-block-start: 0.75em;
+}
+
+.typeset.typeset-article .tiptap li {
+    margin-block-start: 0.35em;
+    padding-inline-start: 0.25em;
+}
+
+.typeset.typeset-article .tiptap :is(ul, ol) p {
+    text-indent: 0;
+    margin-block-start: 0;
+    padding-block: 0;
+    padding-inline: 0;
+}
+
+.typeset.typeset-article .tiptap li > :is(ul, ol) {
+    margin-block-start: 0.35em;
+}
+
+.typeset.typeset-article .tiptap ul[data-type="taskList"] {
+    list-style: none;
+    padding-inline-start: 0;
+}
+
+.typeset.typeset-article .tiptap ul[data-type="taskList"] li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    padding-inline-start: 0;
+    list-style: none;
+}
+
+.typeset.typeset-article .tiptap ul[data-type="taskList"] li::marker {
+    content: none;
+}
+
+.typeset.typeset-article .tiptap ul[data-type="taskList"] li > label {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    height: 1.75em;
+    margin: 0 0.5em 0 0;
+    user-select: none;
+}
+
+.typeset.typeset-article .tiptap ul[data-type="taskList"] li > label input[type="checkbox"] {
+    width: 1em;
+    height: 1em;
+    margin: 0;
+    cursor: pointer;
+    accent-color: var(--color-primary, currentColor);
+}
+
+.typeset.typeset-article .tiptap ul[data-type="taskList"] li > div {
+    flex: 1 1 0;
+    min-width: 0;
+}
+
+.typeset.typeset-article .tiptap ul[data-type="taskList"] li > ul {
+    flex: 1 0 100%;
+    padding-inline-start: 1.5em;
+}
+
+.typeset.typeset-article .tiptap ul[data-type="taskList"] li[data-checked="true"] > div > p:first-of-type {
+    color: var(--muted-foreground);
+    text-decoration: line-through;
+    text-decoration-color: color-mix(in oklab, currentColor 50%, transparent);
 }
 
 .tiptap .link-panel-selection,

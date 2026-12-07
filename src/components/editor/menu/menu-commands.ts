@@ -118,6 +118,26 @@ export const menuCommands: Record<string, MenuCommand> = {
         run: (e) => e.chain().focus().setHeading({ level: 3 }).run(),
         isActive: (e) => e.isActive("heading", { level: 3 }),
     },
+    "horizontal-rule": {
+        run: (e) => e.chain().focus().setHorizontalRule().run(),
+        isActive: (e) => e.isActive("horizontalRule"),
+        isDisabled: (e) => !e.can().setHorizontalRule(),
+    },
+    "bullet-list": {
+        run: (e) => e.chain().focus().toggleBulletList().run(),
+        isActive: (e) => e.isActive("bulletList"),
+        isDisabled: (e) => !e.can().toggleBulletList(),
+    },
+    "ordered-list": {
+        run: (e) => e.chain().focus().toggleOrderedList().run(),
+        isActive: (e) => e.isActive("orderedList"),
+        isDisabled: (e) => !e.can().toggleOrderedList(),
+    },
+    "task-list": {
+        run: (e) => e.chain().focus().toggleTaskList().run(),
+        isActive: (e) => e.isActive("taskList"),
+        isDisabled: (e) => !e.can().toggleTaskList(),
+    },
     // image: {
     //     run: (e) => e.chain().focus().insertImageUpload().run(),
     //     isActive: (e) => e.isActive("imageUpload"),

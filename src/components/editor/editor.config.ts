@@ -20,7 +20,11 @@ import {
     TextAlignStart,
     TextAlignCenter,
     TextAlignEnd,
-    TextAlignJustify
+    TextAlignJustify,
+    Minus,
+    List,
+    ListOrdered,
+    ListTodo,
 } from "lucide-react";
 
 export type MenuScope = "fixed" | "global-floating" | "paragraph-floating" | "heading-floating";
@@ -108,6 +112,13 @@ export const editorMenuConfig: EditorConfig[] = [
                     }
                 ]
             },
+            {
+                id: "horizontal-rule",
+                label: "Horizontal rule",
+                icon: Minus,
+                scope: ["fixed", "paragraph-floating"],
+                bubble: "block",
+            }
         ]
     },
     {
@@ -202,6 +213,33 @@ export const editorMenuConfig: EditorConfig[] = [
                 label: "Link",
                 icon: Link,
                 scope: ["fixed"],
+                bubble: "inline",
+            },
+        ]
+    },
+    {
+        id: "list",
+        group: "list",
+        children: [
+            {
+                id: "bullet-list",
+                label: "Bullet list",
+                icon: List,
+                scope: ["fixed", "paragraph-floating", "heading-floating"],
+                bubble: "inline",
+            },
+            {
+                id: "ordered-list",
+                label: "Numbered list",
+                icon: ListOrdered,
+                scope: ["fixed", "paragraph-floating", "heading-floating"],
+                bubble: "inline",
+            },
+            {
+                id: "task-list",
+                label: "Task list",
+                icon: ListTodo,
+                scope: ["fixed", "paragraph-floating", "heading-floating"],
                 bubble: "inline",
             },
         ]
