@@ -2,6 +2,7 @@ import { createContext, useContext } from "react";
 
 export type ContentStatus = "draft" | "published" | "scheduled";
 export type ContentSnapshot = {
+    title: string;
     html: string;
     json: Record<string, any> | null;
 };
@@ -13,7 +14,7 @@ export type NewLongFormContextState = {
 
 export type NewLongFormContextActions = {
     setContentStatus: (status: ContentStatus) => void;
-    setContent: (html: string, json: Record<string, any> | null) => void;
+    setContent: (title: string, html: string, json: Record<string, any> | null) => void;
     getContent: () => ContentSnapshot;
     setTocOpen: (open: boolean) => void;
     toggleToc: () => void;

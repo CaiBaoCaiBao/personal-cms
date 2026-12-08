@@ -121,8 +121,8 @@ export const editorMenuConfig: EditorConfig[] = [
                 bubble: "block",
             },
             {
-                id: "code-tabs",
-                label: "Code tabs",
+                id: "block-code",
+                label: "Block code",
                 icon: SquareCode,
                 scope: ["fixed", "paragraph-floating"],
             }

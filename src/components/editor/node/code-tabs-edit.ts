@@ -1,5 +1,5 @@
 import type { Node as PMNode } from "@tiptap/pm/model";
-import { TextSelection, type Transaction } from "@tiptap/pm/state";
+import { Selection, TextSelection, type Transaction } from "@tiptap/pm/state";
 import { CODE_TABS_ACTIVE_KEY } from "../constant";
 
 export function codeTabPos(parent: PMNode, parentPos: number, index: number) {
@@ -8,16 +8,57 @@ export function codeTabPos(parent: PMNode, parentPos: number, index: number) {
     return pos;
 }
 
-/** Selection inside a codeTab textblock; never on the codeTabs gap. */
+/** Only create TextSelection when the resolved parent is a textblock. */
+export function safeTextSelection(doc: PMNode, pos: number, bias: 1 | -1 = 1) {
+    const clamped = Math.max(0, Math.min(pos, doc.content.size));
+    const $pos = doc.resolve(clamped);
+    if ($pos.parent.isTextblock) {
+        return TextSelection.create(doc, $pos.pos);
+    }
+    const found =
+        Selection.findFrom($pos, bias, true)
+        ?? Selection.findFrom($pos, -bias as 1 | -1, true);
+    return found instanceof TextSelection ? found : null;
+}
+
+/** Selection inside a codeTab textblock; never on the codeTabs / doc gap. */
 export function textSelectionInCodeTab(doc: PMNode, parentPos: number, index = 0) {
     const parent = doc.nodeAt(parentPos);
     if (!parent || parent.type.name !== "codeTabs" || parent.childCount === 0) return null;
     const safeIndex = Math.max(0, Math.min(index, parent.childCount - 1));
-    const $pos = doc.resolve(codeTabPos(parent, parentPos, safeIndex) + 1);
-    if ($pos.parent.type.name !== "codeTab") {
-        return TextSelection.near($pos, 1);
+    return safeTextSelection(doc, codeTabPos(parent, parentPos, safeIndex) + 1, 1);
+}
+
+/**
+ * Move selection out of codeTabs. Inserts a paragraph at the boundary when there
+ * is no adjacent textblock (avoids TextSelection on doc / isolating gaps).
+ */
+export function applyLeaveCodeTabs(
+    tr: Transaction,
+    boundary: number,
+    direction: "forward" | "backward",
+) {
+    const bias: 1 | -1 = direction === "forward" ? 1 : -1;
+    const paragraphType = tr.doc.type.schema.nodes.paragraph;
+    if (!paragraphType) return false;
+
+    const probe = direction === "forward"
+        ? Math.min(boundary, tr.doc.content.size)
+        : Math.max(boundary - 1, 0);
+
+    let sel = safeTextSelection(tr.doc, probe, bias);
+    if (sel && sel.$from.parent.type.name !== "codeTab") {
+        tr.setSelection(sel);
+        return true;
     }
-    return TextSelection.create(doc, $pos.pos);
+
+    // No usable neighbor textblock (or only another codeTab) — insert a paragraph.
+    const insertAt = Math.max(0, Math.min(boundary, tr.doc.content.size));
+    tr.insert(insertAt, paragraphType.create());
+    sel = safeTextSelection(tr.doc, insertAt + 1, 1);
+    if (!sel) return false;
+    tr.setSelection(sel);
+    return true;
 }
 
 export function findCodeTabs(tr: Transaction) {

@@ -1,6 +1,5 @@
 import { mergeAttributes, Node, type Editor } from "@tiptap/core";
-import { TextSelection } from "@tiptap/pm/state";
-import { findCodeTabs } from "./code-tabs-edit";
+import { applyLeaveCodeTabs, findCodeTabs, safeTextSelection } from "./code-tabs-edit";
 import { createCodeTabHighlightPlugin } from "./code-tab-highlight";
 
 function codeTabsDepth(editor: Editor) {
@@ -16,45 +15,9 @@ function leaveCodeTabs(editor: Editor, direction: "forward" | "backward") {
     if (depth == null) return false;
     const { $from } = editor.state.selection;
     const boundary = direction === "forward" ? $from.after(depth) : $from.before(depth);
-    const doc = editor.state.doc;
-    const bias = direction === "forward" ? 1 : -1;
 
-    const moveNear = (pos: number) =>
-        editor.commands.command(({ tr, dispatch }) => {
-            tr.setSelection(TextSelection.near(tr.doc.resolve(Math.max(pos, 0)), bias));
-            dispatch?.(tr);
-            return true;
-        });
-
-    if (direction === "forward" && boundary >= doc.content.size) {
-        return editor.commands.command(({ tr, dispatch }) => {
-            const paragraph = editor.schema.nodes.paragraph?.create();
-            if (!paragraph) return false;
-            tr.insert(boundary, paragraph);
-            tr.setSelection(TextSelection.near(tr.doc.resolve(boundary + 1), 1));
-            dispatch?.(tr);
-            return true;
-        });
-    }
-    if (direction === "backward" && boundary <= 0) {
-        return editor.commands.command(({ tr, dispatch }) => {
-            const paragraph = editor.schema.nodes.paragraph?.create();
-            if (!paragraph) return false;
-            tr.insert(boundary, paragraph);
-            tr.setSelection(TextSelection.near(tr.doc.resolve(boundary + 1), 1));
-            dispatch?.(tr);
-            return true;
-        });
-    }
-    const target = direction === "forward" ? doc.nodeAt(boundary) : doc.resolve(boundary).nodeBefore;
-    if (target) {
-        return moveNear(direction === "forward" ? boundary : Math.max(boundary - 1, 0));
-    }
     return editor.commands.command(({ tr, dispatch }) => {
-        const paragraph = editor.schema.nodes.paragraph?.create();
-        if (!paragraph) return false;
-        tr.insert(boundary, paragraph);
-        tr.setSelection(TextSelection.near(tr.doc.resolve(boundary + 1), bias));
+        if (!applyLeaveCodeTabs(tr, boundary, direction)) return false;
         dispatch?.(tr);
         return true;
     });
@@ -120,7 +83,9 @@ const CodeTab = Node.create({
                 if (!paragraph) return false;
                 return this.editor.commands.command(({ tr, dispatch }) => {
                     tr.replaceWith(found.pos, found.pos + found.node.nodeSize, paragraph);
-                    tr.setSelection(TextSelection.near(tr.doc.resolve(found.pos + 1)));
+                    const sel = safeTextSelection(tr.doc, found.pos + 1, 1);
+                    if (!sel) return false;
+                    tr.setSelection(sel);
                     dispatch?.(tr);
                     return true;
                 });

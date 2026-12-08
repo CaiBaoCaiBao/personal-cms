@@ -14,10 +14,11 @@ import { cn } from "@/lib";
 
 export function NewLongForm() {
     const { tocOpen } = useNewLongFormState();
+    const [title, setTitle] = useState("");
     const { setContent, setTocOpen } = useNewLongFormActions();
     const onUpdate = useCallback((html: string, json: Record<string, any> | null) => {
-        setContent(html, json);
-    }, [setContent]);
+        setContent(title, html, json);
+    }, [setContent, title]);
     const [findVisible, setFindVisible] = useState(false);
     const [findRequest, setFindRequest] = useState(0);
     const [toc, setToc] = useState<TocItem[]>([]);
@@ -33,6 +34,8 @@ export function NewLongForm() {
                         aria-label="Title"
                         placeholder="Untitled"
                         rows={1}
+                        value={title}
+                        onChange={(e) => setTitle(e.target.value)}
                         className={cn(
                             "field-sizing-content min-h-[2.75rem] w-full resize-none rounded-none border-0 bg-transparent px-0 py-1 shadow-none",
                             "font-heading text-3xl font-semibold leading-[1.2] tracking-tight md:text-4xl",
