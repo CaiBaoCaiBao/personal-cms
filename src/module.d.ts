@@ -22,5 +22,12 @@ declare module "@tiptap/core" {
             openColorPanel: () => ReturnType;
             closeColorPanel: () => ReturnType;
         };
+        codeTabs: {
+            insertCodeTabs: () => ReturnType;
+            addCodeTab: () => ReturnType;
+            removeCodeTab: () => ReturnType;
+            setCodeTabLabel: (label: string) => ReturnType;
+            setCodeTabLanguage: (language: string) => ReturnType;
+        };
     }
 }

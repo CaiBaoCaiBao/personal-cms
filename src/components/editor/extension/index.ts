@@ -14,6 +14,10 @@ import { Color, TextStyle } from '@tiptap/extension-text-style';
 import TextAlign from '@tiptap/extension-text-align';
 import { ListKit } from '@tiptap/extension-list';
 import TaskCheckCascade from "./task-check-cascade";
+import CodeBlockLowlight from "@tiptap/extension-code-block-lowlight";
+import CodeTab from "../node/code-tab";
+import CodeTabs from "../node/code-tabs";
+import { editorLowlight } from "../lowlight";
 import { TocItem } from "../type";
 
 const InlineCode = Code.extend({
@@ -37,6 +41,7 @@ const SubscriptMark = Subscript.extend({
         };
     },
 });
+
 interface Props {
     placeholder?: string;
     setToc?: (toc: TocItem[]) => void;
@@ -54,6 +59,7 @@ export const editorExtensions = (props: Props): Extensions => {
                 levels: [1, 2, 3],
             },
             code: false,
+            codeBlock: false,
             link: false,
             bulletList: false,
             orderedList: false,
@@ -71,6 +77,9 @@ export const editorExtensions = (props: Props): Extensions => {
             placeholder: ({ node }) => {
                 if (node.type.name === "heading") {
                     return "Please enter title"
+                }
+                if (node.type.name === "codeTab") {
+                    return ""
                 }
                 return "Please enter content..."
             },
@@ -129,5 +138,13 @@ export const editorExtensions = (props: Props): Extensions => {
             },
         }),
         TaskCheckCascade,
+        CodeTab,
+        CodeTabs,
+        CodeBlockLowlight.configure({
+            lowlight: editorLowlight,
+            defaultLanguage: "plaintext",
+            enableTabIndentation: true,
+            tabSize: 2,
+        }),
     ]
 }

@@ -22,6 +22,7 @@ import {
     TextAlignEnd,
     TextAlignJustify,
     Minus,
+    SquareCode,
     List,
     ListOrdered,
     ListTodo,
@@ -118,6 +119,12 @@ export const editorMenuConfig: EditorConfig[] = [
                 icon: Minus,
                 scope: ["fixed", "paragraph-floating"],
                 bubble: "block",
+            },
+            {
+                id: "code-tabs",
+                label: "Code tabs",
+                icon: SquareCode,
+                scope: ["fixed", "paragraph-floating"],
             }
         ]
     },

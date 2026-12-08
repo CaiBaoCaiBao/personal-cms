@@ -123,6 +123,11 @@ export const menuCommands: Record<string, MenuCommand> = {
         isActive: (e) => e.isActive("horizontalRule"),
         isDisabled: (e) => !e.can().setHorizontalRule(),
     },
+    "code-tabs": {
+        run: (e) => e.chain().focus().insertCodeTabs().run(),
+        isActive: (e) => e.isActive("codeTabs"),
+        isDisabled: (e) => !e.can().insertCodeTabs(),
+    },
     "bullet-list": {
         run: (e) => e.chain().focus().toggleBulletList().run(),
         isActive: (e) => e.isActive("bulletList"),
