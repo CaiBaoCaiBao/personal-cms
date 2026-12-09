@@ -29,6 +29,6 @@ export const contentBaseQuerySchema = z.object({
 });
 
 export const contentBaseOrderSchema = z.object({
-    field: z.enum(["publishedAt", "createdAt"]),
-    order: z.enum(["asc", "desc"]),
+    field: z.enum(["publishedAt", "createdAt"]).optional(),
+    order: z.enum(["asc", "desc"]).optional(),
 });

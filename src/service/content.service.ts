@@ -12,6 +12,7 @@ import {
 import { db } from "@/prisma/db";
 import { getSlug } from "speakingurl";
 import { ConflictError } from "@/lib/errors/app-error";
+import { LongFormListVO } from "@/type/content.type";
 
 export class ContentService {
     static readonly MAX_SLUG_ATTEMPTS = 100 as const;
@@ -34,12 +35,13 @@ export class ContentService {
                         contentId: contentId,
                         htmlBody: dto.htmlBody,
                         jsonBody: dto.jsonBody
-                    })
+                    }, tx.orm)
                     await LongFormDao.insert({
                         contentId: contentId,
-                        excerpt: dto.title,
-                    })
+                        excerpt: dto.excerpt ?? dto.title,
+                    }, tx.orm)
                 })
+                return;
             } catch (error) {
                 if (!this.isSlugConflict(error) || attempt === this.MAX_SLUG_ATTEMPTS) {
                     throw error;
@@ -48,7 +50,10 @@ export class ContentService {
         }
     }
 
-    static async lists(dto: QueryLongFormDTO, page: PaginationDTO) {
+    static async lists(dto: QueryLongFormDTO, page: PaginationDTO): Promise<{
+        list: LongFormListVO[];
+        total: number;
+    }> {
         const { list, total } = await ContentBaseDao.query(dto, page);
         if (list.length === 0) {
             return { list: [], total };
@@ -62,7 +67,7 @@ export class ContentService {
             const longForm = longFormById.get(item.id);
             return {
                 ...item,
-                excerpt: longForm?.excerpt,
+                excerpt: longForm?.excerpt ?? '',
             };
         })
 

@@ -1,8 +1,12 @@
 "use server";
-
-import {ContentService} from "@/service";
+import { z } from "zod";
+import { ContentService } from "@/service";
 import { actionHandler } from "../action-handler";
-import { createLongFormSchema } from "@/schema/content/long-form.schema";
+import {
+    createLongFormSchema,
+    queryLongFormSchema
+} from "@/schema/content/long-form.schema";
+import { paginationQuerySchema } from "@/schema/globals.schema";
 
 
 export const createLongFormAction = actionHandler({
@@ -11,5 +15,18 @@ export const createLongFormAction = actionHandler({
     handler: async (input) => {
         await ContentService.createContent(input);
         return { ok: true };
+    }
+})
+
+const queryLongFormActionSchema = z.object({
+    query: queryLongFormSchema,
+    page: paginationQuerySchema,
+});
+export const queryLongFormAction = actionHandler({
+    module: "CONTENT",
+    schema: queryLongFormActionSchema,
+    handler: async ({ query, page }) => {
+        const data = await ContentService.lists(query, page);
+        return { ok: true, data };
     }
 })
