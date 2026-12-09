@@ -36,6 +36,18 @@ export class ContentBodyDao {
         }
     };
 
+    static async query(ids: string[]): Promise<ContentBodyRow[]> {
+        if (ids.length === 0) return [];
+        try {
+            return await db.orm.public.ContentBody
+                .where((body, { fns }) => fns.in(body.contentId, ids))
+                .select(...contentBodyFields)
+                .all();
+        } catch (e) {
+            throw mapPrismaError(e, "CONTENT");
+        }
+    }
+
     static async queryOne(contentId: string): Promise<ContentBodyRow | null> {
         try {
             return await db.orm.public.ContentBody

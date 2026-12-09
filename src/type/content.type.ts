@@ -1,6 +1,7 @@
 import { columns } from "@/lib";
 import { FieldOutputTypes } from "@/prisma/contract";
 import { Row } from "./globals.type";
+import { JSONContent } from "@tiptap/core";
 
 // ===========================================================================
 // ========================= ContentBase =====================================
@@ -35,3 +36,10 @@ export const longFormFields = longFormColumns(
     "contentId", "excerpt"
 );
 export type LongFormRow = Row<LongFormOutput, typeof longFormFields>;
+
+export type LongFormListVO = {
+    id: string;
+    title: string;
+    slug: string;
+    excerpt: string;
+}

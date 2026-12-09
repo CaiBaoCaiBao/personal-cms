@@ -14,7 +14,7 @@ import { orderByField } from "@prisma/orm-postgres/orm-client";
 type ContentBaseFields = FieldInputTypes["public"]["ContentBase"];
 
 export type ContentBaseInput = Pick<ContentBaseFields,
-    "title" | "slug" | "type" | "archivedAt" | "publishedAt" | "status" | "updatedAt"
+    "title" | "slug" | "type" | "archivedAt" | "publishedAt" | "status"
 >;
 
 type SortItem = { field: "publishedAt" | "createdAt"; order?: "asc" | "desc" };
@@ -22,6 +22,8 @@ export type ContentBaseQuery = {
     title?: string;
     createdFrom?: string;
     createdTo?: string;
+    publishedFrom?: string;
+    publishedTo?: string;
     sorts?: SortItem[];
 };
 
@@ -84,6 +86,12 @@ export class ContentBaseDao {
             }
             if (data.createdTo) {
                 conditions.push(fns.lte(base.createdAt, new Date(data.createdTo)));
+            }
+            if (data.publishedFrom) {
+                conditions.push(fns.gte(base.publishedAt, new Date(data.publishedFrom)));
+            }
+            if (data.publishedTo) {
+                conditions.push(fns.gte(base.publishedAt, new Date(data.publishedTo)));
             }
             return conditions.length > 0 ? fns.and(...conditions)
                 : base.id.isNotNull() && base.deletedAt.isNull();

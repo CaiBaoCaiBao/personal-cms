@@ -35,6 +35,19 @@ export class LongFormDao {
         }
     };
 
+    static async query(ids: string[]): Promise<LongFormRow[]> {
+        if (ids.length === 0) return [];
+
+        try {
+            return await db.orm.public.LongForm
+                .where((longForm, { fns }) => fns.in(longForm.contentId, ids))
+                .select(...longFormFields)
+                .all();
+        } catch (e) {
+            throw mapPrismaError(e, "CONTENT");
+        }
+    }
+
     static async queryOne(contentId: string): Promise<LongFormRow | null> {
         try {
             return await db.orm.public.LongForm

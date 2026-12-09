@@ -1,5 +1,9 @@
 import { z } from "zod";
-import { contentBaseSchema } from "./content-base.schema";
+import {
+    contentBaseSchema,
+    contentBaseQuerySchema,
+    contentBaseOrderSchema
+} from "./content-base.schema";
 import { constBodySchema } from "./const-body.schema";
 
 const longFormSchema = z.object({
@@ -9,5 +13,12 @@ const longFormSchema = z.object({
 export const createLongFormSchema = contentBaseSchema
     .extend(longFormSchema.shape)
     .extend(constBodySchema.shape);
+
+export const queryLongFormSchema = contentBaseQuerySchema
+    .extend(contentBaseOrderSchema.shape)
+
 export type CreateLongFormSchema = z.input<typeof createLongFormSchema>;
 export type CreateLongFormDTO = z.output<typeof createLongFormSchema>;
+
+export type QueryLongFormSchema = z.input<typeof queryLongFormSchema>;
+export type QueryLongFormDTO = z.output<typeof queryLongFormSchema>;
