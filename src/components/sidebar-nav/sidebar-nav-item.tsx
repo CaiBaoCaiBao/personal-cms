@@ -15,6 +15,7 @@ export function SidebarNavItem({ item, active }: SidebarNavItemProps) {
     return (
         <SidebarMenuItem>
             <SidebarMenuButton
+                id={`admin-sidebar-nav-${item.id}`}
                 render={<Link href={item.href} />}
                 isActive={active}
                 tooltip={item.label}

@@ -40,7 +40,13 @@ export function SidebarNavGroup({ group, pathname, active }: SidebarNavGroupProp
         >
             <SidebarMenuItem>
                 <CollapsibleTrigger
-                    render={<SidebarMenuButton tooltip={group.label} isActive={active} />}
+                    render={
+                        <SidebarMenuButton
+                            id={`admin-sidebar-nav-group-${group.id}`}
+                            tooltip={group.label}
+                            isActive={active}
+                        />
+                    }
                 >
                     {Icon ? <Icon /> : null}
                     <span>{group.label}</span>

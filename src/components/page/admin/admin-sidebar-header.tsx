@@ -15,6 +15,7 @@ export function AdminSidebarHeader() {
             <SidebarMenu>
                 <SidebarMenuItem>
                     <SidebarMenuButton
+                        id="admin-sidebar-brand"
                         size="lg"
                         tooltip={name}
                         render={<Link href="/admin" />}
