@@ -9,7 +9,21 @@ import {
 } from "@tanstack/react-query";
 import { LongFormQuery } from "@/query/long-form.query";
 
-export default async function Page() {
+export default function Page() {
+    return (
+        <>
+            <LongFormHeader />
+            <Suspense fallback={<>Loading...</>}>
+                <Prefetch />
+            </Suspense>
+
+        </>
+    )
+}
+
+async function Prefetch() {
+    await io();
+    const queryClient = new QueryClient();
     const query = {
         type: "LONGFORM" as const,
         status: "DRAFT" as const
@@ -18,14 +32,13 @@ export default async function Page() {
         pageIndex: 0,
         pageSize: 10
     }
-    const queryClient = new QueryClient();
-    const initialData = await queryClient.query(
+
+    await queryClient.query(
         LongFormQuery.list(query, page)
     );
     return (
-        <>
-            <LongFormHeader />
-            <LongForm initialData={initialData} />
-        </>
+        <HydrationBoundary state={dehydrate(queryClient)}>
+            <LongForm />
+        </HydrationBoundary>
     )
 }

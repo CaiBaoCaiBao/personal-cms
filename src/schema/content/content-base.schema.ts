@@ -19,14 +19,18 @@ export const contentBaseQuerySchema = z.object({
     type: z.enum(CONTENT_TYPE),
     status: z.enum(CONTENT_STATUS),
 }).refine((data) => {
+    const hasCreated = !!(data.createdFrom || data.createdTo);
+    const hasPublished = !!(data.publishedFrom || data.publishedTo);
+
+    // 没筛日期：直接通过
+    if (!hasCreated && !hasPublished) return true;
+
     if (data.status === "PUBLISHED") {
-        return data.publishedFrom && data.publishedTo && !data.createdFrom && !data.createdTo;
-    } else if (data.status === "DRAFT") {
-        return data.createdFrom && data.createdTo && !data.publishedFrom && !data.publishedTo;
-    } else if (data.status === "ARCHIVED") {
-        return data.createdFrom && data.createdTo && !data.publishedFrom && !data.publishedTo;
+        return !!(data.publishedFrom && data.publishedTo) && !hasCreated;
     }
-});
+    // DRAFT / ARCHIVED
+    return !!(data.createdFrom && data.createdTo) && !hasPublished;
+}, { message: "日期筛选条件不完整或不匹配当前状态" })
 
 export const contentBaseOrderSchema = z.object({
     field: z.enum(["publishedAt", "createdAt"]).optional(),

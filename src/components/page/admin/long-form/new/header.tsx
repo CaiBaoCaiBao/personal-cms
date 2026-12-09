@@ -28,16 +28,21 @@ import { useMutation } from "@tanstack/react-query";
 import { Spinner } from "@/components/ui/spinner";
 import { useFormContext } from "react-hook-form";
 import type { CreateLongFormSchema } from "@/schema/content/long-form.schema";
+import { useRouter } from "next/navigation";
 
 export function NewLongFormHeader() {
     const { tocOpen } = useNewLongFormState();
     const { toggleToc } = useNewLongFormActions();
     const { handleSubmit } = useFormContext<CreateLongFormSchema>();
-    const { mutate: createLongForm, isPending } = useMutation(LongFormMutation.create());
+    const { mutateAsync: createLongForm, isPending } = useMutation(LongFormMutation.create());
+    const router = useRouter();
 
     const submit = useCallback((status: ContentStatus) => {
-        void handleSubmit((values) => createLongForm({ ...values, status }))();
-    }, [handleSubmit, createLongForm]);
+        void handleSubmit(async (values) => {
+            const contentId = await createLongForm({ ...values, status });
+            router.push(`/admin/content/long-form/edit/${contentId}`);
+        })();
+    }, [handleSubmit, createLongForm, router]);
 
     return (
         <AppHeaderSlot className="flex items-center justify-between">

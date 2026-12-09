@@ -17,7 +17,6 @@ interface Props {
 
 export function SidebarNav({ appNavConfig }: Props) {
     const pathname = usePathname();
-
     return (
         <SidebarGroup>
             <SidebarGroupContent>

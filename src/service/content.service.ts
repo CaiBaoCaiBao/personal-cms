@@ -10,26 +10,27 @@ import {
     LongFormDao
 } from "@/dao";
 import { db } from "@/prisma/db";
-import { getSlug } from "speakingurl";
+import getSlug from "speakingurl";
 import { ConflictError } from "@/lib/errors/app-error";
 import { LongFormListVO } from "@/type/content.type";
 
 export class ContentService {
     static readonly MAX_SLUG_ATTEMPTS = 100 as const;
     static readonly SLUG_CONSTRAINT = "content_base_slug_key" as const; // 约束名
-    static async createContent(dto: CreateLongFormDTO) {
+    static async createContent(dto: CreateLongFormDTO): Promise<string> {
         const baseSlug = getSlug(dto.title, { separator: '-' });
+        let created: string = "";
         for (let attempt = 1; attempt <= this.MAX_SLUG_ATTEMPTS; attempt++) {
             const slug = attempt === 1 ? baseSlug : `${baseSlug}-${attempt}`;
             try {
-                await db.transaction(async (tx) => {
+                created = await db.transaction(async (tx) => {
                     const contentId = await ContentBaseDao.insert({
                         title: dto.title,
                         slug: slug,
                         type: dto.type,
                         status: dto.status,
                         archivedAt: null,
-                        publishedAt: null
+                        publishedAt: dto.status === 'PUBLISHED' ? new Date() : null
                     }, tx.orm);
                     await ContentBodyDao.insert({
                         contentId: contentId,
@@ -40,14 +41,15 @@ export class ContentService {
                         contentId: contentId,
                         excerpt: dto.excerpt ?? dto.title,
                     }, tx.orm)
+                    return contentId;
                 })
-                return;
             } catch (error) {
                 if (!this.isSlugConflict(error) || attempt === this.MAX_SLUG_ATTEMPTS) {
                     throw error;
                 }
             }
         }
+        return created;
     }
 
     static async lists(dto: QueryLongFormDTO, page: PaginationDTO): Promise<{

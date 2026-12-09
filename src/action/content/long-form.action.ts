@@ -13,8 +13,8 @@ export const createLongFormAction = actionHandler({
     module: "CONTENT",
     schema: createLongFormSchema,
     handler: async (input) => {
-        await ContentService.createContent(input);
-        return { ok: true };
+        const data = await ContentService.createContent(input);
+        return { ok: true, data };
     }
 })
 

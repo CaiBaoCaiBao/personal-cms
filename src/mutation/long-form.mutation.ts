@@ -14,6 +14,7 @@ export class LongFormMutation {
             mutationFn: async (data: CreateLongFormSchema) => {
                 const res = await createLongFormAction(data);
                 if (!res.ok) throw new Error(res.error.message);
+                return res.data;
             },
             onSuccess: (_data, _id, _result, context) => {
                 context.client.invalidateQueries({
