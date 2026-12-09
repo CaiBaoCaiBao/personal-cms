@@ -1,21 +1,13 @@
 import { createContext, useContext } from "react";
+import { CONTENT_STATUS } from "@/constant/content-base.constant";
 
-export type ContentStatus = "draft" | "published" | "scheduled";
-export type ContentSnapshot = {
-    title: string;
-    html: string;
-    json: Record<string, any> | null;
-};
+export type ContentStatus = typeof CONTENT_STATUS[number];
 
 export type NewLongFormContextState = {
-    contentStatus: ContentStatus;
     tocOpen: boolean;
 };
 
 export type NewLongFormContextActions = {
-    setContentStatus: (status: ContentStatus) => void;
-    setContent: (title: string, html: string, json: Record<string, any> | null) => void;
-    getContent: () => ContentSnapshot;
     setTocOpen: (open: boolean) => void;
     toggleToc: () => void;
 }

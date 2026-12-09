@@ -1,0 +1,37 @@
+import {
+    LONG_FORM_MUTATION_KEY,
+    LONG_FORM_QUERY_KEY
+} from "@/constant/long-form.constant";
+import { CreateLongFormSchema } from "@/schema/content/long-form.schema";
+import { mutationOptions } from "@tanstack/react-query";
+import { createLongFormAction } from "@/action/content/long-form.action";
+import { toast } from "@/components/ui/toast";
+
+export class LongFormMutation {
+    static create() {
+        return mutationOptions({
+            mutationKey: LONG_FORM_MUTATION_KEY.create(),
+            mutationFn: async (data: CreateLongFormSchema) => {
+                const res = await createLongFormAction(data);
+                if (!res.ok) throw new Error(res.error.message);
+            },
+            onSuccess: (_data, _id, _result, context) => {
+                context.client.invalidateQueries({
+                    queryKey: LONG_FORM_QUERY_KEY.all(),
+                })
+                toast.add({
+                    title: "Success",
+                    description: "Long form created successfully",
+                    type: "success"
+                })
+            },
+            onError: (error) => {
+                toast.add({
+                    title: "Error",
+                    description: error.message || "Something went wrong",
+                    type: "error"
+                })
+            }
+        })
+    }
+}

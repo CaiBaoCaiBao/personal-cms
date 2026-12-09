@@ -4,25 +4,33 @@ import {
     ActionsContext,
     NewLongFormContextState,
     NewLongFormContextActions,
-    ContentSnapshot,
-    ContentStatus,
 } from "@/components/page/admin/long-form/new/context";
 import {
     useState,
     useCallback,
     useMemo,
-    useRef,
     useEffect,
 } from "react";
+import { FormProvider, useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import {
+    createLongFormSchema,
+    type CreateLongFormSchema,
+} from "@/schema/content/long-form.schema";
 
 const MOBILE_QUERY = "(max-width: 767px)";
 
 export default function Provider({ children }: { children: React.ReactNode }) {
-    const contentRef = useRef<ContentSnapshot>({
-        html: "",
-        json: null,
+    const form = useForm<CreateLongFormSchema>({
+        resolver: zodResolver(createLongFormSchema),
+        defaultValues: {
+            title: "",
+            type: "LONGFORM",
+            status: "DRAFT",
+            htmlBody: "",
+            jsonBody: { type: "doc", content: [] },
+        },
     });
-    const [contentStatus, setContentStatus] = useState<ContentStatus>("draft");
     const [tocOpen, setTocOpen] = useState(false);
 
     useEffect(() => {
@@ -35,35 +43,28 @@ export default function Provider({ children }: { children: React.ReactNode }) {
         mobile.addEventListener("change", onChange);
         return () => mobile.removeEventListener("change", onChange);
     }, []);
-    
-    const setContent = useCallback((html: string, json: Record<string, any> | null) => {
-        contentRef.current = { html, json };
-    }, []);
-    const getContent = useCallback(() => {
-        return contentRef.current;
-    }, []);
+
     const toggleToc = useCallback(() => {
         setTocOpen((open) => !open);
     }, []);
     const actions = useMemo<NewLongFormContextActions>(() => ({
-        setContentStatus,
-        setContent,
-        getContent,
         setTocOpen,
         toggleToc,
-    }), [setContentStatus, setContent, getContent, toggleToc]);
+    }), [setTocOpen, toggleToc]);
     const state = useMemo<NewLongFormContextState>(
-        () => ({ contentStatus, tocOpen }),
-        [contentStatus, tocOpen],
+        () => ({ tocOpen }),
+        [tocOpen],
     );
 
     return (
-        <ActionsContext.Provider value={actions}>
-            <StateContext.Provider value={state}>
-                <div className="flex min-h-0 flex-1 flex-col overflow-hidden">
-                    {children}
-                </div>
-            </StateContext.Provider>
-        </ActionsContext.Provider>
+        <FormProvider {...form}>
+            <ActionsContext.Provider value={actions}>
+                <StateContext.Provider value={state}>
+                    <div className="flex min-h-0 flex-1 flex-col overflow-hidden">
+                        {children}
+                    </div>
+                </StateContext.Provider>
+            </ActionsContext.Provider>
+        </FormProvider>
     )
 }

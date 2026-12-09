@@ -20,19 +20,24 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip
 import {
     useNewLongFormActions,
     useNewLongFormState,
-    ContentStatus,
+    type ContentStatus,
 } from "./context";
 import { useCallback } from "react";
+import { LongFormMutation } from "@/mutation/long-form.mutation";
+import { useMutation } from "@tanstack/react-query";
+import { Spinner } from "@/components/ui/spinner";
+import { useFormContext } from "react-hook-form";
+import type { CreateLongFormSchema } from "@/schema/content/long-form.schema";
 
 export function NewLongFormHeader() {
     const { tocOpen } = useNewLongFormState();
-    const { setContentStatus, getContent, toggleToc } = useNewLongFormActions();
+    const { toggleToc } = useNewLongFormActions();
+    const { handleSubmit } = useFormContext<CreateLongFormSchema>();
+    const { mutate: createLongForm, isPending } = useMutation(LongFormMutation.create());
 
-    const handleSubmit = useCallback((status: ContentStatus) => {
-        setContentStatus(status);
-        const { html, json } = getContent();
-        console.log(html, json, status);
-    }, [setContentStatus, getContent]);
+    const submit = useCallback((status: ContentStatus) => {
+        void handleSubmit((values) => createLongForm({ ...values, status }))();
+    }, [handleSubmit, createLongForm]);
 
     return (
         <AppHeaderSlot className="flex items-center justify-between">
@@ -70,16 +75,21 @@ export function NewLongFormHeader() {
                 <DropdownMenu>
                     <DropdownMenuTrigger
                         render={
-                            <Button size="sm">
-                                <GitCommitVertical /> <span className="hidden md:inline">Submit</span>
+                            <Button
+                                size="sm"
+                            >
+                                {isPending ? <Spinner /> : <GitCommitVertical />}
+                                <span className="hidden md:inline">
+                                    {isPending ? "Submitting..." : "Submit"}
+                                </span>
                             </Button>
                         }
                     />
                     <DropdownMenuContent align="end">
-                        <DropdownMenuItem onClick={() => handleSubmit("draft")}>
+                        <DropdownMenuItem onClick={() => submit("DRAFT")} disabled={isPending}>
                             <Save /> <span className="hidden md:inline">Save Draft</span>
                         </DropdownMenuItem>
-                        <DropdownMenuItem onClick={() => handleSubmit("published")}>
+                        <DropdownMenuItem onClick={() => submit("PUBLISHED")} disabled={isPending}>
                             <Send /> <span className="hidden md:inline">Publish</span>
                         </DropdownMenuItem>
                         {/* <DropdownMenuItem disabled onClick={() => setContentStatus("scheduled")}>
