@@ -3,7 +3,7 @@ import { EditLongFormHeader } from "@/components/page/admin/long-form/edit/heade
 import { QueryClient } from "@tanstack/react-query";
 import { HydrationBoundary } from "@tanstack/react-query";
 import { dehydrate } from "@tanstack/react-query";
-import { LongFormQuery } from "@/query/long-form.query";
+import { LongFormQuery } from "@/query/server/long-form.query.server";
 import { io } from "next/cache";
 import { Suspense } from "react";
 import Provider from "./provider";
@@ -24,15 +24,14 @@ async function Prefetch({ params }: Props) {
     await io();
     const { slug } = await params;
     const queryClient = new QueryClient();
-    await queryClient.query(
-        LongFormQuery.editItem(slug)
-    );
+    await queryClient.query(LongFormQuery.editItem(slug));
+
     return (
-        <Provider slug={slug}>
-            <EditLongFormHeader />
-            <HydrationBoundary state={dehydrate(queryClient)}>
+        <HydrationBoundary state={dehydrate(queryClient)}>
+            <Provider slug={slug}>
+                <EditLongFormHeader />
                 <EditLongForm slug={slug} />
-            </HydrationBoundary>
-        </Provider>
-    )
+            </Provider>
+        </HydrationBoundary>
+    );
 }

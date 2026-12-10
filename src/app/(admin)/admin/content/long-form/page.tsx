@@ -7,7 +7,7 @@ import {
     dehydrate,
     QueryClient
 } from "@tanstack/react-query";
-import { LongFormQuery } from "@/query/long-form.query";
+import { LongFormQuery } from "@/query/server/long-form.query.server";
 
 export default function Page() {
     return (

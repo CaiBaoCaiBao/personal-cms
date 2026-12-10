@@ -1,15 +1,5 @@
-import { ERROR_STATUS } from "@/lib";
+import { AppError, ERROR_STATUS } from "@/lib";
 import { Module } from "@/type/globals.type";
-
-export class ActionError extends Error {
-    readonly error: ClientError;
-
-    constructor(error: ClientError) {
-        super(error.message);
-        this.name = "ActionError";
-        this.error = error;
-    }
-}
 
 /** @description 返回给浏览器的错误。只保留可序列化字段，不包含服务端的 cause。 */
 export type ClientError = {
@@ -36,3 +26,16 @@ export type ErrorResult = {
 }
 
 export type Result<T> = SuccessResult<T> | ErrorResult;
+
+export function toClientError(error: AppError): ClientError {
+    return {
+        message: error.message,
+        code: error.code,
+        status: error.status,
+        module: error.module,
+        except: error.except,
+        details: error.details,
+        errorId: error.errorId,
+        timestamp: error.timestamp,
+    };
+}
