@@ -74,7 +74,7 @@ function EditorRoot(props: Props) {
 
     return (
         <Tiptap editor={editor}>
-            <div className={cn("flex min-h-full flex-1 flex-col typeset typeset-article", className)}>
+            <div className={cn("flex flex-col typeset typeset-article", className)}>
                 {children}
             </div>
         </Tiptap>
@@ -85,7 +85,7 @@ function EditorBody(props: React.ComponentProps<typeof TiptapContent>) {
     return (
         <TiptapContent
             {...props}
-            className={cn("min-h-0 flex-1", props.className)}
+            className={cn(props.className)}
         />
     )
 }

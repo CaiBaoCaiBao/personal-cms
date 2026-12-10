@@ -16,12 +16,16 @@ import {
     DropdownMenuContent,
     DropdownMenuItem,
 } from "@/components/ui/dropdown-menu";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
+import {
+    Tooltip,
+    TooltipContent,
+    TooltipTrigger
+} from "@/components/ui/tooltip";
 import {
     useNewLongFormActions,
     useNewLongFormState,
-    type ContentStatus,
 } from "./context";
+import { type ContentStatus } from "@/type/globals.type";
 import { useCallback } from "react";
 import { LongFormMutation } from "@/mutation/long-form.mutation";
 import { useMutation } from "@tanstack/react-query";

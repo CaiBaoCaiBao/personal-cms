@@ -1,7 +1,4 @@
 import { createContext, useContext } from "react";
-import { CONTENT_STATUS } from "@/constant/content-base.constant";
-
-export type ContentStatus = typeof CONTENT_STATUS[number];
 
 export type NewLongFormContextState = {
     tocOpen: boolean;

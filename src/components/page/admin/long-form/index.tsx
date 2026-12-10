@@ -20,7 +20,6 @@ export function LongForm() {
         pageSize: 10
     }
     const { data } = useQuery(LongFormQuery.list(query, page));
-    console.log(data)
     return (<>
         LongForm
     </>)

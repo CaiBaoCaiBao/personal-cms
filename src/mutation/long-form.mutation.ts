@@ -2,10 +2,11 @@ import {
     LONG_FORM_MUTATION_KEY,
     LONG_FORM_QUERY_KEY
 } from "@/constant/long-form.constant";
-import { CreateLongFormSchema } from "@/schema/content/long-form.schema";
+import { CreateLongFormSchema, UpdateLongFormSchema } from "@/schema/content/long-form.schema";
 import { mutationOptions } from "@tanstack/react-query";
-import { createLongFormAction } from "@/action/content/long-form.action";
+import { createLongFormAction, updateLongFormAction } from "@/action/content/long-form.action";
 import { toast } from "@/components/ui/toast";
+import { IdQueryForm } from "@/schema/globals.schema";
 
 export class LongFormMutation {
     static create() {
@@ -24,6 +25,36 @@ export class LongFormMutation {
                 toast.add({
                     title: "Success",
                     description: "Long form created successfully",
+                    type: "success"
+                })
+            },
+            onError: (error) => {
+                toast.add({
+                    title: "Error",
+                    description: error.message || "Something went wrong",
+                    type: "error"
+                })
+            }
+        })
+    }
+    static update() {
+        return mutationOptions({
+            mutationKey: LONG_FORM_MUTATION_KEY.update(),
+            mutationFn: async (data: { id: IdQueryForm, data: UpdateLongFormSchema }) => {
+                const res = await updateLongFormAction(data);
+                if (!res.ok) throw new Error(res.error.message);
+                return res.data;
+            },
+            onSuccess: (data, _id, _result, context) => {
+                context.client.invalidateQueries({
+                    queryKey: LONG_FORM_QUERY_KEY.view({ slug: data }),
+                });
+                context.client.invalidateQueries({
+                    queryKey: LONG_FORM_QUERY_KEY.edit({ slug: data }),
+                });
+                toast.add({
+                    title: "Success",
+                    description: "Long form updated successfully",
                     type: "success"
                 })
             },

@@ -17,8 +17,7 @@ import {
     createLongFormSchema,
     type CreateLongFormSchema,
 } from "@/schema/content/long-form.schema";
-
-const MOBILE_QUERY = "(max-width: 767px)";
+import { useIsMobile } from "@/hooks/use-mobile";
 
 export default function Provider({ children }: { children: React.ReactNode }) {
     const form = useForm<CreateLongFormSchema>({
@@ -31,18 +30,13 @@ export default function Provider({ children }: { children: React.ReactNode }) {
             jsonBody: { type: "doc", content: [] },
         },
     });
+    const isMobile = useIsMobile();
     const [tocOpen, setTocOpen] = useState(false);
 
     useEffect(() => {
-        const mobile = window.matchMedia(MOBILE_QUERY);
-        setTocOpen(!mobile.matches);
-
-        const onChange = () => {
-            if (mobile.matches) setTocOpen(false);
-        };
-        mobile.addEventListener("change", onChange);
-        return () => mobile.removeEventListener("change", onChange);
-    }, []);
+        if (isMobile) setTocOpen(false);
+        else setTocOpen(true); // 若希望桌面默认展开
+      }, [isMobile]);
 
     const toggleToc = useCallback(() => {
         setTocOpen((open) => !open);
