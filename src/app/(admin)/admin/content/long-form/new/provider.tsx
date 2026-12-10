@@ -36,7 +36,7 @@ export default function Provider({ children }: { children: React.ReactNode }) {
     useEffect(() => {
         if (isMobile) setTocOpen(false);
         else setTocOpen(true); // 若希望桌面默认展开
-      }, [isMobile]);
+    }, [isMobile]);
 
     const toggleToc = useCallback(() => {
         setTocOpen((open) => !open);

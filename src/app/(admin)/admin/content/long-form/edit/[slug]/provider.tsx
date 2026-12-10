@@ -66,13 +66,13 @@ export default function Provider({
     }), [setTocOpen, toggleToc]);
     const state = useMemo<EditLongFormContextState>(
         () => ({
-          tocOpen,
-          contentId: data?.id ?? null,
-          slug,
-          status: data?.status as ContentStatus,
+            tocOpen,
+            contentId: data?.id ?? null,
+            slug,
+            status: data?.status as ContentStatus,
         }),
         [tocOpen, data?.id, slug, data?.status],
-      );
+    );
 
     return (
         <FormProvider {...form}>

@@ -38,8 +38,8 @@ export const logicDeleteLongFormAction = actionHandler({
     module: "CONTENT",
     schema: idQuerySchema,
     handler: async (input) => {
-        await LongFormService.logicDelete(input);
-        return { ok: true };
+        const data = await LongFormService.logicDelete(input);
+        return { ok: true, data };
     }
 })
 
@@ -47,7 +47,7 @@ export const removeLongFormAction = actionHandler({
     module: "CONTENT",
     schema: idQuerySchema,
     handler: async (input) => {
-        await LongFormService.remove(input);
-        return { ok: true };
+        const data = await LongFormService.remove(input);
+        return { ok: true, data };
     }
 })

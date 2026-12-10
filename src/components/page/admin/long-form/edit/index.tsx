@@ -19,11 +19,11 @@ export function EditLongForm({ slug }: Props) {
     }
     if (!data) return <div role="status">Loading...</div>;
 
-    return (
+    return (<>
         <LongFormEditorShell
             tocOpen={tocOpen}
             onTocOpenChange={setTocOpen}
             content={data.body}
         />
-    );
+    </>);
 }

@@ -7,7 +7,7 @@ import {
     useEditLongFormState,
 } from "./context";
 import { type ContentStatus } from "@/type/globals.type";
-import { useCallback, useMemo } from "react";
+import { useCallback, useMemo, useState } from "react";
 import { LongFormMutation } from "@/mutation/long-form.mutation";
 import { useMutation } from "@tanstack/react-query";
 import { Spinner } from "@/components/ui/spinner";
@@ -20,7 +20,7 @@ import {
     DropdownMenuItem,
 } from "@/components/ui/dropdown-menu";
 import {
-    ArrowLeft,
+    Trash2,
     Save,
     Send,
     GitCommitVertical,
@@ -34,29 +34,64 @@ import {
     TooltipTrigger
 } from "@/components/ui/tooltip";
 import { ALLOWED } from "@/constant/long-form.constant";
+import {
+    AlertDialog,
+    AlertDialogTrigger,
+    AlertDialogContent,
+    AlertDialogHeader,
+    AlertDialogTitle,
+    AlertDialogDescription,
+    AlertDialogFooter,
+    AlertDialogCancel,
+    AlertDialogAction,
+} from "@/components/ui/alert-dialog";
+import { useRouter } from "next/navigation";
 
 export function EditLongFormHeader() {
     const { tocOpen, contentId, status } = useEditLongFormState();
     const { toggleToc } = useEditLongFormActions();
-    const { handleSubmit } = useFormContext<UpdateLongFormSchema>();
-    const { mutateAsync: updateLongForm, isPending } = useMutation(LongFormMutation.update());
+    const { handleSubmit, watch } = useFormContext<UpdateLongFormSchema>();
+    const { mutate: updateLongForm, isPending: isUpdating } = useMutation(LongFormMutation.update());
+    const { mutateAsync: deleteLongForm, isPending: isDeleting } = useMutation(LongFormMutation.logicDelete());
+    const router = useRouter();
+    const [open, setOpen] = useState(false);
 
+    const title = watch("title");
+    const displayTitle = title?.trim() ? title : "Untitled";
     const submit = useCallback((status: ContentStatus) => {
         if (!contentId) return;
         void handleSubmit(async (values) => {
-            await updateLongForm({ id: contentId, data: { ...values, status } });
+            updateLongForm({ id: contentId, data: { ...values, status } });
         })();
     }, [handleSubmit, updateLongForm, contentId]);
+
+    const onDeleteOpenChange = useCallback(
+        (next: boolean) => {
+            if (isDeleting) return;
+            setOpen(next);
+        },
+        [isDeleting],
+    );
+    const handleDelete = useCallback(async () => {
+        if (!contentId) return;
+        setOpen(false);
+        try {
+            await deleteLongForm(contentId);
+            router.replace("/admin/content/long-form");
+        } catch {
+            // onError toast already handled by mutation
+        }
+    }, [deleteLongForm, contentId, router]);
     const operatBtns = useMemo(() => status ? ALLOWED[status] : [], [status]);
     return (
         <AppHeaderSlot className="flex items-center justify-between">
             <div className="flex items-center gap-2">
                 <Button
                     size="sm"
-                    render={<Link href="/admin/content/long-form" />}
+                    render={<Link href="/admin/content/long-form/new" />}
                     nativeButton={false}
                 >
-                    List
+                    New
                 </Button>
                 <Tooltip>
                     <TooltipTrigger
@@ -80,22 +115,60 @@ export function EditLongFormHeader() {
                 </Tooltip>
             </div>
             <div className="flex items-center gap-2">
-                <Button
-                    size="sm"
-                    render={<Link href="/admin/content/long-form/new" />}
-                    nativeButton={false}
-                >
-                    New
-                </Button>
+                <AlertDialog open={open} onOpenChange={onDeleteOpenChange}>
+                    <AlertDialogTrigger
+                        render={
+                            <Button
+                                size="sm"
+                                variant="destructive"
+                                disabled={isDeleting || !contentId}
+                                aria-busy={isDeleting}
+                                aria-label={isDeleting ? "Deleting" : "Delete"}
+                            >
+                                {isDeleting ? <Spinner /> : <Trash2 />}
+                                <span className="hidden md:inline">
+                                    {isDeleting ? "Deleting..." : "Delete"}
+                                </span>
+                            </Button>
+                        }
+                    />
+                    <AlertDialogContent size="sm">
+                        <AlertDialogHeader>
+                            <AlertDialogTitle>
+                                Move 《{displayTitle}》 to trash?
+                            </AlertDialogTitle>
+                            <AlertDialogDescription>
+                                You can restore it from trash within 30 days.
+                            </AlertDialogDescription>
+                        </AlertDialogHeader>
+                        <AlertDialogFooter>
+                            <AlertDialogCancel disabled={isDeleting}>Cancel</AlertDialogCancel>
+                            <AlertDialogAction
+                                variant="destructive"
+                                onClick={handleDelete}
+                                disabled={isDeleting}
+                            >
+                                <Trash2 />
+                                <span className="hidden md:inline">
+                                    Move to trash
+                                </span>
+                                <span className="md:hidden">
+                                    Move
+                                </span>
+                            </AlertDialogAction>
+                        </AlertDialogFooter>
+                    </AlertDialogContent>
+                </AlertDialog>
+
                 <DropdownMenu>
                     <DropdownMenuTrigger
                         render={
                             <Button
                                 size="sm"
                             >
-                                {isPending ? <Spinner /> : <GitCommitVertical />}
+                                {isUpdating ? <Spinner /> : <GitCommitVertical />}
                                 <span className="hidden md:inline">
-                                    {isPending ? "Submitting..." : "Submit"}
+                                    {isUpdating ? "Submitting..." : "Submit"}
                                 </span>
                             </Button>
                         }
@@ -104,7 +177,7 @@ export function EditLongFormHeader() {
                         {operatBtns.includes("DRAFT") && (
                             <DropdownMenuItem
                                 onClick={() => submit("DRAFT")}
-                                disabled={isPending || !contentId}
+                                disabled={isUpdating || !contentId}
                             >
                                 <Save /> Save Draft
                             </DropdownMenuItem>
@@ -112,14 +185,14 @@ export function EditLongFormHeader() {
                         {operatBtns.includes("PUBLISHED") && (
                             <DropdownMenuItem
                                 onClick={() => submit("PUBLISHED")}
-                                disabled={isPending || !contentId}>
+                                disabled={isUpdating || !contentId}>
                                 <Send /> Publish
                             </DropdownMenuItem>
                         )}
                         {operatBtns.includes("ARCHIVED") && (
                             <DropdownMenuItem
                                 onClick={() => submit("ARCHIVED")}
-                                disabled={isPending || !contentId}>
+                                disabled={isUpdating || !contentId}>
                                 <Archive /> Archive
                             </DropdownMenuItem>
                         )}

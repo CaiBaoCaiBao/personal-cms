@@ -4,7 +4,7 @@ import {
 } from "@/constant/long-form.constant";
 import { CreateLongFormSchema, UpdateLongFormSchema } from "@/schema/content/long-form.schema";
 import { mutationOptions } from "@tanstack/react-query";
-import { createLongFormAction, updateLongFormAction } from "@/action/content/long-form.action";
+import { createLongFormAction, logicDeleteLongFormAction, updateLongFormAction } from "@/action/content/long-form.action";
 import { toast } from "@/components/ui/toast";
 import { IdQueryForm } from "@/schema/globals.schema";
 
@@ -55,6 +55,33 @@ export class LongFormMutation {
                 toast.add({
                     title: "Success",
                     description: "Long form updated successfully",
+                    type: "success"
+                })
+            },
+            onError: (error) => {
+                toast.add({
+                    title: "Error",
+                    description: error.message || "Something went wrong",
+                    type: "error"
+                })
+            }
+        })
+    }
+    static logicDelete() {
+        return mutationOptions({
+            mutationKey: LONG_FORM_MUTATION_KEY.delete(),
+            mutationFn: async (data: IdQueryForm) => {
+                const res = await logicDeleteLongFormAction(data);
+                if (!res.ok) throw new Error(res.error.message);
+                return res.data;
+            },
+            onSuccess: (data, _id, _result, context) => {
+                context.client.invalidateQueries({
+                    queryKey: LONG_FORM_QUERY_KEY.all(),
+                })
+                toast.add({
+                    title: "Success",
+                    description: `Long form 《${data}》 moved to trash successfully`,
                     type: "success"
                 })
             },

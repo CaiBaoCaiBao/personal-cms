@@ -5,9 +5,9 @@ import { ContentStatus } from "@/type/globals.type";
 const BASE = "long-form" as const;
 
 export const LONG_FORM_QUERY_KEY = {
-    all: () => [BASE] as const,
+    all: () => [BASE, "all"] as const,
     list: (query: QueryLongFormSchema, page: PaginationForm) =>
-        [BASE, "list", query, page] as const,
+        [...LONG_FORM_QUERY_KEY.all(), "list", query, page] as const,
     edit: (slug: SlugQueryForm) => [BASE, "edit", slug] as const,
     view: (slug: SlugQueryForm) => [BASE, "view", slug] as const,
 }
