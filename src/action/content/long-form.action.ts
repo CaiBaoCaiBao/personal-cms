@@ -1,23 +1,40 @@
 "use server";
 import { z } from "zod";
-import { ContentService } from "@/service";
+import { LongFormService } from "@/service";
 import { actionHandler } from "../action-handler";
 import {
     createLongFormSchema,
-    queryLongFormSchema
+    queryLongFormSchema,
+    updateLongFormSchema,
 } from "@/schema/content/long-form.schema";
 import {
+    idQuerySchema,
     paginationQuerySchema,
     slugQuerySchema
- } from "@/schema/globals.schema";
+} from "@/schema/globals.schema";
+import { BadRequestError } from "@/lib";
 
 
 export const createLongFormAction = actionHandler({
     module: "CONTENT",
     schema: createLongFormSchema,
     handler: async (input) => {
-        const data = await ContentService.createContent(input);
+        if (input.status === "ARCHIVED") throw new BadRequestError("CONTENT", "content status is invalid");
+        const data = await LongFormService.createLongForm(input);
         return { ok: true, data };
+    }
+})
+
+const updateLongFormActionSchema = z.object({
+    id: idQuerySchema,
+    data: updateLongFormSchema,
+});
+export const updateLongFormAction = actionHandler({
+    module: "CONTENT",
+    schema: updateLongFormActionSchema,
+    handler: async ({ id, data }) => {
+        const slug = await LongFormService.updateLongForm(id, data);
+        return { ok: true, data: slug };
     }
 })
 
@@ -29,7 +46,7 @@ export const queryLongFormAction = actionHandler({
     module: "CONTENT",
     schema: queryLongFormActionSchema,
     handler: async ({ query, page }) => {
-        const data = await ContentService.lists(query, page);
+        const data = await LongFormService.lists(query, page);
         return { ok: true, data };
     }
 })
@@ -38,7 +55,7 @@ export const queryLongFormEditAction = actionHandler({
     module: "CONTENT",
     schema: slugQuerySchema,
     handler: async (input) => {
-        const data = await ContentService.getEditItem(input);
+        const data = await LongFormService.getEditItem(input);
         return { ok: true, data };
     }
 })

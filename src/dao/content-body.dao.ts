@@ -18,7 +18,7 @@ export class ContentBodyDao {
         }
     };
 
-    static async update(data: ContentBodyInput, orm: Tx["orm"] = db.orm): Promise<void> {
+    static async update(data: Partial<ContentBodyInput>, orm: Tx["orm"] = db.orm): Promise<void> {
         const { contentId, ...rest } = data;
         try {
             await orm.public.ContentBody.where({ contentId }).update(rest);

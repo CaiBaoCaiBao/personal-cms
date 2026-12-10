@@ -6,8 +6,13 @@ import {
 
 export const contentBaseSchema = z.object({
     title: z.string().min(1, "标题不能为空").max(100, "标题太长了，请缩减到100词以内"),
-    type: z.enum(CONTENT_TYPE),
+    type: z.enum(CONTENT_TYPE,"不被允许的内容"),
     status: z.enum(CONTENT_STATUS),
+});
+
+export const updateContentBaseSchema = z.object({
+    title: z.string().min(1, "标题不能为空").max(100, "标题太长了，请缩减到100词以内").optional(),
+    status: z.enum(CONTENT_STATUS).optional(),
 });
 
 export const contentBaseQuerySchema = z.object({

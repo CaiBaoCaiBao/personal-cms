@@ -18,9 +18,17 @@ const tipTapNodeSchema: z.ZodType<JSONContent> = z.lazy(() =>
     })
 )
 
-export const constBodySchema = z.object({
+export const contentBodySchema = z.object({
     htmlBody: z.string().min(1, "HTML内容不能为空"),
     jsonBody: tipTapNodeSchema,
 });
+
+export const updateContentBodySchema = z.object({
+    htmlBody: z.string().min(1, "HTML内容不能为空").optional(),
+    jsonBody: tipTapNodeSchema.optional(),
+}).refine(
+    (d) => (d.htmlBody == null) === (d.jsonBody == null),
+    { message: "htmlBody 与 jsonBody 需同时提供" }
+);
 
 export type JsonBody = z.input<typeof tipTapNodeSchema>;

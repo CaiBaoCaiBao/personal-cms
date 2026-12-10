@@ -12,7 +12,7 @@ export const contentBaseListFields = contentBaseColumns(
     "id", "title", "slug", "type", "status"
 );
 export const contentBaseFields = contentBaseColumns(
-    "id", "title", "slug", "type", "status", "publishedAt", "updatedAt"
+    "id", "title", "slug", "type", "status", "publishedAt", "updatedAt", "archivedAt"
 );
 export type ContentBaseListRow = Row<ContentBaseOutput, typeof contentBaseListFields>;
 export type ContentBaseRow = Row<ContentBaseOutput, typeof contentBaseFields>;

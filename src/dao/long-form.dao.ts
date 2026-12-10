@@ -18,7 +18,7 @@ export class LongFormDao {
         }
     };
 
-    static async update(data: LongFormInput, orm: Tx["orm"] = db.orm): Promise<void> {
+    static async update(data: Partial<LongFormInput>, orm: Tx["orm"] = db.orm): Promise<void> {
         const { contentId, ...rest } = data;
         try {
             await orm.public.LongForm.where({ contentId }).update(rest);

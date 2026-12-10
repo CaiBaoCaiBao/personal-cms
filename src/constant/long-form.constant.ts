@@ -1,5 +1,6 @@
 import { QueryLongFormSchema } from "@/schema/content/long-form.schema";
 import { PaginationForm, SlugQueryForm } from "@/schema/globals.schema";
+import { ContentStatus } from "@/type/globals.type";
 
 const BASE = "long-form" as const;
 
@@ -15,4 +16,10 @@ export const LONG_FORM_MUTATION_KEY = {
     create: () => [BASE, "create"] as const,
     update: () => [BASE, "update"] as const,
     delete: () => [BASE, "delete"] as const,
+}
+
+export const ALLOWED: Record<ContentStatus, ContentStatus[]> = {
+    DRAFT: ["DRAFT", "PUBLISHED"],
+    PUBLISHED: ["PUBLISHED", "ARCHIVED"],
+    ARCHIVED: ["PUBLISHED"],
 }
