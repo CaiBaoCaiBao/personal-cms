@@ -5,6 +5,11 @@ export const idQuerySchema = z.preprocess(
     z.uuidv7("Invalid ID")
 );
 
+export const slugQuerySchema = z.preprocess(
+    (val) => (val === void 0 ? void 0 : String(val)),
+    z.string().min(1, "Invalid slug")
+);
+
 export const paginationQuerySchema = z.object({
     pageIndex: z.preprocess(
         (val) => (val === void 0 ? void 0 : Number(val)),
@@ -29,6 +34,9 @@ export const orderQuerySchema = <T extends z.ZodObject>(schema: T) =>
 
 export type IdQueryForm = z.input<typeof idQuerySchema>;
 export type IdQueryDTO = z.output<typeof idQuerySchema>;
+
+export type SlugQueryForm = z.input<typeof slugQuerySchema>;
+export type SlugQueryDTO = z.output<typeof slugQuerySchema>;
 
 export type PaginationForm = z.input<typeof paginationQuerySchema>;
 export type PaginationDTO = z.output<typeof paginationQuerySchema>;

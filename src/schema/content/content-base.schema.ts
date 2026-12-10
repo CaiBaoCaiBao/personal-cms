@@ -5,7 +5,7 @@ import {
 } from "@/constant/content-base.constant";
 
 export const contentBaseSchema = z.object({
-    title: z.string().min(1, "标题不能为空"),
+    title: z.string().min(1, "标题不能为空").max(100, "标题太长了，请缩减到100词以内"),
     type: z.enum(CONTENT_TYPE),
     status: z.enum(CONTENT_STATUS),
 });

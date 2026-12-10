@@ -3,53 +3,59 @@ import {
     CreateLongFormDTO,
     QueryLongFormDTO,
 } from "@/schema/content/long-form.schema";
-import { PaginationDTO } from "@/schema/globals.schema";
+import { PaginationDTO, SlugQueryDTO } from "@/schema/globals.schema";
 import {
     ContentBaseDao,
     ContentBodyDao,
     LongFormDao
 } from "@/dao";
 import { db } from "@/prisma/db";
+import { NotFoundError } from "@/lib";
+import {
+    LongFormEditVO,
+    LongFormListVO
+} from "@/type/content.type";
 import getSlug from "speakingurl";
-import { ConflictError } from "@/lib/errors/app-error";
-import { LongFormListVO } from "@/type/content.type";
+import { JSONContent } from "@tiptap/core";
+import { pinyin } from "pinyin-pro";
+import { uuidv7 } from "uuidv7";
 
 export class ContentService {
-    static readonly MAX_SLUG_ATTEMPTS = 100 as const;
-    static readonly SLUG_CONSTRAINT = "content_base_slug_key" as const; // 约束名
+
     static async createContent(dto: CreateLongFormDTO): Promise<string> {
-        const baseSlug = getSlug(dto.title, { separator: '-' });
-        let created: string = "";
-        for (let attempt = 1; attempt <= this.MAX_SLUG_ATTEMPTS; attempt++) {
-            const slug = attempt === 1 ? baseSlug : `${baseSlug}-${attempt}`;
-            try {
-                created = await db.transaction(async (tx) => {
-                    const contentId = await ContentBaseDao.insert({
-                        title: dto.title,
-                        slug: slug,
-                        type: dto.type,
-                        status: dto.status,
-                        archivedAt: null,
-                        publishedAt: dto.status === 'PUBLISHED' ? new Date() : null
-                    }, tx.orm);
-                    await ContentBodyDao.insert({
-                        contentId: contentId,
-                        htmlBody: dto.htmlBody,
-                        jsonBody: dto.jsonBody
-                    }, tx.orm)
-                    await LongFormDao.insert({
-                        contentId: contentId,
-                        excerpt: dto.excerpt ?? dto.title,
-                    }, tx.orm)
-                    return contentId;
-                })
-            } catch (error) {
-                if (!this.isSlugConflict(error) || attempt === this.MAX_SLUG_ATTEMPTS) {
-                    throw error;
-                }
-            }
-        }
-        return created;
+        const parts = pinyin(dto.title, {
+            toneType: "none",
+            type: "array",
+            nonZh: "consecutive",
+        }) as string[];
+        const baseSlug = getSlug(
+            parts.join(" "),
+            { separator: '-', truncate: 60, }
+        ) || dto.type.toLowerCase();
+        const contentId = uuidv7();
+        const short = contentId.replaceAll("-", "").slice(-6);
+        const slug = `${baseSlug}-${short}`;
+        await db.transaction(async (tx) => {
+            await ContentBaseDao.insert({
+                id: contentId,
+                title: dto.title,
+                slug: slug,
+                type: dto.type,
+                status: dto.status,
+                archivedAt: null,
+                publishedAt: dto.status === 'PUBLISHED' ? new Date() : null
+            }, tx.orm);
+            await ContentBodyDao.insert({
+                contentId: contentId,
+                htmlBody: dto.htmlBody,
+                jsonBody: dto.jsonBody
+            }, tx.orm)
+            await LongFormDao.insert({
+                contentId: contentId,
+                excerpt: dto.excerpt ?? dto.title,
+            }, tx.orm)
+        });
+        return slug;
     }
 
     static async lists(dto: QueryLongFormDTO, page: PaginationDTO): Promise<{
@@ -76,15 +82,17 @@ export class ContentService {
         return { list: longFormList, total };
     }
 
-    private static isSlugConflict(error: unknown): boolean {
-        if (!(error instanceof ConflictError)) return false;
-
-        const details = error.details;
-        return (
-            typeof details === "object" &&
-            details !== null &&
-            "constraint" in details &&
-            details.constraint === this.SLUG_CONSTRAINT
-        );
+    static async getEditItem(dto: SlugQueryDTO): Promise<LongFormEditVO> {
+        const item = await ContentBaseDao.queryOne({ slug: dto });
+        if (!item) throw new NotFoundError("CONTENT", "The long-form is not exists.");
+        const [body, longForm] = await Promise.all([
+            ContentBodyDao.queryOne(item.id),
+            LongFormDao.queryOne(item.id)
+        ])
+        return {
+            ...item,
+            body: body?.jsonBody as JSONContent,
+            excerpt: longForm?.excerpt ?? '',
+        }
     }
 }

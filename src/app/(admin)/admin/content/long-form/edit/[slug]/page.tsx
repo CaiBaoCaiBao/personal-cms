@@ -8,7 +8,7 @@ import { io } from "next/cache";
 import { Suspense } from "react";
 
 interface Props {
-    params: Promise<{ id: string }>;
+    params: Promise<{ slug: string }>;
 }
 
 export default async function Page({ params }: Props) {
@@ -22,15 +22,14 @@ export default async function Page({ params }: Props) {
 
 async function Prefetch({ params }: Props) {
     await io();
-    const { id } = await params;
+    const { slug } = await params;
     const queryClient = new QueryClient();
-    // await queryClient.query(
-    //     LongFormQuery.get(id)
-    // );
+    await queryClient.query(
+        LongFormQuery.editItem(slug)
+    );
     return (
         <HydrationBoundary state={dehydrate(queryClient)}>
-            {id}
-            <EditLongForm />
+            <EditLongForm slug={slug} />
         </HydrationBoundary>
     )
 }

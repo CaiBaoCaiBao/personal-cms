@@ -42,4 +42,12 @@ export type LongFormListVO = {
     title: string;
     slug: string;
     excerpt: string;
-}
+};
+export type LongFormEditVO = ContentBaseRow &{
+    excerpt: string;
+    body: JSONContent;
+};
+export type LongFormViewVO = ContentBaseRow &{
+    excerpt: string;
+    body: string;
+};

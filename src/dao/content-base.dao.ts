@@ -14,7 +14,7 @@ import { orderByField } from "@prisma/orm-postgres/orm-client";
 type ContentBaseFields = FieldInputTypes["public"]["ContentBase"];
 
 export type ContentBaseInput = Pick<ContentBaseFields,
-    "title" | "slug" | "type" | "archivedAt" | "publishedAt" | "status"
+    "id" | "title" | "slug" | "type" | "archivedAt" | "publishedAt" | "status"
 >;
 
 type SortItem = { field: "publishedAt" | "createdAt"; order?: "asc" | "desc" };

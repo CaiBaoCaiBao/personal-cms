@@ -6,7 +6,10 @@ import {
     createLongFormSchema,
     queryLongFormSchema
 } from "@/schema/content/long-form.schema";
-import { paginationQuerySchema } from "@/schema/globals.schema";
+import {
+    paginationQuerySchema,
+    slugQuerySchema
+ } from "@/schema/globals.schema";
 
 
 export const createLongFormAction = actionHandler({
@@ -27,6 +30,15 @@ export const queryLongFormAction = actionHandler({
     schema: queryLongFormActionSchema,
     handler: async ({ query, page }) => {
         const data = await ContentService.lists(query, page);
+        return { ok: true, data };
+    }
+})
+
+export const queryLongFormEditAction = actionHandler({
+    module: "CONTENT",
+    schema: slugQuerySchema,
+    handler: async (input) => {
+        const data = await ContentService.getEditItem(input);
         return { ok: true, data };
     }
 })

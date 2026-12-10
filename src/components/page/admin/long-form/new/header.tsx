@@ -39,8 +39,8 @@ export function NewLongFormHeader() {
 
     const submit = useCallback((status: ContentStatus) => {
         void handleSubmit(async (values) => {
-            const contentId = await createLongForm({ ...values, status });
-            router.push(`/admin/content/long-form/edit/${contentId}`);
+            const slug = await createLongForm({ ...values, status });
+            router.push(`/admin/content/long-form/edit/${slug}`);
         })();
     }, [handleSubmit, createLongForm, router]);
 
