@@ -135,6 +135,20 @@ export class LongFormService {
         }
     }
 
+    static async logicDelete(dto: IdQueryDTO) {
+        const existing = await ContentBaseDao.queryOne({ id: dto });
+        if (!existing) throw new NotFoundError("CONTENT", "The long-form is not exists.");
+        if (existing.status === "ARCHIVED") throw new BadRequestError("CONTENT", "The long-form is already archived.");
+        await ContentBaseDao.logicDelete(dto);
+    }
+
+    static async remove(dto: IdQueryDTO) {
+        const existing = await ContentBaseDao.queryOne({ id: dto });
+        if (!existing) throw new NotFoundError("CONTENT", "The long-form is not exists.");
+        if (existing.status === "ARCHIVED") throw new BadRequestError("CONTENT", "The long-form is already archived.");
+        await ContentBaseDao.remove(dto);
+    }
+
     private static assertTransition(from: ContentStatus, to: ContentStatus) {
         if (!ALLOWED[from].includes(to)) {
             throw new BadRequestError("CONTENT", `不能从 ${from} 转到 ${to}`);

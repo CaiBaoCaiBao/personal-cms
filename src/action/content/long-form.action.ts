@@ -33,3 +33,21 @@ export const updateLongFormAction = actionHandler({
         return { ok: true, data: slug };
     }
 })
+
+export const logicDeleteLongFormAction = actionHandler({
+    module: "CONTENT",
+    schema: idQuerySchema,
+    handler: async (input) => {
+        await LongFormService.logicDelete(input);
+        return { ok: true };
+    }
+})
+
+export const removeLongFormAction = actionHandler({
+    module: "CONTENT",
+    schema: idQuerySchema,
+    handler: async (input) => {
+        await LongFormService.remove(input);
+        return { ok: true };
+    }
+})
