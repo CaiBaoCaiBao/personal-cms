@@ -12,9 +12,11 @@ interface Props {
     item: MenuBtnOptions;
     command: MenuCommand;
     editor: Editor;
+    /** 横向工具栏：仅图标，不占满宽度 */
+    compact?: boolean;
 }
 
-export function MenuBtn({ item, command, editor }: Props) {
+export function MenuBtn({ item, command, editor, compact = false }: Props) {
     const Icon = item.icon;
     const { isActive, isDisabled } = useEditorState({
         editor,
@@ -26,16 +28,17 @@ export function MenuBtn({ item, command, editor }: Props) {
 
     return (
         <Button
-            size="xs"
-            className="w-full justify-start"
+            size={compact ? "icon-sm" : "sm"}
+            className={compact ? "shrink-0" : "w-full justify-start"}
             onMouseDown={(event) => event.preventDefault()}
             onClick={() => command.run(editor)}
-            variant={isActive ? "secondary" : "outline"}
+            variant={isActive ? "secondary" : compact ? "ghost" : "outline"}
             disabled={isDisabled}
             aria-label={item.label}
+            aria-pressed={isActive}
         >
             <Icon />
-            {item.label}
+            {compact ? null : item.label}
         </Button>
     );
 }

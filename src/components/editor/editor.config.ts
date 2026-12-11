@@ -26,6 +26,7 @@ import {
     List,
     ListOrdered,
     ListTodo,
+    Search,
 } from "lucide-react";
 
 export type MenuScope = "fixed" | "global-floating" | "paragraph-floating" | "heading-floating";
@@ -73,7 +74,13 @@ export const editorMenuConfig: EditorConfig[] = [
                 label: "Redo",
                 icon: Redo,
                 scope: ["fixed"],
-            }
+            },
+            {
+                id: "find",
+                label: "Find",
+                icon: Search,
+                scope: ["fixed"],
+            },
         ]
     },
     {

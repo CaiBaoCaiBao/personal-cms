@@ -13,6 +13,7 @@ import { LinkPanel } from "@/components/editor/ui/link";
 import { ColorPanel } from "@/components/editor/ui/text-color";
 import { cn } from "@/lib";
 import { Field, FieldLabel, FieldError } from "@/components/ui/field";
+import { useIsMobile } from "@/hooks/use-mobile";
 
 type LongFormEditorFields = {
     title?: string;
@@ -45,6 +46,11 @@ export function LongFormEditorShell({
     const [findVisible, setFindVisible] = useState(false);
     const [findRequest, setFindRequest] = useState(0);
     const [toc, setToc] = useState<TocItem[]>([]);
+    const isMobile = useIsMobile();
+    const openFind = useCallback(() => {
+        setFindVisible(true);
+        setFindRequest((n) => n + 1);
+    }, []);
 
     return (
         <div className="flex min-h-0 flex-1 overflow-hidden">
@@ -58,8 +64,8 @@ export function LongFormEditorShell({
                     toc={toc}
                 />
             </ToC.Root>
-            <div className="min-h-0 min-w-0 flex-1 overflow-y-auto">
-                <article className="mx-auto w-full max-w-3xl space-y-6 px-6 pb-24 pt-10 sm:px-8 md:px-10 md:pb-32 lg:pb-40">
+            <div data-editor-scroll className="min-h-0 min-w-0 flex-1 overflow-y-auto">
+                <article className="mx-auto w-full max-w-3xl space-y-2 px-6 pb-24 pt-10 sm:px-8 md:px-10 md:pb-32 lg:pb-40">
                     <Controller
                         name="title"
                         control={control}
@@ -98,10 +104,7 @@ export function LongFormEditorShell({
                     <Editor.Root
                         className="min-h-[40vh]"
                         contentClassName="min-h-[40vh]"
-                        onOpenFind={() => {
-                            setFindVisible(true);
-                            setFindRequest((n) => n + 1);
-                        }}
+                        onOpenFind={openFind}
                         setToc={setToc}
                         onUpdate={onUpdate}
                         content={content}
@@ -111,11 +114,18 @@ export function LongFormEditorShell({
                             focusRequest={findRequest}
                             onVisibleChange={setFindVisible}
                         />
-                        <EditorMenuBar.FloatingMenus />
-                        <EditorMenuBar.BubbleMenus />
+                        {!isMobile ? (
+                            <>
+                                <EditorMenuBar.FloatingMenus />
+                                <EditorMenuBar.BubbleMenus />
+                            </>
+                        ) : null}
                         <LinkPanel />
                         <ColorPanel />
                         <Editor.Body className="min-h-[40vh]" />
+                        {isMobile && !findVisible ? (
+                            <EditorMenuBar.Fixed onToggleFind={openFind} />
+                        ) : null}
                     </Editor.Root>
                 </article>
             </div>

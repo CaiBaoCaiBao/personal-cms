@@ -9,6 +9,8 @@ export type MenuBtnOptions = {
 export type MenuDropdownItem = {
     id: string;
     label: string;
+    /** 紧凑工具栏触发器上的短文案 */
+    short?: string;
     icon?: LucideIcon;
     color?: string;
 }

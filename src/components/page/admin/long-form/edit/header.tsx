@@ -26,7 +26,8 @@ import {
     GitCommitVertical,
     PanelLeftCloseIcon,
     TableOfContentsIcon,
-    Archive
+    Archive,
+    Plus
 } from "lucide-react";
 import {
     Tooltip,
@@ -91,7 +92,8 @@ export function EditLongFormHeader() {
                     render={<Link href="/admin/content/long-form/new" />}
                     nativeButton={false}
                 >
-                    New
+                    <Plus />
+                    <span className="hidden md:inline">New</span>
                 </Button>
                 <Tooltip>
                     <TooltipTrigger

@@ -24,7 +24,7 @@ export function FindAndReplacePanel({
         <div
             ref={panelRef}
             data-not-typeset
-            className="find-and-replace fixed z-20 flex w-[min(26rem,calc(100%-1.5rem))] items-start gap-1 rounded-lg border bg-background p-1.5 shadow-md"
+            className="find-and-replace fixed z-50 flex w-[min(26rem,calc(100%-1.5rem))] max-w-[calc(100vw-1rem)] items-start gap-1 rounded-lg border bg-background p-1.5 shadow-md md:max-w-none"
         >
             <Button
                 className="mt-0.5 shrink-0"

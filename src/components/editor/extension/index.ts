@@ -2,7 +2,6 @@ import { Extensions } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
 import { Placeholder } from '@tiptap/extensions';
 import Typography from '@tiptap/extension-typography';
-import FindAndReplace from '@tiptap/extension-find-and-replace';
 import { getHierarchicalIndexes, TableOfContents } from '@tiptap/extension-table-of-contents';
 import Highlight from '@tiptap/extension-highlight';
 import { Code } from '@tiptap/extension-code';
@@ -15,6 +14,7 @@ import TextAlign from '@tiptap/extension-text-align';
 import { ListKit } from '@tiptap/extension-list';
 import TaskCheckCascade from "./task-check-cascade";
 import CodeBlockLowlight from "@tiptap/extension-code-block-lowlight";
+import FindAndReplace from '@tiptap/extension-find-and-replace';
 import CodeTab from "../node/code-tab";
 import CodeTabs from "../node/code-tabs";
 import { editorLowlight } from "../lowlight";
@@ -95,6 +95,7 @@ export const editorExtensions = (props: Props): Extensions => {
         // 查找和替换
         FindAndReplace.configure({
             injectCSS: true,
+            searchDebounceMs: 0,
         }),
         // 目录
         TableOfContents.configure({
