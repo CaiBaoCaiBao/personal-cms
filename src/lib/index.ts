@@ -4,4 +4,5 @@ export * from "./columns";
 export * from "./match";
 export * from "./get-client-query";
 export * from "./slug";
+export * from "./normalize";
 export { cn } from "cn";

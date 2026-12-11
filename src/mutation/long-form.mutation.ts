@@ -2,9 +2,18 @@ import {
     LONG_FORM_MUTATION_KEY,
     LONG_FORM_QUERY_KEY
 } from "@/constant/long-form.constant";
-import { CreateLongFormSchema, UpdateLongFormSchema } from "@/schema/content/long-form.schema";
+import {
+    CreateLongFormSchema,
+    UpdateLongFormSchema
+} from "@/schema/content/long-form.schema";
 import { mutationOptions } from "@tanstack/react-query";
-import { createLongFormAction, logicDeleteLongFormAction, updateLongFormAction } from "@/action/content/long-form.action";
+import {
+    batchLogicDeleteLongFormAction,
+    batchRemoveLongFormAction,
+    createLongFormAction,
+    logicDeleteLongFormAction,
+    updateLongFormAction
+} from "@/action/content/long-form.action";
 import { toast } from "@/components/ui/toast";
 import { IdQueryForm } from "@/schema/globals.schema";
 
@@ -82,6 +91,64 @@ export class LongFormMutation {
                 toast.add({
                     title: "Success",
                     description: `Long form 《${data}》 moved to trash successfully`,
+                    type: "success"
+                })
+            },
+            onError: (error) => {
+                toast.add({
+                    title: "Error",
+                    description: error.message || "Something went wrong",
+                    type: "error"
+                })
+            }
+        })
+    }
+    static batchLogicDelete() {
+        return mutationOptions({
+            mutationKey: LONG_FORM_MUTATION_KEY.batchDelete(),
+            mutationFn: async (data: Array<IdQueryForm>) => {
+                const res = await batchLogicDeleteLongFormAction(data);
+                if (!res.ok) throw new Error(res.error.message);
+                if (!res.data) throw new Error("Batch logic delete failed");
+                return res.data;
+            },
+            onSuccess: (data, _id, _result, context) => {
+                const row = data.rows[0];
+                context.client.invalidateQueries({
+                    queryKey: LONG_FORM_QUERY_KEY.all(),
+                })
+                toast.add({
+                    title: "Success",
+                    description: `${data.total} long forms, including《${row}》, moved to trash successfully`,
+                    type: "success"
+                })
+            },
+            onError: (error) => {
+                toast.add({
+                    title: "Error",
+                    description: error.message || "Something went wrong",
+                    type: "error"
+                })
+            }
+        })
+    }
+    static batchRemove() {
+        return mutationOptions({
+            mutationKey: LONG_FORM_MUTATION_KEY.batchRemove(),
+            mutationFn: async (data: Array<IdQueryForm>) => {
+                const res = await batchRemoveLongFormAction(data);
+                if (!res.ok) throw new Error(res.error.message);
+                if (!res.data) throw new Error("Batch remove failed");
+                return res.data;
+            },
+            onSuccess: (data, _id, _result, context) => {
+                const row = data.rows[0];
+                context.client.invalidateQueries({
+                    queryKey: LONG_FORM_QUERY_KEY.all(),
+                })
+                toast.add({
+                    title: "Success",
+                    description: `${data.total} long forms, including《${row}》, removed successfully`,
                     type: "success"
                 })
             },

@@ -143,12 +143,22 @@ export class LongFormService {
         return existing.title;
     }
 
+    static async batchLogicDelete(dto: Array<IdQueryDTO>): Promise<string> {
+        console.log(dto)
+        return "";
+    }
+
     static async remove(dto: IdQueryDTO):Promise<string> {
         const existing = await ContentBaseDao.queryOne({ id: dto });
         if (!existing) throw new NotFoundError("CONTENT", "The long-form is not exists.");
         if (existing.status === "ARCHIVED") throw new BadRequestError("CONTENT", "The long-form is already archived.");
         await ContentBaseDao.remove(dto);
         return existing.title;
+    }
+
+    static async batchRemove(dto: Array<IdQueryDTO>): Promise<string> {
+        console.log(dto)
+        return "";
     }
 
     private static assertTransition(from: ContentStatus, to: ContentStatus) {

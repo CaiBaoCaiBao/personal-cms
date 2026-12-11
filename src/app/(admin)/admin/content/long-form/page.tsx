@@ -8,16 +8,17 @@ import {
     QueryClient
 } from "@tanstack/react-query";
 import { LongFormQuery } from "@/query/server/long-form.query.server";
+import Provider from "./provider";
 
 export default function Page() {
     return (
-        <>
+        <Provider>
             <LongFormHeader />
             <Suspense fallback={<>Loading...</>}>
                 <Prefetch />
             </Suspense>
 
-        </>
+        </Provider>
     )
 }
 

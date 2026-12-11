@@ -43,11 +43,33 @@ export const logicDeleteLongFormAction = actionHandler({
     }
 })
 
+export const batchLogicDeleteLongFormAction = actionHandler({
+    module: "CONTENT",
+    schema: z.array(idQuerySchema),
+    handler: async (input) => {
+        const rows = await LongFormService.batchLogicDelete(input);
+        const total = rows.length;
+        const data = { rows, total };
+        return { ok: true, data };
+    }
+})
+
 export const removeLongFormAction = actionHandler({
     module: "CONTENT",
     schema: idQuerySchema,
     handler: async (input) => {
         const data = await LongFormService.remove(input);
+        return { ok: true, data };
+    }
+})
+
+export const batchRemoveLongFormAction = actionHandler({
+    module: "CONTENT",
+    schema: z.array(idQuerySchema),
+    handler: async (input) => {
+        const rows = await LongFormService.batchRemove(input);
+        const total = rows.length;
+        const data = { rows, total };
         return { ok: true, data };
     }
 })

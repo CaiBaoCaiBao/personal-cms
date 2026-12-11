@@ -9,7 +9,7 @@ import { JSONContent } from "@tiptap/core";
 type ContentBaseOutput = FieldOutputTypes["public"]["ContentBase"];
 const contentBaseColumns = columns<ContentBaseOutput>();
 export const contentBaseListFields = contentBaseColumns(
-    "id", "title", "slug", "type", "status"
+    "id", "title", "slug", "type", "status", "publishedAt", "updatedAt", "archivedAt"
 );
 export const contentBaseFields = contentBaseColumns(
     "id", "title", "slug", "type", "status", "publishedAt", "updatedAt", "archivedAt"
@@ -37,17 +37,14 @@ export const longFormFields = longFormColumns(
 );
 export type LongFormRow = Row<LongFormOutput, typeof longFormFields>;
 
-export type LongFormListVO = {
-    id: string;
-    title: string;
-    slug: string;
+export type LongFormListVO = ContentBaseListRow &{
     excerpt: string;
 };
-export type LongFormEditVO = ContentBaseRow &{
+export type LongFormEditVO = ContentBaseRow & {
     excerpt: string;
     body: JSONContent;
 };
-export type LongFormViewVO = ContentBaseRow &{
+export type LongFormViewVO = ContentBaseRow & {
     excerpt: string;
     body: string;
 };
