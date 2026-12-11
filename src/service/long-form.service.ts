@@ -61,6 +61,12 @@ export class LongFormService {
             this.assertTransition(existing.status as ContentStatus, dto.status);
         }
 
+        let newSlug = existing.slug;
+        if (dto.status === "DRAFT" && dto.title != null && dto.title !== existing.title) {
+            const short = existing.slug.split('-').pop();
+            newSlug = `${dto.title}-${short}`;
+        }
+
         const timestamps =
             dto.status != null
                 ? this.nextTimestamps(existing, dto.status)
@@ -69,6 +75,7 @@ export class LongFormService {
         await db.transaction(async (tx) => {
             const basePatch: Partial<ContentBaseInput> = {
                 ...(dto.title != null ? { title: dto.title } : {}),
+                ...(newSlug !== existing.slug ? { slug: newSlug } : {}),
                 ...(dto.status != null
                     ? {
                         status: nextStatus,
