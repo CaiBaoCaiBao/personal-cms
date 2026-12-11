@@ -2,7 +2,7 @@ import "server-only";
 import { FieldInputTypes } from "@/prisma/contract";
 import { db, Tx } from "@/prisma/db";
 import { mapPrismaError } from "@/lib/server";
-import { PaginationQuery } from "@/type/globals.type";
+import { ContentType, PaginationQuery } from "@/type/globals.type";
 import {
     ContentBaseListRow,
     contentBaseListFields,
@@ -20,6 +20,8 @@ export type ContentBaseInput = Pick<ContentBaseFields,
 type SortItem = { field: "publishedAt" | "createdAt"; order?: "asc" | "desc" };
 export type ContentBaseQuery = {
     title?: string;
+    type?: ContentType;
+    status?: string;
     createdFrom?: string;
     createdTo?: string;
     publishedFrom?: string;
@@ -82,6 +84,12 @@ export class ContentBaseDao {
             if (data.title) {
                 conditions.push(fns.ilike(base.title, `%${data.title}%`));
             }
+            if (data.type) {
+                conditions.push(fns.eq(base.type, data.type));
+            }
+            if (data.status) {
+                conditions.push(fns.eq(base.status, data.status));
+            }
             if (data.createdFrom) {
                 conditions.push(fns.gte(base.createdAt, new Date(data.createdFrom)));
             }
@@ -92,8 +100,9 @@ export class ContentBaseDao {
                 conditions.push(fns.gte(base.publishedAt, new Date(data.publishedFrom)));
             }
             if (data.publishedTo) {
-                conditions.push(fns.gte(base.publishedAt, new Date(data.publishedTo)));
+                conditions.push(fns.lte(base.publishedAt, new Date(data.publishedTo)));
             }
+            conditions.push(base.deletedAt.isNull());
             return conditions.length > 0 ? fns.and(...conditions)
                 : base.id.isNotNull() && base.deletedAt.isNull();
         });

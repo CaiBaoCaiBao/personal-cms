@@ -12,13 +12,12 @@ import Provider from "./provider";
 
 export default function Page() {
     return (
-        <Provider>
-            <LongFormHeader />
-            <Suspense fallback={<>Loading...</>}>
+        <Suspense fallback={<>Loading...</>}>
+            <Provider>
+                <LongFormHeader />
                 <Prefetch />
-            </Suspense>
-
-        </Provider>
+            </Provider>
+        </Suspense>
     )
 }
 
@@ -27,7 +26,9 @@ async function Prefetch() {
     const queryClient = new QueryClient();
     const query = {
         type: "LONGFORM" as const,
-        status: "DRAFT" as const
+        status: "PUBLISHED" as const,
+        field: "publishedAt" as const,
+        order: "desc" as const,
     }
     const page = {
         pageIndex: 0,

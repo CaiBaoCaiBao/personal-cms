@@ -1,8 +1,15 @@
 import { createContext, useContext } from "react";
+import { type DateRange } from "react-day-picker";
 
 export type LongFormContextState = {
     batch: boolean;
     selectedItems: string[];
+    keyword: string;
+    search: string;
+    dateRange: DateRange | undefined;
+    publishedFrom: Date | undefined;
+    publishedTo: Date | undefined;
+    sortOrder: "asc" | "desc";
 };
 
 export type LongFormContextActions = {
@@ -10,6 +17,9 @@ export type LongFormContextActions = {
     selectItem: (id: string) => void;
     unselectItem: (id: string) => void;
     clearSelectedItems: () => void;
+    setKeyword: (keyword: string) => void;
+    handleSelectDateRange: (range: DateRange | undefined) => void;
+    toggleSortOrder: () => void;
 }
 
 /** @description 创建 LongForm 页面的状态上下文对象 */

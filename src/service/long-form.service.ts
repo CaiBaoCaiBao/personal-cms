@@ -108,7 +108,11 @@ export class LongFormService {
         list: LongFormListVO[];
         total: number;
     }> {
-        const { list, total } = await ContentBaseDao.query(dto, page);
+        const { field, order, ...query } = dto;
+        const { list, total } = await ContentBaseDao.query({
+            ...query,
+            sorts: field ? [{ field, order }] : undefined,
+        }, page);
         if (list.length === 0) {
             return { list: [], total };
         }

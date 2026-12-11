@@ -37,16 +37,23 @@ import { useRouter } from "next/navigation";
 export function NewLongFormHeader() {
     const { tocOpen } = useNewLongFormState();
     const { toggleToc } = useNewLongFormActions();
-    const { handleSubmit } = useFormContext<CreateLongFormSchema>();
+    const { handleSubmit, reset } = useFormContext<CreateLongFormSchema>();
     const { mutateAsync: createLongForm, isPending } = useMutation(LongFormMutation.create());
     const router = useRouter();
 
     const submit = useCallback((status: ContentStatus) => {
         void handleSubmit(async (values) => {
             const slug = await createLongForm({ ...values, status });
+            reset({
+                title: "",
+                type: "LONGFORM",
+                status: "DRAFT",
+                htmlBody: "",
+                jsonBody: { type: "doc", content: [] },
+            });
             router.push(`/admin/content/long-form/edit/${slug}`);
         })();
-    }, [handleSubmit, createLongForm, router]);
+    }, [handleSubmit, createLongForm, router, reset]);
 
     return (
         <AppHeaderSlot className="flex items-center justify-between">
