@@ -135,7 +135,7 @@ export class LongFormService {
         }
     }
 
-    static async logicDelete(dto: IdQueryDTO):Promise<string> {
+    static async logicDelete(dto: IdQueryDTO): Promise<string> {
         const existing = await ContentBaseDao.queryOne({ id: dto });
         if (!existing) throw new NotFoundError("CONTENT", "The long-form is not exists.");
         if (existing.status === "ARCHIVED") throw new BadRequestError("CONTENT", "The long-form is already archived.");
@@ -143,12 +143,33 @@ export class LongFormService {
         return existing.title;
     }
 
-    static async batchLogicDelete(dto: Array<IdQueryDTO>): Promise<string> {
-        console.log(dto)
-        return "";
+    static async batchLogicDelete(dto: Array<IdQueryDTO>): Promise<string[]> {
+        if (dto.length === 0) {
+            throw new BadRequestError("CONTENT", "No long-forms selected.");
+        }
+        const existing = await ContentBaseDao.queryMany(dto);
+        if (existing.length === 0) {
+            throw new NotFoundError("CONTENT", "The long-forms are not exists.");
+        }
+        if (existing.length !== dto.length) {
+            throw new NotFoundError("CONTENT", "Some long-forms are not exists.");
+        }
+        const archived = existing.find((item) => item.status === "ARCHIVED");
+        if (archived) {
+            throw new BadRequestError(
+                "CONTENT",
+                `The long-form "${archived.title}" is already archived.`,
+            );
+        }
+        await db.transaction(async (tx) => {
+            await Promise.all(
+                existing.map((item) => ContentBaseDao.logicDelete(item.id, tx.orm)),
+            );
+        });
+        return existing.map((item) => item.title);
     }
 
-    static async remove(dto: IdQueryDTO):Promise<string> {
+    static async remove(dto: IdQueryDTO): Promise<string> {
         const existing = await ContentBaseDao.queryOne({ id: dto });
         if (!existing) throw new NotFoundError("CONTENT", "The long-form is not exists.");
         if (existing.status === "ARCHIVED") throw new BadRequestError("CONTENT", "The long-form is already archived.");
@@ -156,9 +177,38 @@ export class LongFormService {
         return existing.title;
     }
 
-    static async batchRemove(dto: Array<IdQueryDTO>): Promise<string> {
-        console.log(dto)
-        return "";
+    static async batchRemove(dto: Array<IdQueryDTO>): Promise<string[]> {
+        if (dto.length === 0) {
+            throw new BadRequestError("CONTENT", "No long-forms selected.");
+        }
+
+        const existing = await ContentBaseDao.queryMany(dto);
+        if (existing.length === 0) {
+            throw new NotFoundError("CONTENT", "The long-forms are not exists.");
+        }
+        if (existing.length !== dto.length) {
+            throw new NotFoundError("CONTENT", "Some long-forms are not exists.");
+        }
+
+        const archived = existing.find((item) => item.status === "ARCHIVED");
+        if (archived) {
+            throw new BadRequestError(
+                "CONTENT",
+                `The long-form "${archived.title}" is already archived.`,
+            );
+        }
+
+        await db.transaction(async (tx) => {
+            await Promise.all(
+                existing.map((item) => (
+                    ContentBodyDao.delete(item.id, tx.orm),
+                    LongFormDao.delete(item.id, tx.orm),
+                    ContentBaseDao.remove(item.id, tx.orm)
+                )),
+            );
+        });
+
+        return existing.map((item) => item.title);
     }
 
     private static assertTransition(from: ContentStatus, to: ContentStatus) {

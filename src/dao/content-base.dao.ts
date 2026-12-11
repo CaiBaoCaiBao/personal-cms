@@ -52,10 +52,11 @@ export class ContentBaseDao {
         }
     };
 
-    static async logicDelete(id: string, orm: Tx["orm"] = db.orm): Promise<void> {
+    static async logicDelete(id: string, orm: Tx["orm"] = db.orm): Promise<ContentBaseRow | null> {
         try {
-            await orm.public.ContentBase
+            return await orm.public.ContentBase
                 .where({ id })
+                .select(...contentBaseFields)
                 .update({ deletedAt: new Date() });
         } catch (e) {
             throw mapPrismaError(e, "CONTENT");
@@ -129,6 +130,23 @@ export class ContentBaseDao {
                 .where((base) => base.deletedAt.isNull())
                 .select(...contentBaseFields)
                 .first();
+        } catch (e) {
+            throw mapPrismaError(e, "CONTENT");
+        }
+    }
+
+    static async queryMany(ids: string[]): Promise<ContentBaseRow[]> {
+        if (ids.length === 0) return [];
+        try {
+            return await db.orm.public.ContentBase
+                .where((base, { fns }) =>
+                    fns.and(
+                        fns.in(base.id, ids),
+                        base.deletedAt.isNull(),
+                    ),
+                )
+                .select(...contentBaseFields)
+                .all();
         } catch (e) {
             throw mapPrismaError(e, "CONTENT");
         }
