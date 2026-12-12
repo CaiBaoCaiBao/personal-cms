@@ -22,8 +22,8 @@ export default function Provider({ children }: { children: React.ReactNode }) {
         search: "",
         keyword: "",
         dateRange: undefined,
-        publishedFrom: undefined,
-        publishedTo: undefined,
+        dateFrom: undefined,
+        dateTo: undefined,
         batch: false,
         selectedItems: [],
         sortOrder: "desc",
@@ -75,10 +75,10 @@ export default function Provider({ children }: { children: React.ReactNode }) {
         debouncedCommitKeyword(value);
     }, [debouncedCommitKeyword]);
 
-    const commitPublishedRange = useCallback(
+    const commitDateRange = useCallback(
         (payload: {
-            publishedFrom: Date | undefined;
-            publishedTo: Date | undefined;
+            dateFrom: Date | undefined;
+            dateTo: Date | undefined;
         }) => {
             setState((prev) => ({ ...prev, ...payload }));
         },
@@ -86,9 +86,9 @@ export default function Provider({ children }: { children: React.ReactNode }) {
     );
 
     const {
-        debouncedFn: debouncedCommitPublishedRange,
-        cancel: cancelPublishedRange,
-    } = useDebounce(commitPublishedRange, 300);
+        debouncedFn: debouncedCommitDateRange,
+        cancel: cancelDateRange,
+    } = useDebounce(commitDateRange, 300);
 
     const handleSelectDateRange = useCallback((range: DateRange | undefined) => {
         const from = range?.from;
@@ -96,23 +96,23 @@ export default function Provider({ children }: { children: React.ReactNode }) {
 
         // 清空或未选完：日历即时更新，并取消待执行的日期查询提交
         if (!from || !to) {
-            cancelPublishedRange();
+            cancelDateRange();
             setState((prev) => ({
                 ...prev,
                 dateRange: range,
-                publishedFrom: undefined,
-                publishedTo: undefined,
+                dateFrom: undefined,
+                dateTo: undefined,
             }));
             return;
         }
 
-        // 日历即时展示；publishedFrom/To 防抖后再写入，避免频繁请求
+        // 日历即时展示；dateFrom/To 防抖后再写入，避免频繁请求
         setState((prev) => ({ ...prev, dateRange: range }));
-        debouncedCommitPublishedRange({
-            publishedFrom: startOfDay(from),
-            publishedTo: endOfDay(to),
+        debouncedCommitDateRange({
+            dateFrom: startOfDay(from),
+            dateTo: endOfDay(to),
         });
-    }, [debouncedCommitPublishedRange, cancelPublishedRange]);
+    }, [debouncedCommitDateRange, cancelDateRange]);
 
     const actions = useMemo<LongFormContextActions>(
         () => ({

@@ -1,10 +1,6 @@
 import {
     LayoutDashboard,
-    Image,
-    Database,
     Book,
-    Newspaper,
-    ScrollText,
     type LucideIcon
 } from "lucide-react";
 import type { MatchModule } from "@/type/globals.type";
@@ -15,6 +11,8 @@ export type NavItemConfig = {
     icon?: LucideIcon;
     href: string;
     match: Exclude<MatchModule, "contain">;
+    /** 激活匹配用；不传则用 href */
+    matchPattern?: string;
 }
 
 export type NavGroupConfig = {
@@ -23,6 +21,7 @@ export type NavGroupConfig = {
     icon?: LucideIcon;
     href?: string;
     match: Exclude<MatchModule, "contain">;
+    matchPattern?: string;
     children: NavItemConfig[]
 }
 

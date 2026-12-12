@@ -258,6 +258,42 @@ export class LongFormService {
         return existing.map((item) => item.title);
     }
 
+    static async batchRestore(dto: Array<IdQueryDTO>) {
+        if (dto.length === 0) {
+            throw new BadRequestError("CONTENT", "No long-forms selected.");
+        }
+        const existing = await ContentBaseDao.queryMany(dto);
+        if (existing.length === 0) {
+            throw new NotFoundError("CONTENT", "The long-forms are not exists.");
+        }
+        if (existing.length !== dto.length) {
+            throw new NotFoundError("CONTENT", "Some long-forms are not exists.");
+        }
+
+        for (const item of existing) {
+            this.assertTransition(item.status as ContentStatus, "PUBLISHED");
+        }
+
+        await db.transaction(async (tx) => {
+            await Promise.all(
+                existing.map((item) => {
+                    const timestamps = this.nextTimestamps(item, "PUBLISHED");
+                    return ContentBaseDao.update(
+                        item.id,
+                        {
+                            status: "PUBLISHED",
+                            publishedAt: timestamps.publishedAt,
+                            archivedAt: timestamps.archivedAt,
+                        },
+                        tx.orm,
+                    );
+                }),
+            );
+        });
+
+        return existing.map((item) => item.title);
+    }
+
     private static assertTransition(from: ContentStatus, to: ContentStatus) {
         if (!ALLOWED[from].includes(to)) {
             throw new BadRequestError("CONTENT", `不能从 ${from} 转到 ${to}`);

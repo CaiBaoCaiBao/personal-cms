@@ -17,7 +17,10 @@ export type ContentBaseInput = Pick<ContentBaseFields,
     "id" | "title" | "slug" | "type" | "archivedAt" | "publishedAt" | "status"
 >;
 
-type SortItem = { field: "publishedAt" | "createdAt"; order?: "asc" | "desc" };
+type SortItem = {
+    field: "publishedAt" | "createdAt" | "archivedAt";
+    order?: "asc" | "desc";
+};
 export type ContentBaseQuery = {
     title?: string;
     type?: ContentType;
@@ -26,6 +29,8 @@ export type ContentBaseQuery = {
     createdTo?: string;
     publishedFrom?: string;
     publishedTo?: string;
+    archivedFrom?: string;
+    archivedTo?: string;
     sorts?: SortItem[];
 };
 
@@ -102,6 +107,12 @@ export class ContentBaseDao {
             if (data.publishedTo) {
                 conditions.push(fns.lte(base.publishedAt, new Date(data.publishedTo)));
             }
+            if (data.archivedFrom) {
+                conditions.push(fns.gte(base.archivedAt, new Date(data.archivedFrom)));
+            }
+            if (data.archivedTo) {
+                conditions.push(fns.lte(base.archivedAt, new Date(data.archivedTo)));
+            }
             conditions.push(base.deletedAt.isNull());
             return conditions.length > 0 ? fns.and(...conditions)
                 : base.id.isNotNull() && base.deletedAt.isNull();
@@ -115,7 +126,7 @@ export class ContentBaseDao {
                     db.orm.public.ContentBase,
                     s.field,
                     s.order,
-                    ["publishedAt", "createdAt"],
+                    ["publishedAt", "createdAt", "archivedAt"],
                 ),
             );
             query = query.orderBy(orderByRule);

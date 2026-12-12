@@ -33,8 +33,8 @@ export function LongForm() {
         batch,
         selectedItems,
         keyword,
-        publishedFrom,
-        publishedTo,
+        dateFrom,
+        dateTo,
         sortOrder,
     } = useLongFormState();
     const { selectItem, unselectItem } = useLongFormActions();
@@ -47,19 +47,19 @@ export function LongForm() {
             order: sortOrder,
             ...(keyword.trim() ? { title: keyword.trim() } : {}),
         };
-        if (publishedFrom && publishedTo) {
+        if (dateFrom && dateTo) {
             return {
                 ...base,
-                publishedFrom: publishedFrom.toISOString(),
-                publishedTo: publishedTo.toISOString(),
+                publishedFrom: dateFrom.toISOString(),
+                publishedTo: dateTo.toISOString(),
             };
         }
         return base;
-    }, [keyword, publishedFrom, publishedTo, sortOrder]);
+    }, [keyword, dateFrom, dateTo, sortOrder]);
 
     useEffect(() => {
         resetPage();
-    }, [keyword, publishedFrom, publishedTo, sortOrder, resetPage]);
+    }, [keyword, dateFrom, dateTo, sortOrder, resetPage]);
 
     const { data, isPending, isFetching } = useQuery({
         ...LongFormQuery.list(query, page),

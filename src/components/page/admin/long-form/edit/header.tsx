@@ -9,10 +9,12 @@ import {
 import { type ContentStatus } from "@/type/globals.type";
 import { useCallback, useMemo, useState } from "react";
 import { LongFormMutation } from "@/mutation/long-form.mutation";
-import { useMutation } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { Spinner } from "@/components/ui/spinner";
 import { useFormContext } from "react-hook-form";
 import type { UpdateLongFormSchema } from "@/schema/content/long-form.schema";
+import { LONG_FORM_QUERY_KEY } from "@/constant/long-form.constant";
+import type { LongFormEditVO } from "@/type/content.type";
 import {
     DropdownMenu,
     DropdownMenuTrigger,
@@ -49,10 +51,11 @@ import {
 import { useRouter } from "next/navigation";
 
 export function EditLongFormHeader() {
-    const { tocOpen, contentId, status } = useEditLongFormState();
+    const { tocOpen, contentId, status, slug } = useEditLongFormState();
     const { toggleToc } = useEditLongFormActions();
     const { handleSubmit, watch } = useFormContext<UpdateLongFormSchema>();
-    const { mutate: updateLongForm, isPending: isUpdating } = useMutation(LongFormMutation.update());
+    const queryClient = useQueryClient();
+    const { mutateAsync: updateLongForm, isPending: isUpdating } = useMutation(LongFormMutation.update());
     const { mutateAsync: deleteLongForm, isPending: isDeleting } = useMutation(LongFormMutation.logicDelete());
     const router = useRouter();
     const [open, setOpen] = useState(false);
@@ -62,9 +65,28 @@ export function EditLongFormHeader() {
     const submit = useCallback((status: ContentStatus) => {
         if (!contentId) return;
         void handleSubmit(async (values) => {
-            updateLongForm({ id: contentId, data: { ...values, status } });
+            try {
+                await updateLongForm({ id: contentId, data: { ...values, status } });
+                if (status === "ARCHIVED") {
+                    queryClient.setQueryData<LongFormEditVO>(
+                        LONG_FORM_QUERY_KEY.edit(slug),
+                        (prev) =>
+                            prev
+                                ? {
+                                    ...prev,
+                                    ...values,
+                                    status: "ARCHIVED",
+                                    archivedAt: prev.archivedAt ?? new Date(),
+                                }
+                                : prev,
+                    );
+                    router.replace(`/admin/content/long-form/archive/${slug}`);
+                }
+            } catch {
+                // onError toast already handled by mutation
+            }
         })();
-    }, [handleSubmit, updateLongForm, contentId]);
+    }, [handleSubmit, updateLongForm, contentId, router, slug, queryClient]);
 
     const onDeleteOpenChange = useCallback(
         (next: boolean) => {

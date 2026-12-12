@@ -21,23 +21,29 @@ export const contentBaseQuerySchema = z.object({
     createdTo: z.iso.datetime().optional(),
     publishedFrom: z.iso.datetime().optional(),
     publishedTo: z.iso.datetime().optional(),
+    archivedFrom: z.iso.datetime().optional(),
+    archivedTo: z.iso.datetime().optional(),
     type: z.enum(CONTENT_TYPE),
     status: z.enum(CONTENT_STATUS),
 }).refine((data) => {
     const hasCreated = !!(data.createdFrom || data.createdTo);
     const hasPublished = !!(data.publishedFrom || data.publishedTo);
+    const hasArchived = !!(data.archivedFrom || data.archivedTo);
 
     // 没筛日期：直接通过
-    if (!hasCreated && !hasPublished) return true;
+    if (!hasCreated && !hasPublished && !hasArchived) return true;
 
     if (data.status === "PUBLISHED") {
-        return !!(data.publishedFrom && data.publishedTo) && !hasCreated;
+        return !!(data.publishedFrom && data.publishedTo) && !hasCreated && !hasArchived;
     }
-    // DRAFT / ARCHIVED
-    return !!(data.createdFrom && data.createdTo) && !hasPublished;
+    if (data.status === "ARCHIVED") {
+        return !!(data.archivedFrom && data.archivedTo) && !hasCreated && !hasPublished;
+    }
+    // DRAFT
+    return !!(data.createdFrom && data.createdTo) && !hasPublished && !hasArchived;
 }, { message: "日期筛选条件不完整或不匹配当前状态" })
 
 export const contentBaseOrderSchema = z.object({
-    field: z.enum(["publishedAt", "createdAt"]).optional(),
+    field: z.enum(["publishedAt", "createdAt", "archivedAt"]).optional(),
     order: z.enum(["asc", "desc"]).optional(),
 });

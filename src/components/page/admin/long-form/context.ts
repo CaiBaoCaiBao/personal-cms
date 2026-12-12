@@ -7,8 +7,8 @@ export type LongFormContextState = {
     keyword: string;
     search: string;
     dateRange: DateRange | undefined;
-    publishedFrom: Date | undefined;
-    publishedTo: Date | undefined;
+    dateFrom: Date | undefined;
+    dateTo: Date | undefined;
     sortOrder: "asc" | "desc";
 };
 

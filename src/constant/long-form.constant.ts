@@ -19,7 +19,8 @@ export const LONG_FORM_MUTATION_KEY = {
     batchDelete: () => [BASE, "batch", "delete"] as const,
     batchRemove: () => [BASE, "batch", "remove"] as const,
     remove: () => [BASE, "remove"] as const,
-    batchUpdate: () => [BASE, "batch", "update"] as const,
+    batchArchive: () => [BASE, "batch", "archive"] as const,
+    batchRestore: () => [BASE, "batch", "restore"] as const,
 }
 
 export const ALLOWED: Record<ContentStatus, ContentStatus[]> = {

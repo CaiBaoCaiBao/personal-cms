@@ -84,3 +84,14 @@ export const batchArchiveLongFormAction = actionHandler({
         return { ok: true, data };
     }
 })
+
+export const batchRestoreLongFormAction = actionHandler({
+    module: "CONTENT",
+    schema: z.array(idQuerySchema),
+    handler: async (input) => {
+        const rows = await LongFormService.batchRestore(input);
+        const total = rows.length;
+        const data = { rows, total };
+        return { ok: true, data };
+    }
+})

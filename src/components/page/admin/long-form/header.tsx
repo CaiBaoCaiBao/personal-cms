@@ -3,7 +3,7 @@ import { AppHeaderSlot } from "@/components/app-header";
 import { Button } from "@/components/ui/button";
 import {
     Plus, Trash, X, Search,
-    CalendarRange, ArchiveArrowUp,
+    CalendarRange, ArchiveArrowUp, Archive,
     ArrowUpWideNarrow, ArrowDownWideNarrow
 } from "lucide-react";
 import Link from "next/link";
@@ -172,6 +172,15 @@ export function LongFormHeader() {
             <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
                 {!batch ? (
                     <>
+                        <Button
+                            size="sm"
+                            variant="outline"
+                            render={<Link href="/admin/content/long-form/archive" />}
+                            nativeButton={false}
+                        >
+                            <Archive />
+                            <span className="hidden md:inline">Archive</span>
+                        </Button>
                         <Button
                             size="sm"
                             render={<Link href="/admin/content/long-form/new" />}
