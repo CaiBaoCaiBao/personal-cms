@@ -39,6 +39,11 @@ import {
     AlertDialogCancel,
     AlertDialogAction,
 } from "@/components/ui/alert-dialog";
+import {
+    Tooltip,
+    TooltipContent,
+    TooltipTrigger,
+} from "@/components/ui/tooltip";
 
 export function LongFormHeader() {
     const { batch, selectedItems, dateRange, search, sortOrder } = useLongFormState();
@@ -58,6 +63,7 @@ export function LongFormHeader() {
     const [deleteOpen, setDeleteOpen] = useState(false);
     const busy = isDeleting || isArchiving;
     const noneSelected = selectedItems.length === 0;
+    const hasDateRange = Boolean(dateRange?.from && dateRange?.to);
 
     const finishBatch = useCallback(() => {
         clearSelectedItems();
@@ -99,9 +105,9 @@ export function LongFormHeader() {
     }, [batchArchive, selectedItems, noneSelected, finishBatch]);
 
     return (
-        <AppHeaderSlot className="flex justify-between">
-            <div className="flex items-center gap-2">
-                <InputGroup>
+        <AppHeaderSlot className="justify-between gap-3">
+            <div className="flex min-w-0 flex-1 items-center gap-1.5 sm:gap-2">
+                <InputGroup className="max-w-48 sm:max-w-64 md:max-w-80">
                     <InputGroupAddon align="inline-start">
                         <Search />
                     </InputGroupAddon>
@@ -114,14 +120,20 @@ export function LongFormHeader() {
                 <Popover>
                     <PopoverTrigger
                         render={
-                            <Button variant="outline" size="icon-sm">
+                            <Button
+                                variant={hasDateRange ? "secondary" : "outline"}
+                                size="icon-sm"
+                                aria-label="Select date range"
+                                aria-pressed={hasDateRange}
+                                title="Date range"
+                            >
                                 <CalendarRange />
                             </Button>
                         }
                     />
-                    <PopoverContent className="w-auto">
-                        <PopoverHeader>
-                            <PopoverTitle>Select Date Range</PopoverTitle>
+                    <PopoverContent className="w-auto" align="start">
+                        <PopoverHeader className="text-center">
+                            <PopoverTitle>Publish Date Range</PopoverTitle>
                         </PopoverHeader>
                         <Calendar
                             mode="range"
@@ -132,11 +144,32 @@ export function LongFormHeader() {
                         />
                     </PopoverContent>
                 </Popover>
-                <Button variant="outline" size="icon-sm" onClick={toggleSortOrder}>
-                    {sortOrder === "asc" ? <ArrowUpWideNarrow /> : <ArrowDownWideNarrow />}
-                </Button>
+                <Tooltip>
+                    <TooltipTrigger
+                        render={
+                            <Button
+                                variant="outline"
+                                size="icon-sm"
+                                onClick={toggleSortOrder}
+                                aria-label={
+                                    sortOrder === "asc"
+                                        ? "Sort ascending"
+                                        : "Sort descending"
+                                }
+                            >
+                                {sortOrder === "asc"
+                                    ? <ArrowUpWideNarrow />
+                                    : <ArrowDownWideNarrow />}
+                            </Button>
+                        }
+                    />
+                    <TooltipContent>
+                        {sortOrder === "asc" ? "Ascending" : "Descending"}
+                    </TooltipContent>
+                </Tooltip>
             </div>
-            <div className="flex items-center gap-2">
+
+            <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
                 {!batch ? (
                     <>
                         <Button
@@ -144,7 +177,8 @@ export function LongFormHeader() {
                             render={<Link href="/admin/content/long-form/new" />}
                             nativeButton={false}
                         >
-                            <Plus /><span className="hidden md:inline">New Long Form</span>
+                            <Plus />
+                            <span className="hidden md:inline">New Long Form</span>
                         </Button>
                         <Button
                             size="sm"
@@ -157,6 +191,9 @@ export function LongFormHeader() {
                     </>
                 ) : (
                     <>
+                        <span className="text-muted-foreground hidden text-sm tabular-nums sm:inline">
+                            {selectedItems.length} selected
+                        </span>
                         <AlertDialog open={deleteOpen} onOpenChange={onDeleteOpenChange}>
                             <AlertDialogTrigger
                                 render={
@@ -211,11 +248,12 @@ export function LongFormHeader() {
                         </Button>
                         <Button
                             size="sm"
+                            variant="ghost"
                             onClick={handleCancelBatch}
                             disabled={busy}
                         >
                             <X />
-                            <span className="hidden md:inline">Cancel Batch</span>
+                            <span className="hidden md:inline">Cancel</span>
                         </Button>
                     </>
                 )}

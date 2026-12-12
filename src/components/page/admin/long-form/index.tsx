@@ -1,15 +1,16 @@
 "use client";
-import { useQuery } from "@tanstack/react-query";
+import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { LongFormQuery } from "@/query/long-form.query";
 import {
     Item,
+    ItemGroup,
     ItemContent,
     ItemTitle,
     ItemActions,
-    ItemDescription
+    ItemDescription,
 } from "@/components/ui/item";
 import { LongFormActions } from "./actions";
-import { formatDate } from "@/lib";
+import { cn, formatDate } from "@/lib";
 import {
     useLongFormActions,
     useLongFormState,
@@ -19,6 +20,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import type { QueryLongFormSchema } from "@/schema/content/long-form.schema";
 import { DataPagination } from "@/components/data-pagination";
 import { usePagination } from "@/hooks/use-pagination";
+import { Skeleton } from "@/components/ui/skeleton";
 
 export function LongForm() {
     const {
@@ -59,7 +61,10 @@ export function LongForm() {
         resetPage();
     }, [keyword, publishedFrom, publishedTo, sortOrder, resetPage]);
 
-    const { data, isPending } = useQuery(LongFormQuery.list(query, page));
+    const { data, isPending, isFetching } = useQuery({
+        ...LongFormQuery.list(query, page),
+        placeholderData: keepPreviousData,
+    });
 
     const handleSelectItem = useCallback(
         (id: string) => {
@@ -72,68 +77,130 @@ export function LongForm() {
         [selectItem, unselectItem, selectedItems],
     );
 
-    if (isPending || !data) return <div>Loading...</div>;
-
-    const list = data.list;
-    const total = data.total;
+    const list = data?.list ?? [];
+    const total = data?.total ?? 0;
+    const showSkeleton = isPending && !data;
 
     return (
-        <div className="flex min-h-0 flex-1 flex-col px-2 sm:px-4 py-4">
-            <div className="flex min-h-0 flex-1 flex-col gap-2 overflow-auto">
-                {list.length === 0 ? (
-                    <div className="text-muted-foreground py-8 text-center text-sm">
-                        No long forms found.
-                    </div>
-                ) : (
-                    list.map((item, itemIndex) => {
-                        const index = (
-                            page.pageIndex * page.pageSize + itemIndex + 1
-                        )
-                            .toString()
-                            .padStart(2, "0");
-                        return (
-                            <Item key={item.id} variant="outline" size="sm">
-                                <ItemContent>
-                                    <ItemTitle>{index}. {item.title}</ItemTitle>
-                                    <ItemDescription className="flex items-center gap-2">
-                                        {item.publishedAt && (
-                                            <span>
-                                                Published:{" "}
-                                                {formatDate(new Date(item.publishedAt), "YYYY-MM-DD HH:mm")}
-                                            </span>
-                                        )}
-                                        {item.updatedAt && (
-                                            <span>
-                                                Updated:{" "}
-                                                {formatDate(new Date(item.updatedAt), "YYYY-MM-DD HH:mm")}
-                                            </span>
-                                        )}
-                                    </ItemDescription>
+        <div className="flex min-h-0 flex-1 flex-col">
+            <div className="min-h-0 flex-1 overflow-auto px-3 py-4 sm:px-4">
+                {showSkeleton ? (
+                    <ItemGroup className="gap-2">
+                        {Array.from({ length: page.pageSize }, (_, i) => (
+                            <Item key={i} variant="outline" size="sm">
+                                <ItemContent className="min-w-0 gap-2">
+                                    <Skeleton className="h-4 w-2/3 max-w-80" />
+                                    <Skeleton className="h-3 w-40" />
                                 </ItemContent>
                                 <ItemActions>
-                                    {batch ? (
-                                        <Checkbox
-                                            checked={selectedItems.includes(item.id)}
-                                            onCheckedChange={() => handleSelectItem(item.id)}
-                                        />
-                                    ) : (
-                                        <LongFormActions item={item} />
-                                    )}
+                                    <Skeleton className="size-7 rounded-md" />
                                 </ItemActions>
                             </Item>
-                        );
-                    })
+                        ))}
+                    </ItemGroup>
+                ) : list.length === 0 ? (
+                    <div className="text-muted-foreground flex h-full min-h-48 flex-col items-center justify-center gap-1 text-center text-sm">
+                        <p>No long forms found.</p>
+                        <p className="text-xs">Try adjusting search or date filters.</p>
+                    </div>
+                ) : (
+                    <ItemGroup
+                        className={cn(
+                            "gap-2 transition-opacity",
+                            isFetching && "opacity-60",
+                        )}
+                    >
+                        {list.map((item, itemIndex) => {
+                            const index = (
+                                page.pageIndex * page.pageSize + itemIndex + 1
+                            )
+                                .toString()
+                                .padStart(2, "0");
+                            const selected = selectedItems.includes(item.id);
+
+                            return (
+                                <Item
+                                    key={item.id}
+                                    variant="outline"
+                                    size="sm"
+                                    className={cn(
+                                        "flex-nowrap",
+                                        batch && "cursor-pointer",
+                                        selected && "border-primary/40 bg-muted/40",
+                                    )}
+                                    onClick={
+                                        batch
+                                            ? () => handleSelectItem(item.id)
+                                            : undefined
+                                    }
+                                >
+                                    <ItemContent className="min-w-0 gap-1">
+                                        <ItemTitle className="w-full min-w-0">
+                                            <span className="text-muted-foreground shrink-0 tabular-nums">
+                                                {index}.
+                                            </span>
+                                            <span className="min-w-0 truncate md:text-lg">{item.title}</span>
+                                        </ItemTitle>
+                                        <ItemDescription className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs">
+                                            {item.publishedAt && (
+                                                <span className="tabular-nums">
+                                                    <span className="sm:hidden">Pub </span>
+                                                    <span className="hidden sm:inline">Published </span>
+                                                    {formatDate(
+                                                        new Date(item.publishedAt),
+                                                        "YYYY-MM-DD HH:mm",
+                                                    )}
+                                                </span>
+                                            )}
+                                            {item.publishedAt && item.updatedAt && (
+                                                <span className="text-border" aria-hidden>
+                                                    ·
+                                                </span>
+                                            )}
+                                            {item.updatedAt && (
+                                                <span className="tabular-nums">
+                                                    <span className="sm:hidden">Upd </span>
+                                                    <span className="hidden sm:inline">Updated </span>
+                                                    {formatDate(
+                                                        new Date(item.updatedAt),
+                                                        "YYYY-MM-DD HH:mm",
+                                                    )}
+                                                </span>
+                                            )}
+                                        </ItemDescription>
+                                    </ItemContent>
+                                    <ItemActions
+                                        className="shrink-0"
+                                        onClick={(e) => e.stopPropagation()}
+                                    >
+                                        {batch ? (
+                                            <Checkbox
+                                                checked={selected}
+                                                onCheckedChange={() =>
+                                                    handleSelectItem(item.id)
+                                                }
+                                                aria-label={`Select ${item.title}`}
+                                            />
+                                        ) : (
+                                            <LongFormActions item={item} />
+                                        )}
+                                    </ItemActions>
+                                </Item>
+                            );
+                        })}
+                    </ItemGroup>
                 )}
             </div>
 
-            <DataPagination
-                className="mt-4 shrink-0"
-                pageIndex={page.pageIndex}
-                pageSize={page.pageSize}
-                total={total}
-                onPageChange={goToPage}
-                onPageSizeChange={setPageSize}
-            />
+            <div className="bg-background shrink-0 border-t px-3 py-3 sm:px-4">
+                <DataPagination
+                    pageIndex={page.pageIndex}
+                    pageSize={page.pageSize}
+                    total={total}
+                    onPageChange={goToPage}
+                    onPageSizeChange={setPageSize}
+                />
+            </div>
         </div>
     );
 }
