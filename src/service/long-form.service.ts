@@ -234,19 +234,24 @@ export class LongFormService {
             throw new NotFoundError("CONTENT", "Some long-forms are not exists.");
         }
 
-        const archived = existing.find((item) => item.status === "ARCHIVED");
-        if (archived) {
-            throw new BadRequestError(
-                "CONTENT",
-                `The long-form "${archived.title}" is already archived.`,
-            );
+        for (const item of existing) {
+            this.assertTransition(item.status as ContentStatus, "ARCHIVED");
         }
 
         await db.transaction(async (tx) => {
             await Promise.all(
-                existing.map((item) => (
-                    ContentBaseDao.update(item.id, { status: "ARCHIVED" }, tx.orm)
-                )),
+                existing.map((item) => {
+                    const timestamps = this.nextTimestamps(item, "ARCHIVED");
+                    return ContentBaseDao.update(
+                        item.id,
+                        {
+                            status: "ARCHIVED",
+                            publishedAt: timestamps.publishedAt,
+                            archivedAt: timestamps.archivedAt,
+                        },
+                        tx.orm,
+                    );
+                }),
             );
         });
 
