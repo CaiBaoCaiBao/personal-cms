@@ -1,6 +1,7 @@
 import {
     LayoutDashboard,
     Book,
+    Recycle,
     type LucideIcon
 } from "lucide-react";
 import type { MatchModule } from "@/type/globals.type";
@@ -52,6 +53,13 @@ export const adminNavConfig: AppNavConfig[] = [
                 icon: Book,
                 href: "/admin/content/long-form",
                 match: "prefix",
+            },
+            {
+                id: "recycle-bin",
+                label: "Recycle Bin",
+                icon: Recycle,
+                href: "/admin/content/recycle-bin",
+                match: "exact",
             },
         ],
     },

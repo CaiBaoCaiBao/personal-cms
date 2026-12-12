@@ -47,3 +47,6 @@ export const contentBaseOrderSchema = z.object({
     field: z.enum(["publishedAt", "createdAt", "archivedAt"]).optional(),
     order: z.enum(["asc", "desc"]).optional(),
 });
+
+export type QueryContentBaseSchema = z.input<typeof contentBaseQuerySchema>;
+export type QueryContentBaseDTO = z.output<typeof contentBaseOrderSchema>;
