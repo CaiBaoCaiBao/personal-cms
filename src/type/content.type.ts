@@ -48,3 +48,5 @@ export type LongFormViewVO = ContentBaseRow & {
     excerpt: string;
     body: string;
 };
+
+export type ContentRecycleListVO = ContentBaseListRow;

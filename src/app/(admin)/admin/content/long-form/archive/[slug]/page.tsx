@@ -1,7 +1,7 @@
 import { LongFormArchiveView } from "@/components/page/admin/long-form/archive/view";
 import { QueryClient } from "@tanstack/react-query";
 import { HydrationBoundary, dehydrate } from "@tanstack/react-query";
-import { LongFormQuery } from "@/query/server/long-form.query.server";
+import { LongFormQuery } from "@/query/content-recycle.query.server.ts/long-form.query.server";
 import { io } from "next/cache";
 import { Suspense } from "react";
 

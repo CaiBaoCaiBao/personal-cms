@@ -49,4 +49,4 @@ export const contentBaseOrderSchema = z.object({
 });
 
 export type QueryContentBaseSchema = z.input<typeof contentBaseQuerySchema>;
-export type QueryContentBaseDTO = z.output<typeof contentBaseOrderSchema>;
+export type QueryContentBaseDTO = z.output<typeof contentBaseQuerySchema>;
