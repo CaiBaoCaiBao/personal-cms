@@ -1,0 +1,12 @@
+/* @reference "./globals.css"; */
+
+.tiptap p.is-empty-paragraph::before,
+.tiptap h1.is-empty-heading::before,
+.tiptap h2.is-empty-heading::before,
+.tiptap h3.is-empty-heading::before {
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  pointer-events: none;
+  color: #adb5bd;
+}

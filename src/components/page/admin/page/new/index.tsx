@@ -1,6 +1,9 @@
 "use client";
+import Editor from "@/components/editor";
 export function NewPage() {
     return (<>
-        NewPage
+        <Editor.Root >
+            <Editor.Body />
+        </Editor.Root>
     </>)
 }
