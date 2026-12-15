@@ -1,5 +1,9 @@
 /* @reference "./globals.css"; */
 
+.tiptap {
+  min-height: 100%;
+}
+
 .tiptap p.is-empty-paragraph::before,
 .tiptap h1.is-empty-heading::before,
 .tiptap h2.is-empty-heading::before,

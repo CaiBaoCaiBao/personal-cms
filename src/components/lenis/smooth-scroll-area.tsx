@@ -49,7 +49,11 @@ export function SmoothScrollArea({
 }: Props) {
     return (
         <ReactLenis
-            className={cn("min-h-0 flex-1 overflow-y-auto", className)}
+            className={cn(
+                "min-h-0 flex-1 overflow-y-auto",
+                "[&>div]:flex [&>div]:min-h-full [&>div]:flex-col",
+                className,
+            )}
             options={{ lerp: 0.1, ...options }}
             {...props}
         >

@@ -149,5 +149,5 @@
 
 /* Measure is layout-owned (90ch → 42em). Use on reading surfaces, not the shell. */
 .typeset-measure {
-  max-width: 42em;
+  max-width: 90ch;
 }

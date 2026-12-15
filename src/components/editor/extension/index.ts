@@ -14,12 +14,12 @@ export const extensions = (props: ExtensionsProps = {}): Extensions => {
             heading: {
                 levels: [1, 2, 3],
                 HTMLAttributes: {
-                    class: `p-2`
+                    class: `px-2`
                 }
             },
             paragraph: {
                 HTMLAttributes: {
-                    class: `p-2`
+                    class: `px-2`
                 }
             },
         }),

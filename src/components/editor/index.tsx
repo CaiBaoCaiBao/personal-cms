@@ -38,7 +38,7 @@ function EditorRoot(props: EditorRootProps) {
         editorProps: {
             attributes: {
                 role: "textbox",
-                class: "focus-visible:outline-none focus-visible:ring-0",
+                class: "tiptap h-full min-h-full focus-visible:outline-none focus-visible:ring-0",
             }
         }
     })
@@ -57,9 +57,7 @@ function EditorBody(props: React.ComponentProps<typeof TiptapContent>) {
         <TiptapContent
             {...props}
             role={props.role ?? "textbox"}
-            className={cn(
-                props.className
-            )}
+            className={cn("outline-none", props.className)}
         />
     )
 }
