@@ -1,19 +1,25 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Roboto, Noto_Serif, Oxanium } from "next/font/google"
 import { clientEnvConfig } from "@/config/client-env.config";
 import { serverEnvConfig } from "@/config/server-env.config";
 import Provider from "./provider";
 import "../style/globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const roboto = Roboto({
   subsets: ["latin"],
-});
+  variable: "--font-roboto",
+})
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const notoSerif = Noto_Serif({
   subsets: ["latin"],
-});
+  variable: "--font-noto-serif",
+})
+
+const oxanium = Oxanium({
+  subsets: ["latin"],
+  variable: "--font-oxanium",
+})
+
 const appTitle = `${clientEnvConfig.app.name}${serverEnvConfig.node.isPro ? "" : ` | ${serverEnvConfig.node.env}`}`
 export const metadata: Metadata = {
   title: appTitle,
@@ -24,7 +30,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${roboto.variable} ${notoSerif.variable} ${oxanium.variable} typeset h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
         <Provider>

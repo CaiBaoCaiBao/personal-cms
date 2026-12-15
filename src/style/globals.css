@@ -2,15 +2,17 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 @import "./editor.css";
+@import "./typeset.css";
 
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-sans);
-  --font-mono: var(--font-geist-mono);
-  --font-heading: var(--font-sans);
+  --font-sans: var(--font-roboto);
+  --font-serif: var(--font-noto-serif);
+  --font-mono: var(--font-oxanium);
+  --font-heading: var(--font-noto-serif);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -122,10 +124,29 @@
   * {
     @apply border-border outline-ring/50;
   }
+
   body {
     @apply bg-background text-foreground;
   }
+
   html {
     @apply font-sans;
   }
+}
+
+/* ========================== Typeset ====================================== */
+/* Builder: https://ui.shadcn.com/typeset?measure=90&heading=noto-serif&body=roboto&mono=oxanium&flow=1em&leading=1.6 */
+
+.typeset-docs {
+  --typeset-font-body: var(--font-roboto);
+  --typeset-font-heading: var(--font-noto-serif);
+  --typeset-font-mono: var(--font-oxanium);
+  --typeset-size: 15px;
+  --typeset-leading: 1.6;
+  --typeset-flow: 1em;
+}
+
+/* Measure is layout-owned (90ch → 42em). Use on reading surfaces, not the shell. */
+.typeset-measure {
+  max-width: 42em;
 }

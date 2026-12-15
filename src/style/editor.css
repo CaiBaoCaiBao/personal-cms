@@ -10,3 +10,7 @@
   pointer-events: none;
   color: #adb5bd;
 }
+
+.tiptap .ProseMirror-selectednode {
+  outline: 3px solid var(--purple);
+}

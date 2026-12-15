@@ -1,6 +1,6 @@
 import { Extensions } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
-import { Placeholder } from '@tiptap/extensions';
+import { Placeholder, Gapcursor } from '@tiptap/extensions';
 
 interface ExtensionsProps {
     hPlaceholder?: string;
@@ -13,6 +13,9 @@ export const extensions = (props: ExtensionsProps = {}): Extensions => {
         StarterKit.configure({
             heading: {
                 levels: [1, 2, 3],
+                HTMLAttributes: {
+                    class: `p-2`
+                }
             },
             paragraph: {
                 HTMLAttributes: {
@@ -35,6 +38,7 @@ export const extensions = (props: ExtensionsProps = {}): Extensions => {
             },
             dataAttribute: "placeholder",
             showOnlyCurrent: true,
-        })
+        }),
+        Gapcursor
     ]
 }

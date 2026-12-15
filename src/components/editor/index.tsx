@@ -7,7 +7,7 @@ import {
     useEditor
 } from "@tiptap/react";
 import { cn } from "@/lib/utils";
-import { useRef } from "react";
+import { JLFloatingMenu } from "./menu/floating-menu";
 
 interface EditorRootProps {
     editable?: boolean;
@@ -67,6 +67,7 @@ function EditorBody(props: React.ComponentProps<typeof TiptapContent>) {
 const Editor = {
     Root: EditorRoot,
     Body: EditorBody,
+    FloatingMenu: JLFloatingMenu,
 }
 
 export default Editor;
