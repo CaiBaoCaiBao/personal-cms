@@ -3,7 +3,9 @@ import { Roboto, Noto_Serif, Oxanium } from "next/font/google"
 import { clientEnvConfig } from "@/config/client-env.config";
 import { serverEnvConfig } from "@/config/server-env.config";
 import Provider from "./provider";
+import { ReactLenis } from "lenis/react";
 import "../style/globals.css";
+import { StrictMode } from "react";
 
 const roboto = Roboto({
   subsets: ["latin"],
@@ -33,9 +35,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${roboto.variable} ${notoSerif.variable} ${oxanium.variable} typeset h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        <Provider>
-          {children}
-        </Provider>
+        <StrictMode>
+          <Provider>
+            <ReactLenis root options={{ lerp: 0.1, allowNestedScroll: true }}>
+              {children}
+            </ReactLenis>
+          </Provider>
+        </StrictMode>
+
       </body>
     </html>
   );
