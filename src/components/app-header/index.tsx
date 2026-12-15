@@ -133,7 +133,7 @@ export function AppHeaderFrame({ className, children }: AppHeaderFrameProps) {
                         ref={setHost}
                         className="pointer-events-none absolute inset-x-0 top-0 z-20"
                     />
-                    <div className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden pt-12">
+                    <div className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden">
                         {children}
                     </div>
                 </div>

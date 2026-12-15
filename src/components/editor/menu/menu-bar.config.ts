@@ -10,6 +10,7 @@ import {
     Minus,
     Pilcrow,
     Quote,
+    CodeSquare,
 } from "lucide-react";
 import type { MenuBtnConfig } from "../type";
 
@@ -63,7 +64,7 @@ export const menuBarConfig: MenuBarConfig[] = [
             {
                 id: "codeBlock",
                 label: "Code block",
-                icon: Code2,
+                icon: CodeSquare,
                 scope: ["p-floating", "h-floating"],
                 slot: "block",
             },

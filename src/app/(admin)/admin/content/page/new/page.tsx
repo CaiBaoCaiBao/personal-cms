@@ -4,11 +4,11 @@ import {Suspense} from "react";
 
 export default function Page() {
     return (
-        <>
+        <div className="flex min-h-0 flex-1 flex-col">
             <Header />
-            <Suspense fallback={<div>Loading...</div>}>
+            <Suspense fallback={<div className="flex-1" />}>
                 <NewPage />
             </Suspense>
-        </>
+        </div>
     )
 }

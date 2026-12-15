@@ -11,7 +11,9 @@ export default function Layout({ children }: LayoutProps<"/admin">) {
             <SidebarInset className="h-full min-h-0 overflow-hidden">
                 <AppHeaderFrame>
                     <AdminHeader />
-                    {children}
+                    <div className="flex min-h-0 flex-1 flex-col overflow-hidden">
+                        {children}
+                    </div>
                 </AppHeaderFrame>
             </SidebarInset>
         </Provider>
