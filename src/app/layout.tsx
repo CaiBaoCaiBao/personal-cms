@@ -32,7 +32,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${roboto.variable} ${notoSerif.variable} ${oxanium.variable} typeset h-full antialiased`}
+      className={`${roboto.variable} ${notoSerif.variable} ${oxanium.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
         <StrictMode>
