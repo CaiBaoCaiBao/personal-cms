@@ -2,8 +2,8 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 @import "lenis/dist/lenis.css";
-@import "./editor.css";
 @import "./typeset.css";
+@import "./editor.css";
 
 @custom-variant dark (&:is(.dark *));
 

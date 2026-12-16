@@ -26,7 +26,7 @@ function keepEditorFocus(event: React.SyntheticEvent) {
 }
 
 export function MenuDropdown({ item, editor }: Props) {
-    const triggerRef = useRef<HTMLElement | null>(null);
+    const triggerRef = useRef<HTMLButtonElement  | null>(null);
     const [portalContainer, setPortalContainer] = useState<HTMLElement | null>(
         null,
     );
@@ -48,7 +48,9 @@ export function MenuDropdown({ item, editor }: Props) {
                 // Portal into the TipTap floating-menu host so blur does not hide it.
                 const host =
                     triggerRef.current
-                        ?.closest("[data-slot='editor-floating-menu']")
+                        ?.closest(
+                            "[data-slot='editor-floating-menu'], [data-slot='editor-bubble-menu'], [data-slot='editor-fixed-menu']",
+                        )
                         ?.parentElement ?? null;
                 setPortalContainer(host);
             }}

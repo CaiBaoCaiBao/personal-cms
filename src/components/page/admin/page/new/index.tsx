@@ -21,7 +21,7 @@ export function NewPage() {
                     className={cn(
                         "typeset typeset-docs typeset-measure mx-auto grid w-full min-h-full flex-1",
                         "grid-rows-[auto_minmax(0,1fr)] gap-4",
-                        "px-6 pb-28 pt-16 sm:px-8 md:px-10",
+                        "px-6 pb-12 pt-16 sm:px-8 md:px-10",
                     )}
                 >
                     <header className="min-w-0">
@@ -37,6 +37,9 @@ export function NewPage() {
                     <Editor.Root className="flex h-full min-h-0 flex-col">
                         <Editor.Body className="h-full min-h-full [&_.tiptap]:h-full [&_.tiptap]:min-h-full" />
                         <Editor.FloatingMenu />
+                        <Editor.BubbleMenu />
+                        <Editor.FixedMenu />
+                        <Editor.FixedMenuSpacer />
                     </Editor.Root>
                 </article>
             </SmoothScrollArea>

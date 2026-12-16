@@ -1,6 +1,7 @@
 "use client";
 
 import { ReactLenis, useLenis } from "lenis/react";
+import type Lenis from "lenis";
 import { cn } from "@/lib/utils";
 import {
     resolveHeaderHidden,
@@ -9,6 +10,24 @@ import {
 import { useEffect, useRef, type ComponentPropsWithoutRef } from "react";
 
 type Props = ComponentPropsWithoutRef<typeof ReactLenis>;
+
+/** 挂在 Lenis wrapper 上，供编辑器滚动校正读取（避免只改 scrollTop 被 Lenis 下一帧盖掉） */
+export type LenisHostElement = HTMLElement & { __lenis?: Lenis };
+
+function BindLenisHost() {
+    const lenis = useLenis();
+
+    useEffect(() => {
+        if (!lenis) return;
+        const host = lenis.rootElement as LenisHostElement;
+        host.__lenis = lenis;
+        return () => {
+            delete host.__lenis;
+        };
+    }, [lenis]);
+
+    return null;
+}
 
 function HeaderScrollSync() {
     const setHidden = useHeaderHiddenReporter();
@@ -57,6 +76,7 @@ export function SmoothScrollArea({
             options={{ lerp: 0.1, ...options }}
             {...props}
         >
+            <BindLenisHost />
             <HeaderScrollSync />
             {children}
         </ReactLenis>

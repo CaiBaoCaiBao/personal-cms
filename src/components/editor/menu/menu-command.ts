@@ -1,3 +1,4 @@
+import { NodeSelection } from "@tiptap/pm/state";
 import type { MenuCommand } from "../type";
 
 export const menuCommand: Record<string, MenuCommand> = {
@@ -41,11 +42,11 @@ export const menuCommand: Record<string, MenuCommand> = {
         isActive: (e) => e.isActive("codeBlock"),
         isDisabled: (e) => !e.can().toggleCodeBlock(),
     },
-    horizontalRule: {
-        run: (e) => e.chain().focus().setHorizontalRule().run(),
-        isActive: () => false,
-        isDisabled: (e) => !e.can().setHorizontalRule(),
-    },
+    // horizontalRule: {
+    //     run: (e) => e.chain().focus().setHorizontalRule().run(),
+    //     isActive: () => false,
+    //     isDisabled: (e) => !e.can().setHorizontalRule(),
+    // },
     bold: {
         run: (e) => e.chain().focus().toggleBold().run(),
         isActive: (e) => e.isActive("bold"),

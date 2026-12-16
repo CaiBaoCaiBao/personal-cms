@@ -4,32 +4,16 @@ import { FloatingMenu } from "@tiptap/react/menus";
 import { useEditorState, useTiptap } from "@tiptap/react";
 import type { Editor } from "@tiptap/react";
 import type { FloatingMenuPluginProps } from "@tiptap/extension-floating-menu";
-import { Separator } from "@/components/ui/separator";
-import { cn } from "@/lib/utils";
 import { useIsMobile } from "@/hooks/use-mobile";
-import type { MenuBtnConfig } from "../type";
-import { FLOATING_SCOPES, SLOT_ORDER } from "../constant";
-import { MenuBtn } from "./menu-btn";
-import { MenuDropdown } from "./menu-dropdown";
-import { menuBarConfig } from "./menu-bar.config";
-import { menuCommand } from "./menu-command";
+import { FLOATING_SCOPES } from "../constant";
+import { FLOATING_MENU_PLUGIN_KEY } from "./menu-scroll-sync";
+import { useMenuFloatingOptions } from "./use-menu-floating-options";
+import {
+    getItemsForScope,
+    MenuToolbarItems,
+} from "./menu-toolbar-items";
 
 type FloatingScope = (typeof FLOATING_SCOPES)[number];
-
-const FLOATING_OPTIONS: NonNullable<FloatingMenuPluginProps["options"]> = {
-    strategy: "absolute",
-    placement: "bottom-start",
-    offset: 8,
-    flip: true,
-    shift: true,
-    inline: true,
-};
-
-function getItemsForScope(scope: FloatingScope): MenuBtnConfig[] {
-    return menuBarConfig.flatMap((group) =>
-        group.children.filter((item) => item.scope.includes(scope)),
-    );
-}
 
 function currentFloatingScope(editor: Editor): FloatingScope {
     return editor.isActive("heading") ? "h-floating" : "p-floating";
@@ -50,101 +34,39 @@ function isEmptyRootTextBlock(editor: Editor) {
     );
 }
 
-function FloatingMenuItems({
-    editor,
-    className,
-}: {
-    editor: Editor;
-    className?: string;
-}) {
+function FloatingMenuItems({ editor }: { editor: Editor }) {
     const scope = useEditorState({
         editor,
         selector: ({ editor: current }) => currentFloatingScope(current),
     });
-
     const items = getItemsForScope(scope);
 
-    useEditorState({
-        editor,
-        selector: ({ editor: current }) =>
-            items
-                .map((item) => {
-                    if (item.items?.length) {
-                        return item.items
-                            .map((option) => {
-                                const cmd = menuCommand[option.id];
-                                return `${cmd?.isActive(current)}:${cmd?.isDisabled(current)}`;
-                            })
-                            .join(",");
-                    }
-                    const cmd = menuCommand[item.id];
-                    return `${cmd?.isActive(current)}:${cmd?.isDisabled(current)}`;
-                })
-                .join("|"),
-    });
-
-    const groups = SLOT_ORDER.map((slot) => ({
-        slot,
-        items: items.filter((item) => item.slot === slot),
-    })).filter((group) => group.items.length > 0);
-
-    if (groups.length === 0) return null;
-
     return (
-        <div
-            data-slot="editor-floating-menu"
-            className={cn(
-                "flex items-center gap-1 rounded-md border bg-background p-1 shadow-sm",
-                className,
-            )}
-        >
-            {groups.map((group, index) => (
-                <div key={group.slot} className="flex items-center gap-1">
-                    {index > 0 && (
-                        <Separator orientation="vertical" className="mx-0.5 h-6" />
-                    )}
-                    {group.items.map((item) => {
-                        if (item.items?.length) {
-                            return (
-                                <MenuDropdown
-                                    key={item.id}
-                                    item={item}
-                                    editor={editor}
-                                />
-                            );
-                        }
-
-                        const command = menuCommand[item.id];
-                        if (!command) return null;
-
-                        return (
-                            <MenuBtn
-                                key={item.id}
-                                item={item}
-                                command={command}
-                                editor={editor}
-                            />
-                        );
-                    })}
-                </div>
-            ))}
-        </div>
+        <MenuToolbarItems
+            editor={editor}
+            items={items}
+            slot="editor-floating-menu"
+        />
     );
 }
 
 export function JLFloatingMenu() {
     const { editor } = useTiptap();
     const isMobile = useIsMobile();
+    const options = useMenuFloatingOptions() satisfies NonNullable<
+        FloatingMenuPluginProps["options"]
+    >;
 
-    if (!editor) return null;
+    if (isMobile || !editor) return null;
 
     return (
         <FloatingMenu
-            pluginKey="jl-floating"
+            pluginKey={FLOATING_MENU_PLUGIN_KEY}
             editor={editor}
-            options={FLOATING_OPTIONS}
+            resizeDelay={0}
+            options={options}
             shouldShow={({ editor: current }) =>
-                !isMobile && isEmptyRootTextBlock(current)
+                isEmptyRootTextBlock(current)
             }
         >
             <FloatingMenuItems editor={editor} />

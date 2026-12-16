@@ -8,6 +8,13 @@ import {
 } from "@tiptap/react";
 import { cn } from "@/lib/utils";
 import { JLFloatingMenu } from "./menu/floating-menu";
+import { JLBubbleMenu } from "./menu/bubble-menu";
+import { JLFixedMenu, FixedMenuSpacer } from "./menu/fixed-menu";
+import { MenuScrollSync } from "./menu/menu-scroll-sync";
+import {
+    scheduleScrollCaretAboveFixedMenu,
+    scrollCaretAboveFixedMenu,
+} from "./menu/scroll-caret-above-fixed-menu";
 
 interface EditorRootProps {
     editable?: boolean;
@@ -34,18 +41,28 @@ function EditorRoot(props: EditorRootProps) {
             const html = editor.getHTML();
             const json = editor.getJSON();
             onUpdate?.(html, json);
+            // 与 FixedMenu 解耦，保证挂在同一 editor 实例上
+            scheduleScrollCaretAboveFixedMenu(editor.view);
+        },
+        onSelectionUpdate: ({ editor }) => {
+            scheduleScrollCaretAboveFixedMenu(editor.view);
         },
         editorProps: {
             attributes: {
                 role: "textbox",
                 class: "tiptap h-full min-h-full focus-visible:outline-none focus-visible:ring-0",
-            }
-        }
+            },
+            // 能抬就抬；抬不了（坐标未就绪）返回 false，别卡死默认滚动
+            handleScrollToSelection: (view) => {
+                return scrollCaretAboveFixedMenu(view);
+            },
+        },
     })
     if (!editor) return null;
     return (
         <Tiptap editor={editor}>
             <div className={cn(className)}>
+                <MenuScrollSync />
                 {children}
             </div>
         </Tiptap>
@@ -66,6 +83,9 @@ const Editor = {
     Root: EditorRoot,
     Body: EditorBody,
     FloatingMenu: JLFloatingMenu,
+    BubbleMenu: JLBubbleMenu,
+    FixedMenu: JLFixedMenu,
+    FixedMenuSpacer: FixedMenuSpacer,
 }
 
 export default Editor;
