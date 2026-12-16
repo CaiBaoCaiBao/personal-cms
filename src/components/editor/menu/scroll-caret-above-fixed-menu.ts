@@ -27,12 +27,24 @@ function scrollBy(scroller: LenisHostElement, delta: number) {
     }
 }
 
+export type ScrollCaretOptions = {
+    /**
+     * `both`：底栏上方 + 滚动容器顶边内（输入 / scrollIntoView）
+     * `bar`：只抬出底栏（键盘 inset 变化时用，不跟手势抢滚动）
+     */
+    edges?: "both" | "bar";
+};
+
 /**
  * 校正光标相对 Fixed 底栏的位置。
  *
  * 只有真正滚动了才返回 true；坐标未就绪时返回 false，别卡死 PM 默认滚动。
  */
-export function scrollCaretAboveFixedMenu(view: EditorView): boolean {
+export function scrollCaretAboveFixedMenu(
+    view: EditorView,
+    options: ScrollCaretOptions = {},
+): boolean {
+    const { edges = "both" } = options;
     const host = getFixedMenuHost();
     if (!host || !view.dom.isConnected) return false;
 
@@ -50,7 +62,6 @@ export function scrollCaretAboveFixedMenu(view: EditorView): boolean {
     if (coords.bottom === 0 && coords.top === 0) return false;
 
     const barTop = host.getBoundingClientRect().top;
-    const scrollerTop = scroller.getBoundingClientRect().top;
 
     const below = coords.bottom - (barTop - GAP);
     if (below > 0) {
@@ -58,10 +69,14 @@ export function scrollCaretAboveFixedMenu(view: EditorView): boolean {
         return true;
     }
 
-    const above = scrollerTop + GAP - coords.top;
-    if (above > 0) {
-        scrollBy(scroller, -above);
-        return true;
+    // 用户手势滚动时允许光标滑出顶边；仅在主动「跟选区」时才拉回
+    if (edges === "both") {
+        const scrollerTop = scroller.getBoundingClientRect().top;
+        const above = scrollerTop + GAP - coords.top;
+        if (above > 0) {
+            scrollBy(scroller, -above);
+            return true;
+        }
     }
 
     return false;

@@ -273,14 +273,16 @@
   
       /* Inline code. */
       &:where(:not(pre) > code) {
-        background-color: var(
+        /* background-color: var(
           --color-muted,
           color-mix(in oklab, currentColor 8%, transparent)
-        );
+        ); */
         font-family: var(--typeset-font-mono);
-        font-size: 0.85em;
+        font-size: 0.9em;
         border-radius: min(calc(var(--radius, 0.5em) * 0.6), 0.35em);
-        padding: 0.125em 0.3em;
+        padding: 0.12em 0.3em;
+        border: 1px solid var(--typeset-rule);
+        padding-inline: 0.25em;
       }
   
       /* Code blocks. */

@@ -46,6 +46,7 @@ function FloatingMenuItems({ editor }: { editor: Editor }) {
             editor={editor}
             items={items}
             slot="editor-floating-menu"
+            className="max-w-xs"
         />
     );
 }

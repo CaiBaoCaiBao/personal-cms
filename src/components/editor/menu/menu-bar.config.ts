@@ -1,24 +1,20 @@
 import {
     Bold,
-    Code2,
     Heading,
     Heading1,
     Heading2,
     Heading3,
     List,
     ListOrdered,
-    Minus,
+    Code,
     Pilcrow,
     Quote,
     CodeSquare,
+    Italic,
+    Underline,
+    Strikethrough,
 } from "lucide-react";
 import type { MenuBtnConfig } from "../type";
-
-type MenuBarConfig = {
-    id: string;
-    group: string;
-    children: MenuBtnConfig[];
-};
 
 const headingItems = [
     { id: "paragraph", label: "Paragraph", icon: Pilcrow },
@@ -27,67 +23,146 @@ const headingItems = [
     { id: "heading3", label: "Heading 3", icon: Heading3 },
 ] as const;
 
-export const menuBarConfig: MenuBarConfig[] = [
+export const menuBarConfig: MenuBtnConfig[] = [
     {
-        id: "block",
-        group: "block",
-        children: [
-            {
-                id: "heading",
-                label: "Heading",
-                icon: Heading,
-                scope: ["p-floating", "h-floating", "p-fixed", "h-fixed"],
-                slot: "block",
-                items: [...headingItems],
-            },
-            {
-                id: "bulletList",
-                label: "Bullet list",
-                icon: List,
-                scope: ["p-floating", "h-floating", "p-fixed", "h-fixed"],
-                slot: "block",
-            },
-            {
-                id: "orderedList",
-                label: "Ordered list",
-                icon: ListOrdered,
-                scope: ["p-floating", "h-floating", "p-fixed", "h-fixed"],
-                slot: "block",
-            },
-            {
-                id: "blockquote",
-                label: "Quote",
-                icon: Quote,
-                scope: ["p-floating", "h-floating", "p-fixed", "h-fixed"],
-                slot: "block",
-            },
-            {
-                id: "codeBlock",
-                label: "Code block",
-                icon: CodeSquare,
-                scope: ["p-floating", "h-floating", "p-fixed", "h-fixed"],
-                slot: "block",
-            },
-            // {
-            //     id: "horizontalRule",
-            //     label: "Divider",
-            //     icon: Minus,
-            //     scope: ["p-floating", "p-fixed"],
-            //     slot: "block",
-            // },
+        id: "heading",
+        label: "Heading",
+        icon: Heading,
+        scope: [
+            "p-floating",
+            "h-floating",
+            "p-fixed",
+            "h-fixed",
+            "p-bubble",
+            "h-bubble",
         ],
+        slot: "inline",
+        items: [...headingItems],
     },
     {
-        id: "inline",
-        group: "inline",
-        children: [
-            {
-                id: "bold",
-                label: "Bold",
-                icon: Bold,
-                scope: ["p-bubble", "h-bubble", "p-fixed", "h-fixed"],
-                slot: "inline",
-            },
+        id: "bold",
+        label: "Bold",
+        icon: Bold,
+        scope: [
+            "p-bubble",
+            "h-bubble",
+            "p-fixed",
+            "h-fixed",
+            "p-floating",
+            "h-floating",
         ],
+        slot: "inline",
+    },
+    {
+        id: "bulletList",
+        label: "Bullet list",
+        icon: List,
+        scope: [
+            "p-floating",
+            "h-floating",
+            "p-fixed",
+            "h-fixed",
+            "p-bubble",
+            "h-bubble",
+        ],
+        slot: "inline",
+    },
+    {
+        id: "orderedList",
+        label: "Ordered list",
+        icon: ListOrdered,
+        scope: [
+            "p-floating",
+            "h-floating",
+            "p-fixed",
+            "h-fixed",
+            "p-bubble",
+            "h-bubble",
+        ],
+        slot: "inline",
+    },
+    {
+        id: "blockquote",
+        label: "Quote",
+        icon: Quote,
+        scope: [
+            "p-floating",
+            "h-floating",
+            "p-fixed",
+            "h-fixed",
+            "p-bubble",
+            "h-bubble",
+        ],
+        slot: "block",
+    },
+    {
+        id: "codeBlock",
+        label: "Code block",
+        icon: CodeSquare,
+        scope: [
+            "p-floating",
+            "h-floating",
+            "p-fixed",
+            "h-fixed",
+            "p-bubble",
+            "h-bubble",
+        ],
+        slot: "block",
+    },
+    {
+        id: "italic",
+        label: "Italic",
+        icon: Italic,
+        scope: [
+            "p-bubble",
+            "h-bubble",
+            "p-fixed",
+            "h-fixed",
+            "p-floating",
+            "h-floating",
+        ],
+        slot: "block",
+    },
+    {
+        id: "underline",
+        label: "Underline",
+        icon: Underline,
+        scope: [
+            "p-bubble",
+            "h-bubble",
+            "p-fixed",
+            "h-fixed",
+            "p-floating",
+            "h-floating",
+        ],
+        slot: "block",
+    },
+    {
+        id: "strikethrough",
+        label: "Strikethrough",
+        icon: Strikethrough,
+        scope: [
+            "p-bubble",
+            "h-bubble",
+            "p-fixed",
+            "h-fixed",
+            "p-floating",
+            "h-floating",
+        ],
+        slot: "block",
+    },
+    {
+        id: "code",
+        label: "Code",
+        icon: Code,
+        scope: [
+            "p-bubble",
+            "h-bubble",
+            "p-fixed",
+            "h-fixed",
+            "p-floating",
+            "h-floating",
+        ],
+        slot: "block",
     },
 ];

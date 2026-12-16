@@ -85,8 +85,9 @@ function useKeyboardInset(hostRef: RefObject<HTMLElement | null>) {
 }
 
 /**
- * 换行 / 选区 / 滚动后持续校正。
- * 连续回车时浏览器会在我们之后再次 scrollIntoView，必须跟滚动事件再抬一次。
+ * 换行 / 选区变化时校正；键盘 inset 变化时只抬出底栏。
+ * 不在 scroller scroll 上跟滚——否则用户一滑就把光标拽回屏内。
+ * 连续回车仍靠 onUpdate + schedule 多帧 rAF 盖过浏览器二次 scrollIntoView。
  */
 function useKeepCaretAboveFixedMenu(editor: Editor) {
     useEffect(() => {
@@ -97,18 +98,10 @@ function useKeepCaretAboveFixedMenu(editor: Editor) {
         editor.on("selectionUpdate", onChange);
         editor.on("update", onChange);
 
-        const scroller = editor.view.dom.closest(
-            ".overflow-y-auto",
-        ) as HTMLElement | null;
-
-        const onScroll = () => {
-            scrollCaretAboveFixedMenu(editor.view);
-        };
-        scroller?.addEventListener("scroll", onScroll, { passive: true });
-
         const vv = window.visualViewport;
         const onViewport = () => {
-            scheduleScrollCaretAboveFixedMenu(editor.view);
+            // 键盘弹起/收起：只处理被底栏挡住，不把滑出顶边的光标拽回来
+            scrollCaretAboveFixedMenu(editor.view, { edges: "bar" });
         };
         vv?.addEventListener("resize", onViewport);
         vv?.addEventListener("scroll", onViewport);
@@ -116,7 +109,6 @@ function useKeepCaretAboveFixedMenu(editor: Editor) {
         return () => {
             editor.off("selectionUpdate", onChange);
             editor.off("update", onChange);
-            scroller?.removeEventListener("scroll", onScroll);
             vv?.removeEventListener("resize", onViewport);
             vv?.removeEventListener("scroll", onViewport);
         };

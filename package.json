@@ -20,6 +20,7 @@
     "@prisma/orm-target-postgres": "8.0.0-rc.28",
     "@prisma/orm-toolchain": "8.0.0-rc.28",
     "@tiptap/extension-bubble-menu": "^3.35.2",
+    "@tiptap/extension-code": "^3.35.2",
     "@tiptap/extension-floating-menu": "^3.35.2",
     "@tiptap/extensions": "^3.35.2",
     "@tiptap/pm": "^3.35.2",

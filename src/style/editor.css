@@ -9,7 +9,7 @@
  * 主让位靠文档流里的 FixedMenuSpacer（不受 border-box 吃掉）。
  * scroll-margin 给浏览器 / PM 额外余量。
  */
-.tiptap > * {
+.tiptap>* {
   scroll-margin-bottom: calc(var(--editor-fixed-menu-height, 0px) + 1.25rem);
 }
 
@@ -23,17 +23,3 @@
   pointer-events: none;
   color: #adb5bd;
 }
-
-/*
- * typeset 的 hr margin-block-end: 0，且后继 p 的 margin-block-start 会与之折叠：
- * 空段光标常画在折叠边距顶部，视觉上贴在分割线上。
- * 用 padding（不参与折叠）在线下方留出一行，并去掉 hr+p 的上边距以免加倍。
- */
-/* .typeset .tiptap > hr {
-  margin-block-end: 0;
-  padding-block-end: var(--typeset-flow, 1.25em);
-}
-
-.typeset .tiptap > hr + p {
-  margin-block-start: 0;
-} */

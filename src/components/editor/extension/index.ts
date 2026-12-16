@@ -1,6 +1,7 @@
 import { Extensions } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
 import { Placeholder } from '@tiptap/extensions';
+import JLCode from "./jl-code";
 
 interface ExtensionsProps {
     hPlaceholder?: string;
@@ -22,6 +23,7 @@ export const extensions = (props: ExtensionsProps = {}): Extensions => {
                     class: `px-2`
                 }
             },
+            // code:false,
         }),
         Placeholder.configure({
             placeholder: ({ node }) => {
@@ -39,5 +41,6 @@ export const extensions = (props: ExtensionsProps = {}): Extensions => {
             dataAttribute: "placeholder",
             showOnlyCurrent: true,
         }),
+        // JLCode,
     ]
 }

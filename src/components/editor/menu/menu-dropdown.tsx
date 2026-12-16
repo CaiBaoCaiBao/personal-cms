@@ -10,14 +10,14 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { buttonVariants } from "@/components/ui/button";
 import type { MenuBtnConfig } from "../type";
-import type { Editor } from "@tiptap/react";
-import { useEditorState } from "@tiptap/react";
+import { useEditorState,type Editor } from "@tiptap/react";
 import { menuCommand } from "./menu-command";
 import { cn } from "@/lib/utils";
 
 interface Props {
     item: MenuBtnConfig;
     editor: Editor;
+    showLabel?: boolean;
 }
 
 /** Keep the editor focused so TipTap's floating menu does not hide. */
@@ -25,7 +25,7 @@ function keepEditorFocus(event: React.SyntheticEvent) {
     event.preventDefault();
 }
 
-export function MenuDropdown({ item, editor }: Props) {
+export function MenuDropdown({ item, editor, showLabel = false }: Props) {
     const triggerRef = useRef<HTMLButtonElement  | null>(null);
     const [portalContainer, setPortalContainer] = useState<HTMLElement | null>(
         null,
@@ -60,15 +60,20 @@ export function MenuDropdown({ item, editor }: Props) {
                 aria-label={active?.label ?? item.label}
                 className={cn(
                     buttonVariants({
-                        size: "icon-sm",
-                        variant: active ? "secondary" : "outline",
+                        size: showLabel ? "xs" : "icon-sm",
+                        variant: "secondary",
                     }),
+                    showLabel && "w-full justify-start",
                 )}
             >
                 <Icon />
+                {showLabel && (active?.label ?? item.label)}
             </DropdownMenuTrigger>
             {item.items && item.items.length > 0 && (
                 <DropdownMenuContent
+                    side={showLabel ? "right" : "bottom"}
+                    sideOffset={showLabel ? 8 : 12}
+                    align={showLabel ? "start" : "end"}
                     container={portalContainer}
                     finalFocus={false}
                     onPointerDown={keepEditorFocus}

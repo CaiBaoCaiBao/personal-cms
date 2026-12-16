@@ -52,4 +52,24 @@ export const menuCommand: Record<string, MenuCommand> = {
         isActive: (e) => e.isActive("bold"),
         isDisabled: (e) => !e.can().toggleBold(),
     },
+    italic: {
+        run: (e) => e.chain().focus().toggleItalic().run(),
+        isActive: (e) => e.isActive("italic"),
+        isDisabled: (e) => !e.can().toggleItalic(),
+    },
+    underline: {
+        run: (e) => e.chain().focus().toggleUnderline().run(),
+        isActive: (e) => e.isActive("underline"),
+        isDisabled: (e) => !e.can().toggleUnderline(),
+    },
+    strikethrough: {
+        run: (e) => e.chain().focus().toggleStrike().run(),
+        isActive: (e) => e.isActive("strike"),
+        isDisabled: (e) => !e.can().toggleStrike(),
+    },
+    code: {
+        run: (e) => e.chain().focus().toggleCode().run(),
+        isActive: (e) => e.isActive("code"),
+        isDisabled: (e) => !e.can().toggleCode(),
+    }
 };
