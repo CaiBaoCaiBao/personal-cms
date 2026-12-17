@@ -3,16 +3,28 @@
 import { AppHeaderSlot } from "@/components/app-header";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { ArrowLeft, Save, Send } from "lucide-react";
+import {
+    ArrowLeft,
+    Save,
+    Send,
+    PanelLeftCloseIcon,
+    TableOfContentsIcon,
+} from "lucide-react";
 import { useRouter } from "next/navigation";
 import {
     InputGroup,
     InputGroupAddon,
     InputGroupInput,
 } from "@/components/ui/input-group";
+import {
+    usePageState,
+    usePageAction
+} from "@/components/page/admin/page/new/context";
 
 export function Header() {
     const router = useRouter();
+    const { tocOpen } = usePageState();
+    const { toggleToc } = usePageAction();
     return (
         <AppHeaderSlot className="justify-between gap-3">
             <div className="flex min-w-0 items-center gap-2">
@@ -23,6 +35,13 @@ export function Header() {
                 >
                     <ArrowLeft />
                     <span className="hidden sm:inline">Back</span>
+                </Button>
+                <Button
+                    size="icon-sm"
+                    variant="outline"
+                    onClick={toggleToc}
+                >
+                    {tocOpen?<PanelLeftCloseIcon/> : <TableOfContentsIcon/> }
                 </Button>
                 <InputGroup
                     className={cn(

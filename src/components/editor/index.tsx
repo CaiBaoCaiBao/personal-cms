@@ -6,7 +6,9 @@ import {
     TiptapContent,
     useEditor
 } from "@tiptap/react";
+import type { TableOfContentData } from "@tiptap/extension-table-of-contents";
 import { cn } from "@/lib/utils";
+import { useEffect, useRef } from "react";
 import { JLFloatingMenu } from "./menu/floating-menu";
 import { JLBubbleMenu } from "./menu/bubble-menu";
 import { JLFixedMenu, FixedMenuSpacer } from "./menu/fixed-menu";
@@ -20,8 +22,10 @@ interface EditorRootProps {
     editable?: boolean;
     content?: Content;
     className?: string;
-    onUpdate?: (html: string, json: Record<string, any>) => void;
     children: React.ReactNode;
+    onUpdate?: (html: string, json: Record<string, any>) => void;
+    /** TipTap TableOfContents 原始数据；页面侧用 mapEditorTocItems 转成 TocItem */
+    onTocUpdate?: (items: TableOfContentData) => void;
 }
 
 function EditorRoot(props: EditorRootProps) {
@@ -29,11 +33,21 @@ function EditorRoot(props: EditorRootProps) {
         editable = true,
         content = '<p></p>',
         className,
-        onUpdate,
         children,
+        onUpdate,
+        onTocUpdate,
     } = props;
+    const onTocUpdateRef = useRef(onTocUpdate);
+    useEffect(() => {
+        onTocUpdateRef.current = onTocUpdate;
+    }, [onTocUpdate]);
+
     const editor = useEditor({
-        extensions: extensions(),
+        extensions: extensions({
+            setTocItems: (items) => {
+                onTocUpdateRef.current?.(items);
+            },
+        }),
         content,
         editable,
         immediatelyRender: false,

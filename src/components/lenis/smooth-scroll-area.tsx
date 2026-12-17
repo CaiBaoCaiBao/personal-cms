@@ -3,11 +3,7 @@
 import { ReactLenis, useLenis } from "lenis/react";
 import type Lenis from "lenis";
 import { cn } from "@/lib/utils";
-import {
-    resolveHeaderHidden,
-    useHeaderHiddenReporter,
-} from "@/components/app-header";
-import { useEffect, useRef, type ComponentPropsWithoutRef } from "react";
+import { useEffect, type ComponentPropsWithoutRef } from "react";
 
 type Props = ComponentPropsWithoutRef<typeof ReactLenis>;
 
@@ -29,37 +25,7 @@ function BindLenisHost() {
     return null;
 }
 
-function HeaderScrollSync() {
-    const setHidden = useHeaderHiddenReporter();
-    const lastScrollY = useRef(0);
-    const hiddenRef = useRef(false);
-
-    useEffect(() => {
-        return () => {
-            lastScrollY.current = 0;
-            hiddenRef.current = false;
-            setHidden?.(false);
-        };
-    }, [setHidden]);
-
-    useLenis((lenis) => {
-        if (!setHidden) return;
-        const y = lenis.scroll;
-        const { hidden, commit } = resolveHeaderHidden(
-            y,
-            lastScrollY.current,
-            hiddenRef.current,
-        );
-        if (commit) lastScrollY.current = y;
-        if (hidden === hiddenRef.current) return;
-        hiddenRef.current = hidden;
-        setHidden(hidden);
-    });
-
-    return null;
-}
-
-/** 后台内部滚动面：非 root 的嵌套 Lenis；驱动顶栏下滑隐藏 / 上滑出现 */
+/** 后台内部滚动面：非 root 的嵌套 Lenis */
 export function SmoothScrollArea({
     className,
     options,
@@ -77,7 +43,6 @@ export function SmoothScrollArea({
             {...props}
         >
             <BindLenisHost />
-            <HeaderScrollSync />
             {children}
         </ReactLenis>
     );

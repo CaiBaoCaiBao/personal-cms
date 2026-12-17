@@ -1,15 +1,24 @@
 import { Extensions } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
 import { Placeholder } from '@tiptap/extensions';
-import JLCode from "./jl-code";
+import {
+    getHierarchicalIndexes,
+    TableOfContents,
+    TableOfContentData,
+} from '@tiptap/extension-table-of-contents';
 
 interface ExtensionsProps {
     hPlaceholder?: string;
     pPlaceholder?: string;
+    setTocItems?: (items: TableOfContentData) => void;
 }
 
 export const extensions = (props: ExtensionsProps = {}): Extensions => {
-    const { hPlaceholder = 'Heading', pPlaceholder = 'Paragraph' } = props;
+    const {
+        hPlaceholder = 'Heading',
+        pPlaceholder = 'Paragraph',
+        setTocItems
+    } = props;
     return [
         StarterKit.configure({
             heading: {
@@ -41,6 +50,29 @@ export const extensions = (props: ExtensionsProps = {}): Extensions => {
             dataAttribute: "placeholder",
             showOnlyCurrent: true,
         }),
-        // JLCode,
+        // 目录
+        TableOfContents.configure({
+            getIndex: getHierarchicalIndexes,
+            anchorTypes: ["heading"],
+            scrollParent: (() => {
+                let cached: HTMLElement | Window | null = null;
+                return () => {
+                    if (
+                        cached instanceof HTMLElement &&
+                        document.contains(cached)
+                    ) {
+                        return cached;
+                    }
+                    cached =
+                        document.querySelector<HTMLElement>(
+                            "[data-editor-scroll]",
+                        ) ?? window;
+                    return cached;
+                };
+            })(),
+            onUpdate(content) {
+                setTocItems?.(content)
+            },
+        }),
     ]
 }
