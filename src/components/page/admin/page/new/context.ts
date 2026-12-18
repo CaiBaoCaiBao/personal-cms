@@ -2,14 +2,20 @@ import {
     createContext,
     useContext,
 } from "react";
+import { ContentStatus } from "@/type/globals.type";
 
 export type ContextState = {
     tocOpen: boolean;
+    publishOpen: boolean;
+    status: ContentStatus;
 }
 
 export type ContextActions = {
     toggleToc: () => void;
     setTocOpen: (open: boolean) => void;
+    togglePublish: () => void;
+    setPublishOpen: (open: boolean) => void;
+    setStatus: (status: ContentStatus) => void;
 }
 
 export const StateContext = createContext<ContextState | null>(null);

@@ -91,7 +91,7 @@ export function TocRoot({
             <aside
                 data-slot="toc"
                 className={cn(
-                    "flex h-full min-h-0 w-[240px] shrink-0 flex-col border-r border-border bg-muted/20",
+                    "flex h-full min-h-0 w-[240px] shrink-0 flex-col bg-muted/20",
                     className,
                 )}
             >
@@ -107,7 +107,7 @@ export function TocHeader({ className, ...props }: React.ComponentProps<"div">) 
         <div
             data-slot="toc-header"
             className={cn(
-                "flex shrink-0 items-center border-b border-border px-3 py-2.5 text-sm font-medium",
+                "flex shrink-0 items-center px-3 py-2.5 text-sm font-medium font-heading",
                 // 避开 Sheet 右上角关闭按钮
                 isMobile && "pr-12",
                 className,
