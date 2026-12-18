@@ -30,28 +30,15 @@ import {
     FieldError,
     FieldSeparator,
 } from "@/components/ui/field";
-import { buildPagePayload } from "./build-payload";
-import { ContentStatus } from "@/type/globals.type";
-
 const PAGE_TITLE_TOC_ID = "page-title";
 
 export function NewPage() {
     const [editorToc, setEditorToc] = useState<TocItem[]>([]);
     const handleTocUpdate = useTocUpdate({ setEditorToc });
     const { tocOpen, publishOpen } = usePageState();
-    const { setTocOpen, setPublishOpen, setStatus } = usePageAction();
+    const { setTocOpen, setPublishOpen } = usePageAction();
 
-    const { control, handleSubmit, setValue, watch } = useFormContext<PageSchema>();
-
-    const onConfirm = useCallback((status: ContentStatus) => {
-        void handleSubmit((data) => {
-            const payload = buildPagePayload(data, status);
-            console.log(payload);
-            // reset();
-            setPublishOpen(false);
-            setStatus("draft");
-        })();
-    }, [handleSubmit]);
+    const { control, setValue, watch } = useFormContext<PageSchema>();
 
     const handleEditorUpdate = useCallback(
         (html: string, json: Record<string, unknown>) => {
@@ -219,11 +206,7 @@ export function NewPage() {
                     </Editor.Root>
                 </article>
             </SmoothScrollArea>
-            <PublishPanel
-                open={publishOpen}
-                onChangeOpen={setPublishOpen}
-                onConfirm={() => onConfirm("published")}
-            />
+            <PublishPanel open={publishOpen} onChangeOpen={setPublishOpen} />
         </div>
     );
 }

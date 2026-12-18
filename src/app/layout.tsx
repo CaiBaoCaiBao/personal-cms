@@ -4,8 +4,10 @@ import { clientEnvConfig } from "@/config/client-env.config";
 import { serverEnvConfig } from "@/config/server-env.config";
 import Provider from "./provider";
 import { ReactLenis } from "lenis/react";
-import "../style/globals.css";
 import { StrictMode } from "react";
+import { Toaster } from "@/components/ui/toast";
+
+import "../style/globals.css";
 
 const roboto = Roboto({
   subsets: ["latin"],
@@ -46,6 +48,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <Provider>
             <ReactLenis root options={{ lerp: 0.1, allowNestedScroll: true }}>
               {children}
+              <Toaster />
             </ReactLenis>
           </Provider>
         </StrictMode>
