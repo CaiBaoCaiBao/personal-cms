@@ -14,6 +14,7 @@ export class PageMutation {
             mutationFn: async (data: PageSchema) => {
                 const res = await createPageAction(data);
                 if (!res.ok) throw new Error(res.error.message);
+                return res.data;
             },
             onSuccess: (_data, variables, _onMutate, { client }) => {
                 client.invalidateQueries({

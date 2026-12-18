@@ -20,12 +20,14 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation } from "@tanstack/react-query";
 import { PageSchema, pageSchema } from "@/lib/schema/conent/page.schema";
 import { PageMutation } from "@/lib/mutation/page.mutation";
+import { useRouter } from "next/navigation";
 
 export default function Provider({
     children,
     className,
     ...props
 }: React.ComponentProps<"div">) {
+    const router = useRouter();
     const form = useForm<PageSchema>({
         resolver: zodResolver(pageSchema),
         defaultValues: {
@@ -92,7 +94,7 @@ export default function Provider({
         }));
     }, []);
 
-    const { clearErrors, setValue, handleSubmit } = form;
+    const { clearErrors, setValue, handleSubmit, reset } = form;
 
     const submitPage = useCallback(
         (status: ContentStatus) => {
@@ -103,7 +105,7 @@ export default function Provider({
             void handleSubmit((data) => {
                 const payload = buildPagePayload(data, status);
                 createPage(payload, {
-                    onSuccess: () => {
+                    onSuccess: (id) => {
                         if (status === "published" || status === "archived") {
                             setPublishOpen(false);
                             setStatus("draft");
@@ -111,6 +113,9 @@ export default function Provider({
                                 shouldDirty: true,
                             });
                         }
+                        if (!id) return;
+                        reset();
+                        router.replace(`/admin/content/page/${id}/edit`);
                     },
                 });
             })();
