@@ -124,6 +124,8 @@ export default function Provider({
             clearErrors,
             createPage,
             handleSubmit,
+            reset,
+            router,
             setPublishOpen,
             setStatus,
             setValue,

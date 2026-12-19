@@ -9,6 +9,7 @@ import {
     contentBodyDraftSchema,
     contentBodySchema,
 } from "./content-body.schema";
+import { idQuerySchema } from "@/lib/schema/global.schema";
 
 const PAGE_PATH_SEGMENT = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const RESERVED_PATHS = new Set(["admin", "api", "login", "_next"]);
@@ -93,3 +94,14 @@ export const pageSchema = z.union([
 
 export type PageSchema = z.input<typeof pageSchema>;
 export type PageDTO = z.output<typeof pageSchema>;
+
+export const updatePageSchema = z.object({
+    id: idQuerySchema,
+    page: pageSchema,
+});
+
+export type UpdatePageInput = {
+    id: z.input<typeof idQuerySchema>;
+    page: PageSchema;
+};
+export type UpdatePageDTO = z.output<typeof updatePageSchema>;

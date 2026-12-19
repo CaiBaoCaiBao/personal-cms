@@ -16,6 +16,7 @@ import {
     LayoutDashboard,
     Book,
     FileText,
+    Archive,
 } from "lucide-react";
 import { useIsMobile } from "@/hooks/use-mobile";
 
@@ -63,6 +64,19 @@ export function Content() {
                                 }
                             >
                                 <FileText /> Page
+                            </SidebarMenuSubButton>
+                        </SidebarMenuSubItem>
+                        <SidebarMenuSubItem>
+                            <SidebarMenuSubButton
+                                isActive={route.startsWith("/admin/content/archive")}
+                                render={
+                                    <Link
+                                        href="/admin/content/archive"
+                                        onClick={isMobile ? toggleSidebar : undefined}
+                                    />
+                                }
+                            >
+                                <Archive /> Archive
                             </SidebarMenuSubButton>
                         </SidebarMenuSubItem>
                     </SidebarMenuSub>

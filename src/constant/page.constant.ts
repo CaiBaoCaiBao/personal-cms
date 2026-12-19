@@ -9,5 +9,6 @@ export const PAGE_CONTENT_QUERY_KEY = {
 export const PAGE_CONTENT_MUTATION_KEY = {
     new: () => [...PAGE_CONTENT_QUERY_KEY.all(), "new"] as const,
     update: () => [...PAGE_CONTENT_QUERY_KEY.all(), "update"] as const,
+    archive: () => [...PAGE_CONTENT_QUERY_KEY.all(), "archive"] as const,
     remove: () => [...PAGE_CONTENT_QUERY_KEY.all(), "remove"] as const,
 }
