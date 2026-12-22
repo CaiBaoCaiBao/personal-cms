@@ -1,0 +1,20 @@
+// use prisma-8
+
+model ContentBase {
+  id String @id @onCreate(uuid(7))
+  title String
+  type String
+  status String
+  body ContentBody?
+  publishedAt DateTime?
+  archivedAt DateTime?
+
+  page Page?
+  longForm LongForm?
+
+  createdAt DateTime @default(now()) @onCreate(now())
+  updatedAt temporal.UpdatedAt
+  deletedAt DateTime?
+
+  @@map("content_base")
+}

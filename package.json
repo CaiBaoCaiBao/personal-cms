@@ -6,19 +6,29 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "contract:emit": "prisma contract emit"
   },
   "dependencies": {
     "@base-ui/react": "^1.10.0",
     "@formatjs/intl-localematcher": "^0.10.4",
+    "@prisma/orm-family-sql": "8.0.0-rc.29",
+    "@prisma/orm-framework": "8.0.0-rc.29",
+    "@prisma/orm-postgres": "8.0.0-rc.29",
+    "@prisma/orm-target-postgres": "8.0.0-rc.29",
+    "@prisma/orm-toolchain": "8.0.0-rc.29",
+    "@types/pg": "^8.23.1",
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",
+    "dotenv": "^18.0.10",
     "lucide-react": "^1.94.0",
     "negotiator": "^1.1.0",
     "next": "16.5.3",
+    "pg": "^8.23.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "shadcn": "^4.24.1",
+    "temporal-polyfill": "^1.0.9",
     "tw-animate-css": "^1.5.0",
     "zod": "^4.6.7"
   },
@@ -29,6 +39,7 @@
     "@types/react-dom": "^19",
     "eslint": "^10",
     "eslint-config-next": "16.5.3",
+    "prisma": "8.0.0-rc.45",
     "tailwindcss": "4.3.3",
     "typescript": "^5"
   },

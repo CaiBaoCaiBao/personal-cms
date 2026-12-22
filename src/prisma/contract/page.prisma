@@ -1,0 +1,12 @@
+// use prisma-8
+
+model Page {
+    contentId String @id
+    content ContentBase @relation(fields: [contentId], references: [id])
+
+    path String
+    seoTitle String
+    description String?
+
+    @@map("page")
+}
