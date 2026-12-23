@@ -3,9 +3,7 @@
 model LongForm {
     contentId String @id
     content ContentBase @relation(fields: [contentId], references: [id])
-
     slug String @unique
-    description String?
 
     @@map("long_form")
 }

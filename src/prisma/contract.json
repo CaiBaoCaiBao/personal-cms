@@ -12,6 +12,10 @@
       "model": "ContentBody",
       "namespace": "public"
     },
+    "content_local": {
+      "model": "ContentLocal",
+      "namespace": "public"
+    },
     "long_form": {
       "model": "LongForm",
       "namespace": "public"
@@ -107,9 +111,8 @@
               }
             },
             "relations": {
-              "body": {
-                "cardinality": "1:1",
-                "nullable": true,
+              "bodies": {
+                "cardinality": "1:N",
                 "on": {
                   "localFields": [
                     "id"
@@ -120,6 +123,21 @@
                 },
                 "to": {
                   "model": "ContentBody",
+                  "namespace": "public"
+                }
+              },
+              "locals": {
+                "cardinality": "1:N",
+                "on": {
+                  "localFields": [
+                    "id"
+                  ],
+                  "targetFields": [
+                    "contentId"
+                  ]
+                },
+                "to": {
+                  "model": "ContentLocal",
                   "namespace": "public"
                 }
               },
@@ -212,6 +230,13 @@
                   "codecId": "pg/jsonb@1",
                   "kind": "scalar"
                 }
+              },
+              "locale": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
               }
             },
             "relations": {
@@ -242,13 +267,16 @@
                 },
                 "jsonBody": {
                   "column": "jsonBody"
+                },
+                "locale": {
+                  "column": "locale"
                 }
               },
               "namespaceId": "public",
               "table": "content_body"
             }
           },
-          "LongForm": {
+          "ContentLocal": {
             "fields": {
               "contentId": {
                 "nullable": false,
@@ -259,6 +287,77 @@
               },
               "description": {
                 "nullable": true,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "locale": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "seoTitle": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "title": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              }
+            },
+            "relations": {
+              "content": {
+                "cardinality": "N:1",
+                "nullable": false,
+                "on": {
+                  "localFields": [
+                    "contentId"
+                  ],
+                  "targetFields": [
+                    "id"
+                  ]
+                },
+                "to": {
+                  "model": "ContentBase",
+                  "namespace": "public"
+                }
+              }
+            },
+            "storage": {
+              "fields": {
+                "contentId": {
+                  "column": "contentId"
+                },
+                "description": {
+                  "column": "description"
+                },
+                "locale": {
+                  "column": "locale"
+                },
+                "seoTitle": {
+                  "column": "seoTitle"
+                },
+                "title": {
+                  "column": "title"
+                }
+              },
+              "namespaceId": "public",
+              "table": "content_local"
+            }
+          },
+          "LongForm": {
+            "fields": {
+              "contentId": {
+                "nullable": false,
                 "type": {
                   "codecId": "pg/text@1",
                   "kind": "scalar"
@@ -295,9 +394,6 @@
                 "contentId": {
                   "column": "contentId"
                 },
-                "description": {
-                  "column": "description"
-                },
                 "slug": {
                   "column": "slug"
                 }
@@ -315,21 +411,7 @@
                   "kind": "scalar"
                 }
               },
-              "description": {
-                "nullable": true,
-                "type": {
-                  "codecId": "pg/text@1",
-                  "kind": "scalar"
-                }
-              },
               "path": {
-                "nullable": false,
-                "type": {
-                  "codecId": "pg/text@1",
-                  "kind": "scalar"
-                }
-              },
-              "seoTitle": {
                 "nullable": false,
                 "type": {
                   "codecId": "pg/text@1",
@@ -360,14 +442,8 @@
                 "contentId": {
                   "column": "contentId"
                 },
-                "description": {
-                  "column": "description"
-                },
                 "path": {
                   "column": "path"
-                },
-                "seoTitle": {
-                  "column": "seoTitle"
                 }
               },
               "namespaceId": "public",
@@ -475,13 +551,19 @@
                   "codecId": "pg/jsonb@1",
                   "dataType": "pg/jsonb",
                   "nullable": false
+                },
+                "locale": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
                 }
               },
               "foreignKeys": [
                 {
                   "index": {
-                    "primaryKey": true
+                    "name": "content_body_contentId_idx_37b207ad"
                   },
+                  "onDelete": "cascade",
                   "source": {
                     "columns": [
                       "contentId"
@@ -498,15 +580,25 @@
                   }
                 }
               ],
-              "indexes": [],
+              "indexes": [
+                {
+                  "columns": [
+                    "contentId"
+                  ],
+                  "name": "content_body_contentId_idx_37b207ad",
+                  "prefix": "content_body_contentId_idx",
+                  "unique": false
+                }
+              ],
               "primaryKey": {
                 "columns": [
-                  "contentId"
+                  "contentId",
+                  "locale"
                 ]
               },
               "uniques": []
             },
-            "long_form": {
+            "content_local": {
               "columns": {
                 "contentId": {
                   "codecId": "pg/text@1",
@@ -517,6 +609,69 @@
                   "codecId": "pg/text@1",
                   "dataType": "pg/text",
                   "nullable": true
+                },
+                "locale": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "seoTitle": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": true
+                },
+                "title": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                }
+              },
+              "foreignKeys": [
+                {
+                  "index": {
+                    "name": "content_local_contentId_idx_37b207ad"
+                  },
+                  "onDelete": "cascade",
+                  "source": {
+                    "columns": [
+                      "contentId"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "content_local"
+                  },
+                  "target": {
+                    "columns": [
+                      "id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "content_base"
+                  }
+                }
+              ],
+              "indexes": [
+                {
+                  "columns": [
+                    "contentId"
+                  ],
+                  "name": "content_local_contentId_idx_37b207ad",
+                  "prefix": "content_local_contentId_idx",
+                  "unique": false
+                }
+              ],
+              "primaryKey": {
+                "columns": [
+                  "contentId",
+                  "locale"
+                ]
+              },
+              "uniques": []
+            },
+            "long_form": {
+              "columns": {
+                "contentId": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
                 },
                 "slug": {
                   "codecId": "pg/text@1",
@@ -566,17 +721,7 @@
                   "dataType": "pg/text",
                   "nullable": false
                 },
-                "description": {
-                  "codecId": "pg/text@1",
-                  "dataType": "pg/text",
-                  "nullable": true
-                },
                 "path": {
-                  "codecId": "pg/text@1",
-                  "dataType": "pg/text",
-                  "nullable": false
-                },
-                "seoTitle": {
                   "codecId": "pg/text@1",
                   "dataType": "pg/text",
                   "nullable": false
@@ -609,7 +754,13 @@
                   "contentId"
                 ]
               },
-              "uniques": []
+              "uniques": [
+                {
+                  "columns": [
+                    "path"
+                  ]
+                }
+              ]
             }
           }
         },
@@ -617,7 +768,7 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "d651552c8ff606b934aa6f3546b73293da6eb592bfff337a29fdc9b09f511e56"
+    "storageHash": "226e33653ae06d5f26ba168f5874d5f5584f6aac5ef1901fd4ec582a10e3bbb2"
   },
   "execution": {
     "executionHash": "902856f2df4a1fc42f6ba809ca0bce50d7ec7cb82c0697d166cb63e1d9fa09a0",

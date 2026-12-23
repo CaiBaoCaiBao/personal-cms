@@ -5,7 +5,8 @@ model ContentBase {
   title String
   type String
   status String
-  body ContentBody?
+  bodies ContentBody[]
+  locals ContentLocal[]
   publishedAt DateTime?
   archivedAt DateTime?
 

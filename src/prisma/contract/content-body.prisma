@@ -1,11 +1,12 @@
 // use prisma-8
 
 model ContentBody {
-    contentId String @id
-    content ContentBase @relation(fields: [contentId], references: [id])
-
+    contentId String
+    locale String
     htmlBody String
     jsonBody Jsonb
+    content ContentBase @relation(fields: [contentId], references: [id], onDelete: Cascade)
 
+    @@id([contentId, locale])
     @@map("content_body")
 }

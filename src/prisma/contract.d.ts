@@ -18,7 +18,7 @@ import type {
 } from '@prisma/orm-postgres/contract-types';
 
 export type StorageHash =
-  StorageHashBase<'d651552c8ff606b934aa6f3546b73293da6eb592bfff337a29fdc9b09f511e56'>;
+  StorageHashBase<'226e33653ae06d5f26ba168f5874d5f5584f6aac5ef1901fd4ec582a10e3bbb2'>;
 export type ExecutionHash =
   ExecutionHashBase<'902856f2df4a1fc42f6ba809ca0bce50d7ec7cb82c0697d166cb63e1d9fa09a0'>;
 export type ProfileHash =
@@ -334,30 +334,38 @@ export namespace Models {
     title: FieldOutputTypes['public']['ContentBase']['title'];
     type: FieldOutputTypes['public']['ContentBase']['type'];
     updatedAt: FieldOutputTypes['public']['ContentBase']['updatedAt'];
-    body: public_ContentBody | null;
+    bodies: public_ContentBody[];
+    locals: public_ContentLocal[];
     longForm: public_LongForm | null;
     page: public_Page | null;
-    readonly [RelationKeys]?: 'body' | 'longForm' | 'page';
+    readonly [RelationKeys]?: 'bodies' | 'locals' | 'longForm' | 'page';
   };
   export type public_ContentBody = {
     contentId: FieldOutputTypes['public']['ContentBody']['contentId'];
     htmlBody: FieldOutputTypes['public']['ContentBody']['htmlBody'];
     jsonBody: FieldOutputTypes['public']['ContentBody']['jsonBody'];
+    locale: FieldOutputTypes['public']['ContentBody']['locale'];
+    content: public_ContentBase;
+    readonly [RelationKeys]?: 'content';
+  };
+  export type public_ContentLocal = {
+    contentId: FieldOutputTypes['public']['ContentLocal']['contentId'];
+    description: FieldOutputTypes['public']['ContentLocal']['description'];
+    locale: FieldOutputTypes['public']['ContentLocal']['locale'];
+    seoTitle: FieldOutputTypes['public']['ContentLocal']['seoTitle'];
+    title: FieldOutputTypes['public']['ContentLocal']['title'];
     content: public_ContentBase;
     readonly [RelationKeys]?: 'content';
   };
   export type public_LongForm = {
     contentId: FieldOutputTypes['public']['LongForm']['contentId'];
-    description: FieldOutputTypes['public']['LongForm']['description'];
     slug: FieldOutputTypes['public']['LongForm']['slug'];
     content: public_ContentBase;
     readonly [RelationKeys]?: 'content';
   };
   export type public_Page = {
     contentId: FieldOutputTypes['public']['Page']['contentId'];
-    description: FieldOutputTypes['public']['Page']['description'];
     path: FieldOutputTypes['public']['Page']['path'];
-    seoTitle: FieldOutputTypes['public']['Page']['seoTitle'];
     content: public_ContentBase;
     readonly [RelationKeys]?: 'content';
   };
@@ -367,6 +375,7 @@ export declare const models: {
   public: {
     ContentBase: Models.public_ContentBase;
     ContentBody: Models.public_ContentBody;
+    ContentLocal: Models.public_ContentLocal;
     LongForm: Models.public_LongForm;
     Page: Models.public_Page;
   };
@@ -478,15 +487,86 @@ type ContractBase = Omit<
                   readonly nullable: false;
                   readonly many: false;
                 };
+                readonly locale: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
               };
-              primaryKey: { readonly columns: readonly ['contentId'] };
+              primaryKey: { readonly columns: readonly ['contentId', 'locale'] };
               uniques: readonly [];
-              indexes: readonly [];
+              indexes: readonly [
+                {
+                  readonly name: 'content_body_contentId_idx_37b207ad';
+                  readonly prefix: 'content_body_contentId_idx';
+                  readonly columns: readonly ['contentId'];
+                  readonly unique: false;
+                },
+              ];
               foreignKeys: readonly [
                 {
                   readonly source: {
                     readonly namespaceId: 'public' & NamespaceId;
                     readonly tableName: 'content_body';
+                    readonly columns: readonly ['contentId'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'content_base';
+                    readonly columns: readonly ['id'];
+                  };
+                },
+              ];
+            };
+            readonly content_local: {
+              columns: {
+                readonly contentId: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly description: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+                readonly locale: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly seoTitle: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+                readonly title: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+              };
+              primaryKey: { readonly columns: readonly ['contentId', 'locale'] };
+              uniques: readonly [];
+              indexes: readonly [
+                {
+                  readonly name: 'content_local_contentId_idx_37b207ad';
+                  readonly prefix: 'content_local_contentId_idx';
+                  readonly columns: readonly ['contentId'];
+                  readonly unique: false;
+                },
+              ];
+              foreignKeys: readonly [
+                {
+                  readonly source: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'content_local';
                     readonly columns: readonly ['contentId'];
                   };
                   readonly target: {
@@ -503,12 +583,6 @@ type ContractBase = Omit<
                   readonly dataType: 'pg/text';
                   readonly codecId: 'pg/text@1';
                   readonly nullable: false;
-                  readonly many: false;
-                };
-                readonly description: {
-                  readonly dataType: 'pg/text';
-                  readonly codecId: 'pg/text@1';
-                  readonly nullable: true;
                   readonly many: false;
                 };
                 readonly slug: {
@@ -544,19 +618,7 @@ type ContractBase = Omit<
                   readonly nullable: false;
                   readonly many: false;
                 };
-                readonly description: {
-                  readonly dataType: 'pg/text';
-                  readonly codecId: 'pg/text@1';
-                  readonly nullable: true;
-                  readonly many: false;
-                };
                 readonly path: {
-                  readonly dataType: 'pg/text';
-                  readonly codecId: 'pg/text@1';
-                  readonly nullable: false;
-                  readonly many: false;
-                };
-                readonly seoTitle: {
                   readonly dataType: 'pg/text';
                   readonly codecId: 'pg/text@1';
                   readonly nullable: false;
@@ -564,7 +626,7 @@ type ContractBase = Omit<
                 };
               };
               primaryKey: { readonly columns: readonly ['contentId'] };
-              uniques: readonly [];
+              uniques: readonly [{ readonly columns: readonly ['path'] }];
               indexes: readonly [];
               foreignKeys: readonly [
                 {
@@ -599,6 +661,10 @@ type ContractBase = Omit<
     readonly content_body: {
       readonly namespace: 'public' & NamespaceId;
       readonly model: 'ContentBody';
+    };
+    readonly content_local: {
+      readonly namespace: 'public' & NamespaceId;
+      readonly model: 'ContentLocal';
     };
     readonly long_form: { readonly namespace: 'public' & NamespaceId; readonly model: 'LongForm' };
     readonly page: { readonly namespace: 'public' & NamespaceId; readonly model: 'Page' };
@@ -667,13 +733,23 @@ type ContractBase = Omit<
               };
             };
             readonly relations: {
-              readonly body: {
+              readonly bodies: {
                 readonly to: {
                   readonly namespace: 'public' & NamespaceId;
                   readonly model: 'ContentBody';
                 };
-                readonly cardinality: '1:1';
-                readonly nullable: true;
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['id'];
+                  readonly targetFields: readonly ['contentId'];
+                };
+              };
+              readonly locals: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'ContentLocal';
+                };
+                readonly cardinality: '1:N';
                 readonly on: {
                   readonly localFields: readonly ['id'];
                   readonly targetFields: readonly ['contentId'];
@@ -731,6 +807,10 @@ type ContractBase = Omit<
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/jsonb@1' };
               };
+              readonly locale: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
             };
             readonly relations: {
               readonly content: {
@@ -753,10 +833,11 @@ type ContractBase = Omit<
                 readonly contentId: { readonly column: 'contentId' };
                 readonly htmlBody: { readonly column: 'htmlBody' };
                 readonly jsonBody: { readonly column: 'jsonBody' };
+                readonly locale: { readonly column: 'locale' };
               };
             };
           };
-          readonly LongForm: {
+          readonly ContentLocal: {
             readonly fields: {
               readonly contentId: {
                 readonly nullable: false;
@@ -764,6 +845,51 @@ type ContractBase = Omit<
               };
               readonly description: {
                 readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly locale: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly seoTitle: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly title: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+            };
+            readonly relations: {
+              readonly content: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'ContentBase';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
+                readonly on: {
+                  readonly localFields: readonly ['contentId'];
+                  readonly targetFields: readonly ['id'];
+                };
+              };
+            };
+            readonly storage: {
+              readonly table: 'content_local';
+              readonly namespaceId: 'public';
+              readonly fields: {
+                readonly contentId: { readonly column: 'contentId' };
+                readonly description: { readonly column: 'description' };
+                readonly locale: { readonly column: 'locale' };
+                readonly seoTitle: { readonly column: 'seoTitle' };
+                readonly title: { readonly column: 'title' };
+              };
+            };
+          };
+          readonly LongForm: {
+            readonly fields: {
+              readonly contentId: {
+                readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
               };
               readonly slug: {
@@ -790,7 +916,6 @@ type ContractBase = Omit<
               readonly namespaceId: 'public';
               readonly fields: {
                 readonly contentId: { readonly column: 'contentId' };
-                readonly description: { readonly column: 'description' };
                 readonly slug: { readonly column: 'slug' };
               };
             };
@@ -801,15 +926,7 @@ type ContractBase = Omit<
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
               };
-              readonly description: {
-                readonly nullable: true;
-                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
-              };
               readonly path: {
-                readonly nullable: false;
-                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
-              };
-              readonly seoTitle: {
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
               };
@@ -833,9 +950,7 @@ type ContractBase = Omit<
               readonly namespaceId: 'public';
               readonly fields: {
                 readonly contentId: { readonly column: 'contentId' };
-                readonly description: { readonly column: 'description' };
                 readonly path: { readonly column: 'path' };
-                readonly seoTitle: { readonly column: 'seoTitle' };
               };
             };
           };
