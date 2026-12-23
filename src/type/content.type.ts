@@ -8,10 +8,10 @@ import { columns } from "@/lib/utils";
 type ContentBaseOutput = FieldOutputTypes["public"]["ContentBase"];
 const contentBaseColumns = columns<ContentBaseOutput>();
 export const contentBaseListFields = contentBaseColumns(
-    "id", "title", "type", "status", "publishedAt", "updatedAt", "archivedAt", "deletedAt"
+    "id", "type", "status", "publishedAt", "updatedAt", "archivedAt", "deletedAt"
 );
 export const contentBaseFields = contentBaseColumns(
-    "id", "title", "type", "status", "publishedAt", "updatedAt", "archivedAt", "createdAt", "deletedAt",
+    "id", "type", "status", "publishedAt", "updatedAt", "archivedAt", "createdAt", "deletedAt",
 );
 export type ContentBaseListRow = Row<ContentBaseOutput, typeof contentBaseListFields>;
 export type ContentBaseRow = Row<ContentBaseOutput, typeof contentBaseFields>;

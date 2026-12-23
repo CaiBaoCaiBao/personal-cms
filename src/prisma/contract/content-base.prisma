@@ -2,7 +2,6 @@
 
 model ContentBase {
   id String @id @onCreate(uuid(7))
-  title String
   type String
   status String
   bodies ContentBody[]

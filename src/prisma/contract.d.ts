@@ -18,7 +18,7 @@ import type {
 } from '@prisma/orm-postgres/contract-types';
 
 export type StorageHash =
-  StorageHashBase<'226e33653ae06d5f26ba168f5874d5f5584f6aac5ef1901fd4ec582a10e3bbb2'>;
+  StorageHashBase<'033afbc0b8b85761f55caab3559245508b1d0f8f170f9df2c27eb9fa679a65ad'>;
 export type ExecutionHash =
   ExecutionHashBase<'902856f2df4a1fc42f6ba809ca0bce50d7ec7cb82c0697d166cb63e1d9fa09a0'>;
 export type ProfileHash =
@@ -331,7 +331,6 @@ export namespace Models {
     id: FieldOutputTypes['public']['ContentBase']['id'];
     publishedAt: FieldOutputTypes['public']['ContentBase']['publishedAt'];
     status: FieldOutputTypes['public']['ContentBase']['status'];
-    title: FieldOutputTypes['public']['ContentBase']['title'];
     type: FieldOutputTypes['public']['ContentBase']['type'];
     updatedAt: FieldOutputTypes['public']['ContentBase']['updatedAt'];
     bodies: public_ContentBody[];
@@ -437,12 +436,6 @@ type ContractBase = Omit<
                   readonly many: false;
                 };
                 readonly status: {
-                  readonly dataType: 'pg/text';
-                  readonly codecId: 'pg/text@1';
-                  readonly nullable: false;
-                  readonly many: false;
-                };
-                readonly title: {
                   readonly dataType: 'pg/text';
                   readonly codecId: 'pg/text@1';
                   readonly nullable: false;
@@ -715,10 +708,6 @@ type ContractBase = Omit<
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
               };
-              readonly title: {
-                readonly nullable: false;
-                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
-              };
               readonly type: {
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
@@ -787,7 +776,6 @@ type ContractBase = Omit<
                 readonly id: { readonly column: 'id' };
                 readonly publishedAt: { readonly column: 'publishedAt' };
                 readonly status: { readonly column: 'status' };
-                readonly title: { readonly column: 'title' };
                 readonly type: { readonly column: 'type' };
                 readonly updatedAt: { readonly column: 'updatedAt' };
               };

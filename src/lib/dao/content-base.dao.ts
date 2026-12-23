@@ -19,12 +19,11 @@ type ContentBaseInputFields = FieldInputTypes["public"]["ContentBase"];
 
 export type ContentBaseInput = Pick<
     ContentBaseInputFields,
-    "title" | "status" | "archivedAt" | "deletedAt" | "publishedAt" | "type"
+    "status" | "archivedAt" | "deletedAt" | "publishedAt" | "type"
 >;
 
 export type ContentBaseQuery = {
     ids: Array<IdQuery>,
-    title?: string,
     type?: string,
     status?: string,
     updatedFrom?: string,
@@ -38,7 +37,7 @@ export type ContentBaseQuery = {
     deleted?: boolean;
 };
 
-const orderField = ["title", "createdAt", "updatedAt", "deletedAt", "publishedAt", "archivedAt"] as const;
+const orderField = ["createdAt", "updatedAt", "deletedAt", "publishedAt", "archivedAt"] as const;
 
 export type ContentBaseOrder = {
     field: typeof orderField[number],
@@ -152,9 +151,6 @@ export class ContentBaseDao {
             const conditions = [];
             if (filter.ids && filter.ids.length > 0) {
                 conditions.push(fns.in(base.id, filter.ids));
-            }
-            if (filter.title) {
-                conditions.push(fns.ilike(base.title, `%${filter.title.trim()}%`));
             }
             if (filter.type) {
                 conditions.push(fns.eq(base.type, filter.type));
