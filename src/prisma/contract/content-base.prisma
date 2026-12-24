@@ -3,9 +3,10 @@
 model ContentBase {
   id String @id @onCreate(uuid(7))
   type String
-  status String
   bodies ContentBody[]
   locals ContentLocal[]
+  localSnapshots ContentLocalSnapshot[]
+  bodySnapshots ContentBodySnapshot[]
   publishedAt DateTime?
   archivedAt DateTime?
 

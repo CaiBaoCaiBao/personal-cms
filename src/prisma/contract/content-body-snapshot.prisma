@@ -1,0 +1,13 @@
+// use prisma-8
+
+model ContentBodySnapshot {
+  contentId String
+  locale String
+  htmlBody String
+  jsonBody Jsonb
+  publishedAt DateTime
+  content ContentBase @relation(fields: [contentId], references: [id], onDelete: Cascade)
+
+  @@id([contentId, locale])
+  @@map("content_body_snapshot")
+}

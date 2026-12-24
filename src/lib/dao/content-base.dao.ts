@@ -19,19 +19,19 @@ type ContentBaseInputFields = FieldInputTypes["public"]["ContentBase"];
 
 export type ContentBaseInput = Pick<
     ContentBaseInputFields,
-    "status" | "archivedAt" | "deletedAt" | "publishedAt" | "type"
+    "archivedAt" | "deletedAt" | "publishedAt" | "type"
 >;
 
 export type ContentBaseQuery = {
     ids: Array<IdQuery>,
     type?: string,
-    status?: string,
     updatedFrom?: string,
     updatedTo?: string,
     publishedFrom?: string,
     publishedTo?: string,
     archivedFrom?: string;
     archivedTo?: string;
+    archived?: boolean;
     deletedFrom?: string;
     deletedTo?: string;
     deleted?: boolean;
@@ -51,9 +51,10 @@ export class ContentBaseDao {
         input: ContentBaseInput,
         module: Module,
         orm: Tx["orm"] = db.orm
-    ) {
+    ): Promise<string> {
         try {
-            await orm.public.ContentBase.create(input);
+            const row = await orm.public.ContentBase.create(input);
+            return row.id;
         } catch (e) {
             throw mapPrismaError(e, module)
         }
@@ -132,13 +133,16 @@ export class ContentBaseDao {
     /** @description 获取基内容项 */
     static async queryOne(
         id: string,
+        module: Module,
         orm: Tx["orm"] = db.orm,
-        module: Module
+        includeDeleted = false,
     ): Promise<ContentBaseRow | null> {
         try {
-            return await orm.public.ContentBase
-                .where({ id })
-                .where((base) => base.deletedAt.isNull())
+            let query = orm.public.ContentBase.where({ id });
+            if (!includeDeleted) {
+                query = query.where((base) => base.deletedAt.isNull());
+            }
+            return await query
                 .select(...contentBaseFields)
                 .first();
         } catch (e) {
@@ -155,9 +159,6 @@ export class ContentBaseDao {
             if (filter.type) {
                 conditions.push(fns.eq(base.type, filter.type));
             }
-            if (filter.status) {
-                conditions.push(fns.eq(base.status, filter.status));
-            }
             if (filter.updatedFrom) {
                 conditions.push(fns.gte(base.updatedAt, new Date(filter.updatedFrom)));
             }
@@ -169,6 +170,11 @@ export class ContentBaseDao {
             }
             if (filter.publishedTo) {
                 conditions.push(fns.lte(base.publishedAt, new Date(filter.publishedTo)));
+            }
+            if (filter.archived === true) {
+                conditions.push(base.archivedAt.isNotNull());
+            } else if (filter.archived === false) {
+                conditions.push(base.archivedAt.isNull());
             }
             if (filter.archivedFrom) {
                 conditions.push(fns.gte(base.archivedAt, new Date(filter.archivedFrom)));

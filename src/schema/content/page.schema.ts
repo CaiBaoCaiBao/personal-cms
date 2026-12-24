@@ -42,12 +42,7 @@ const requiredPathSchema = z.string().trim().min(1, "路径不能为空").superR
 
 function buildPathSchema(status: ContentStatus) {
     if (status === "draft") {
-        return z.string().trim().superRefine((path, ctx) => {
-            if (!path) return;
-            const message = pathFormatIssue(path);
-            if (!message) return;
-            ctx.addIssue({ code: "custom", message });
-        });
+        return z.string().trim();
     }
     return requiredPathSchema;
 }

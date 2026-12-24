@@ -16,12 +16,13 @@ type ContentLocalInputFields = FieldInputTypes["public"]["ContentLocal"];
 
 export type ContentLocalInput = Pick<
     ContentLocalInputFields,
-    "contentId" | "locale" | "title" | "description" | "seoTitle"
+    "contentId" | "locale" | "status" | "title" | "description" | "seoTitle" | "sourcePublishedAt"
 >;
 
 export type ContentLocalQuery = {
     contentIds?: Array<IdQuery>,
     locales?: Array<Lang>,
+    status?: string,
     title?: string,
 };
 
@@ -44,7 +45,7 @@ export class ContentLocalDao {
     static async update(
         contentId: IdQuery,
         locale: Lang,
-        input: Partial<Pick<ContentLocalInput, "title" | "description" | "seoTitle">>,
+        input: Partial<ContentLocalInput>,
         module: Module,
         orm: Tx["orm"] = db.orm
     ) {
@@ -103,6 +104,7 @@ export class ContentLocalDao {
             const hasFilter = Boolean(
                 (filter.contentIds && filter.contentIds.length > 0)
                 || (filter.locales && filter.locales.length > 0)
+                || filter.status
                 || filter.title
             );
             if (hasFilter) {
@@ -113,6 +115,9 @@ export class ContentLocalDao {
                     }
                     if (filter.locales && filter.locales.length > 0) {
                         conditions.push(fns.in(local.locale, filter.locales));
+                    }
+                    if (filter.status) {
+                        conditions.push(fns.eq(local.status, filter.status));
                     }
                     if (filter.title) {
                         conditions.push(fns.ilike(local.title, `%${filter.title.trim()}%`));

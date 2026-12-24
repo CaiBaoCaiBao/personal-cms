@@ -1,0 +1,13 @@
+// use prisma-8
+model ContentLocalSnapshot {
+  contentId String
+  locale String
+  title String
+  description String?
+  seoTitle String?
+  publishedAt DateTime
+  sourcePublishedAt DateTime?
+  content ContentBase @relation(fields: [contentId], references: [id], onDelete: Cascade)
+  @@id([contentId, locale])
+  @@map("content_local_snapshot")
+}

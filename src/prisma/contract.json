@@ -12,8 +12,16 @@
       "model": "ContentBody",
       "namespace": "public"
     },
+    "content_body_snapshot": {
+      "model": "ContentBodySnapshot",
+      "namespace": "public"
+    },
     "content_local": {
       "model": "ContentLocal",
+      "namespace": "public"
+    },
+    "content_local_snapshot": {
+      "model": "ContentLocalSnapshot",
       "namespace": "public"
     },
     "long_form": {
@@ -78,13 +86,6 @@
                   }
                 }
               },
-              "status": {
-                "nullable": false,
-                "type": {
-                  "codecId": "pg/text@1",
-                  "kind": "scalar"
-                }
-              },
               "type": {
                 "nullable": false,
                 "type": {
@@ -116,6 +117,36 @@
                 },
                 "to": {
                   "model": "ContentBody",
+                  "namespace": "public"
+                }
+              },
+              "bodySnapshots": {
+                "cardinality": "1:N",
+                "on": {
+                  "localFields": [
+                    "id"
+                  ],
+                  "targetFields": [
+                    "contentId"
+                  ]
+                },
+                "to": {
+                  "model": "ContentBodySnapshot",
+                  "namespace": "public"
+                }
+              },
+              "localSnapshots": {
+                "cardinality": "1:N",
+                "on": {
+                  "localFields": [
+                    "id"
+                  ],
+                  "targetFields": [
+                    "contentId"
+                  ]
+                },
+                "to": {
+                  "model": "ContentLocalSnapshot",
                   "namespace": "public"
                 }
               },
@@ -183,9 +214,6 @@
                 },
                 "publishedAt": {
                   "column": "publishedAt"
-                },
-                "status": {
-                  "column": "status"
                 },
                 "type": {
                   "column": "type"
@@ -266,6 +294,87 @@
               "table": "content_body"
             }
           },
+          "ContentBodySnapshot": {
+            "fields": {
+              "contentId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "htmlBody": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "jsonBody": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/jsonb@1",
+                  "kind": "scalar"
+                }
+              },
+              "locale": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "publishedAt": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 3
+                  }
+                }
+              }
+            },
+            "relations": {
+              "content": {
+                "cardinality": "N:1",
+                "nullable": false,
+                "on": {
+                  "localFields": [
+                    "contentId"
+                  ],
+                  "targetFields": [
+                    "id"
+                  ]
+                },
+                "to": {
+                  "model": "ContentBase",
+                  "namespace": "public"
+                }
+              }
+            },
+            "storage": {
+              "fields": {
+                "contentId": {
+                  "column": "contentId"
+                },
+                "htmlBody": {
+                  "column": "htmlBody"
+                },
+                "jsonBody": {
+                  "column": "jsonBody"
+                },
+                "locale": {
+                  "column": "locale"
+                },
+                "publishedAt": {
+                  "column": "publishedAt"
+                }
+              },
+              "namespaceId": "public",
+              "table": "content_body_snapshot"
+            }
+          },
           "ContentLocal": {
             "fields": {
               "contentId": {
@@ -291,6 +400,23 @@
               },
               "seoTitle": {
                 "nullable": true,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "sourcePublishedAt": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 3
+                  }
+                }
+              },
+              "status": {
+                "nullable": false,
                 "type": {
                   "codecId": "pg/text@1",
                   "kind": "scalar"
@@ -336,12 +462,122 @@
                 "seoTitle": {
                   "column": "seoTitle"
                 },
+                "sourcePublishedAt": {
+                  "column": "sourcePublishedAt"
+                },
+                "status": {
+                  "column": "status"
+                },
                 "title": {
                   "column": "title"
                 }
               },
               "namespaceId": "public",
               "table": "content_local"
+            }
+          },
+          "ContentLocalSnapshot": {
+            "fields": {
+              "contentId": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "description": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "locale": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "publishedAt": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 3
+                  }
+                }
+              },
+              "seoTitle": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              },
+              "sourcePublishedAt": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 3
+                  }
+                }
+              },
+              "title": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
+              }
+            },
+            "relations": {
+              "content": {
+                "cardinality": "N:1",
+                "nullable": false,
+                "on": {
+                  "localFields": [
+                    "contentId"
+                  ],
+                  "targetFields": [
+                    "id"
+                  ]
+                },
+                "to": {
+                  "model": "ContentBase",
+                  "namespace": "public"
+                }
+              }
+            },
+            "storage": {
+              "fields": {
+                "contentId": {
+                  "column": "contentId"
+                },
+                "description": {
+                  "column": "description"
+                },
+                "locale": {
+                  "column": "locale"
+                },
+                "publishedAt": {
+                  "column": "publishedAt"
+                },
+                "seoTitle": {
+                  "column": "seoTitle"
+                },
+                "sourcePublishedAt": {
+                  "column": "sourcePublishedAt"
+                },
+                "title": {
+                  "column": "title"
+                }
+              },
+              "namespaceId": "public",
+              "table": "content_local_snapshot"
             }
           },
           "LongForm": {
@@ -492,11 +728,6 @@
                     "precision": 3
                   }
                 },
-                "status": {
-                  "codecId": "pg/text@1",
-                  "dataType": "pg/text",
-                  "nullable": false
-                },
                 "type": {
                   "codecId": "pg/text@1",
                   "dataType": "pg/text",
@@ -583,6 +814,77 @@
               },
               "uniques": []
             },
+            "content_body_snapshot": {
+              "columns": {
+                "contentId": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "htmlBody": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "jsonBody": {
+                  "codecId": "pg/jsonb@1",
+                  "dataType": "pg/jsonb",
+                  "nullable": false
+                },
+                "locale": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "publishedAt": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "dataType": "pg/timestamptz",
+                  "nullable": false,
+                  "typeParams": {
+                    "precision": 3
+                  }
+                }
+              },
+              "foreignKeys": [
+                {
+                  "index": {
+                    "name": "content_body_snapshot_contentId_idx_37b207ad"
+                  },
+                  "onDelete": "cascade",
+                  "source": {
+                    "columns": [
+                      "contentId"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "content_body_snapshot"
+                  },
+                  "target": {
+                    "columns": [
+                      "id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "content_base"
+                  }
+                }
+              ],
+              "indexes": [
+                {
+                  "columns": [
+                    "contentId"
+                  ],
+                  "name": "content_body_snapshot_contentId_idx_37b207ad",
+                  "prefix": "content_body_snapshot_contentId_idx",
+                  "unique": false
+                }
+              ],
+              "primaryKey": {
+                "columns": [
+                  "contentId",
+                  "locale"
+                ]
+              },
+              "uniques": []
+            },
             "content_local": {
               "columns": {
                 "contentId": {
@@ -604,6 +906,19 @@
                   "codecId": "pg/text@1",
                   "dataType": "pg/text",
                   "nullable": true
+                },
+                "sourcePublishedAt": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "dataType": "pg/timestamptz",
+                  "nullable": true,
+                  "typeParams": {
+                    "precision": 3
+                  }
+                },
+                "status": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
                 },
                 "title": {
                   "codecId": "pg/text@1",
@@ -640,6 +955,90 @@
                   ],
                   "name": "content_local_contentId_idx_37b207ad",
                   "prefix": "content_local_contentId_idx",
+                  "unique": false
+                }
+              ],
+              "primaryKey": {
+                "columns": [
+                  "contentId",
+                  "locale"
+                ]
+              },
+              "uniques": []
+            },
+            "content_local_snapshot": {
+              "columns": {
+                "contentId": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "description": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": true
+                },
+                "locale": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                },
+                "publishedAt": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "dataType": "pg/timestamptz",
+                  "nullable": false,
+                  "typeParams": {
+                    "precision": 3
+                  }
+                },
+                "seoTitle": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": true
+                },
+                "sourcePublishedAt": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "dataType": "pg/timestamptz",
+                  "nullable": true,
+                  "typeParams": {
+                    "precision": 3
+                  }
+                },
+                "title": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": false
+                }
+              },
+              "foreignKeys": [
+                {
+                  "index": {
+                    "name": "content_local_snapshot_contentId_idx_37b207ad"
+                  },
+                  "onDelete": "cascade",
+                  "source": {
+                    "columns": [
+                      "contentId"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "content_local_snapshot"
+                  },
+                  "target": {
+                    "columns": [
+                      "id"
+                    ],
+                    "namespaceId": "public",
+                    "tableName": "content_base"
+                  }
+                }
+              ],
+              "indexes": [
+                {
+                  "columns": [
+                    "contentId"
+                  ],
+                  "name": "content_local_snapshot_contentId_idx_37b207ad",
+                  "prefix": "content_local_snapshot_contentId_idx",
                   "unique": false
                 }
               ],
@@ -753,7 +1152,7 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "033afbc0b8b85761f55caab3559245508b1d0f8f170f9df2c27eb9fa679a65ad"
+    "storageHash": "a37fdb67a03bed75943b5643cf87c93fa243b89c2d9c825c4252a69bbd74d48a"
   },
   "execution": {
     "executionHash": "902856f2df4a1fc42f6ba809ca0bce50d7ec7cb82c0697d166cb63e1d9fa09a0",

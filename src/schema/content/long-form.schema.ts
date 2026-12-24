@@ -21,12 +21,7 @@ const requiredSlugSchema = z.string().trim().min(1, "slug 不能为空").superRe
 
 function buildSlugSchema(status: ContentStatus) {
     if (status === "draft") {
-        return z.string().trim().superRefine((slug, ctx) => {
-            if (!slug) return;
-            const message = slugFormatIssue(slug);
-            if (!message) return;
-            ctx.addIssue({ code: "custom", message });
-        });
+        return z.string().trim();
     }
     return requiredSlugSchema;
 }

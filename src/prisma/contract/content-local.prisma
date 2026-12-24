@@ -3,9 +3,11 @@
 model ContentLocal {
   contentId String
   locale String
+  status String
   title String
   description String?
   seoTitle String?
+  sourcePublishedAt DateTime?
   content ContentBase @relation(fields: [contentId], references: [id], onDelete: Cascade)
   @@id([contentId, locale])
   @@map("content_local")
