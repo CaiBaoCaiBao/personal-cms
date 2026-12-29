@@ -3,6 +3,7 @@
 import { actionHandler } from "@/lib/utils/server";
 import { pageSchema } from "@/schema/content/page.schema";
 import { BadRequestError, excerptFromJsonBody } from "@/lib/utils";
+import { uuidv7 } from "uuidv7";
 
 export const createPageAction = actionHandler({
     module: "CONTENT_PAGE",
@@ -17,7 +18,7 @@ export const createPageAction = actionHandler({
                 input.description = excerptFromJsonBody(input.jsonBody);
             }
         }
-        console.log(input);
-        return input;
+        await new Promise((resolve) => setTimeout(resolve, 250));
+        return uuidv7();
     }
 })

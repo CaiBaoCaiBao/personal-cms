@@ -2,7 +2,7 @@ import { z } from "zod";
 import { JSONContent } from "@tiptap/react";
 import { ContentStatus } from "@/type/globals.type";
 
-const tipTapNodeSchema: z.ZodType<JSONContent> = z.lazy(() =>
+const tipTapNodeSchema: z.ZodType<JSONContent, JSONContent> = z.lazy(() =>
     z.object({
         type: z.string().optional(),
         attrs: z.record(z.string(), z.unknown()).optional(),

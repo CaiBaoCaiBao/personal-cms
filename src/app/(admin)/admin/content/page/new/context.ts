@@ -19,6 +19,7 @@ export type ContextDispatch =
 export type ContextActions = {
     handleDraft: () => void;
     handlePublish: () => void;
+    isPending: boolean;
 }
 
 export const PageContextState = createContext<ContextState | null>(null);

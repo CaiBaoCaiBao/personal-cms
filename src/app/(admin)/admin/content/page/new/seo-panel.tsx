@@ -20,7 +20,11 @@ import {
 } from "@/components/ui/drawer";
 import { Button } from "@/components/ui/button";
 import { SeoForm } from "./seo-form";
-import { useContextActions } from "./context";
+import {
+    useContextActions,
+    useContextState,
+} from "./context";
+import { Spinner } from "@/components/ui/spinner";
 
 interface Props {
     open: boolean;
@@ -32,6 +36,8 @@ export function SeoPanel({
 }: Props) {
     const isMobile = useIsMobile();
     const actions = useContextActions();
+    const state = useContextState();
+    const isPublishing = actions.isPending && state.status === "published";
     if (!isMobile) {
         return (
             <Dialog open={open} onOpenChange={onOpenChange}>
@@ -52,11 +58,19 @@ export function SeoPanel({
                         <DialogClose render={
                             <Button
                                 variant="outline"
-                                size="sm">
+                                size="sm"
+                                disabled={actions.isPending}
+                            >
                                 Cancel
                             </Button>
                         } />
-                        <Button size="sm" onClick={actions.handlePublish}>Save</Button>
+                        <Button
+                            size="sm"
+                            onClick={actions.handlePublish}
+                            disabled={actions.isPending}
+                        >
+                            {isPublishing ? (<><Spinner />Publishing...</>) : "Save"}
+                        </Button>
                     </DialogFooter>
                 </DialogContent>
             </Dialog>
@@ -78,11 +92,19 @@ export function SeoPanel({
                     <DrawerClose render={
                         <Button
                             variant="outline"
-                            size="sm">
+                            size="sm"
+                            disabled={actions.isPending}
+                        >
                             Cancel
                         </Button>
                     } />
-                    <Button size="sm" onClick={actions.handlePublish}>Save</Button>
+                    <Button
+                        size="sm"
+                        onClick={actions.handlePublish}
+                        disabled={actions.isPending}
+                    >
+                        {isPublishing ? (<><Spinner />Publishing...</>) : "Save"}
+                    </Button>
                 </DrawerFooter>
             </DrawerContent>
         </Drawer>

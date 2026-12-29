@@ -15,7 +15,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group";
 import { Input } from "@/components/ui/input";
 import { useContextDispatch } from "./context";
-import { normalizePath, cn } from "@/lib/utils";
+import { excerptFromJsonBody, normalizePath, cn } from "@/lib/utils";
 import { Link } from "lucide-react";
 
 const SEO_TITLE_LIMIT = 60;
@@ -46,6 +46,11 @@ export function SeoForm() {
     const pageTitle = watch("title") ?? "";
     const seoTitle = watch("seoTitle") ?? "";
     const description = watch("description") ?? "";
+    const jsonBody = watch("jsonBody");
+    const bodyExcerpt = excerptFromJsonBody(
+        jsonBody ?? { type: "doc", content: [] },
+        DESCRIPTION_LIMIT,
+    );
     const dispatch = useContextDispatch();
 
     return (
@@ -139,7 +144,7 @@ export function SeoForm() {
                                     spellCheck={false}
                                     autoComplete="off"
                                     aria-invalid={fieldState.invalid || undefined}
-                                    placeholder="A concise summary of this page"
+                                    placeholder={bodyExcerpt || "A concise summary of this page"}
                                     className="min-h-20 resize-none text-sm leading-relaxed"
                                     rows={3}
                                     onChange={(e) => {
@@ -147,6 +152,9 @@ export function SeoForm() {
                                         dispatch({ type: "setDirty", dirty: true });
                                     }}
                                 />
+                                <FieldDescription>
+                                    Leave blank to use the first paragraph of the body.
+                                </FieldDescription>
                                 {fieldState.error?.message && (
                                     <FieldError>
                                         {fieldState.error.message}

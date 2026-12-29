@@ -45,9 +45,7 @@ export default function Provider({
     className,
     children,
     ...props
-}: React.ComponentProps<"div"> & {
-    onSubmit: (status: "draft" | "published") => void;
-}) {
+}: React.ComponentProps<"div">) {
     const [sstate, dispatch] = useReducer(reducer, initialState);
     const mutation = useMutation(PageMutation.new());
     const form = useForm<PageInputSchema>({
@@ -70,18 +68,22 @@ export default function Provider({
         dispatch({ type: "setStatus", status });
         void form.handleSubmit(async (data) => {
             mutation.mutate(data);
+            dispatch({ type: "setDirty", dirty: false });
+            dispatch({ type: "setSeoOpen", seoOpen: false });
+            form.reset();
         }, (formError) => {
             const hasPageError = Boolean(formError.title || formError.htmlBody);
             if (hasPageError) {
                 dispatch({ type: "setSeoOpen", seoOpen: false });
             }
         })();
-    }, [form, dispatch]);
+    }, [form, dispatch, mutation]);
 
-    const actions:ContextActions = useMemo(() => ({
+    const actions: ContextActions = useMemo(() => ({
         handleDraft: () => submit("draft"),
         handlePublish: () => submit("published"),
-    }), [submit]);
+        isPending: mutation.isPending,
+    }), [submit, mutation.isPending]);
 
 
     return (
