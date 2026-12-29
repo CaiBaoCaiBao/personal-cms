@@ -25,19 +25,20 @@ import {
     useContextState
 } from "./context";
 import { SeoPanel } from "./seo-panel";
+import Editor from "@/components/editor";
 
 export function PageBody() {
     const { control, } = useFormContext<PageInputSchema>();
     const state = useContextState();
     const dispatch = useContextDispatch();
     return (
-        <div className="mx-2 sm:mx-4 my-2 sm:my-3">
+        <div className="flex min-h-0 flex-1 flex-col overflow-y-auto px-4 py-2">
             <Controller
                 name="title"
                 control={control}
                 render={({ field, fieldState }) => {
                     return (
-                        <Field>
+                        <Field className="shrink-0">
                             <FieldLabel className="sr-only">Title</FieldLabel>
                             <Textarea
                                 placeholder="Untitled"
@@ -64,7 +65,7 @@ export function PageBody() {
                 control={control}
                 render={({ field, fieldState }) => {
                     return (
-                        <Field>
+                        <Field className="shrink-0">
                             <FieldLabel className="sr-only">Page Path</FieldLabel>
                             <InputGroup
                                 className={cn(
@@ -102,6 +103,9 @@ export function PageBody() {
                     )
                 }}
             />
+            <Editor.Root className="mt-4 flex flex-1 flex-col mb-8">
+                <Editor.Body />
+            </Editor.Root>
             <SeoPanel
                 open={state.seoOpen}
                 onOpenChange={() => dispatch({ type: "setSeoOpen", seoOpen: false })}

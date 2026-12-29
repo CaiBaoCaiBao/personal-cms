@@ -6,7 +6,7 @@ export default function Provider({
     children: React.ReactNode
 }) {
     return (
-        <SidebarProvider>
+        <SidebarProvider className="h-screen">
             {children}
         </SidebarProvider>
     )
