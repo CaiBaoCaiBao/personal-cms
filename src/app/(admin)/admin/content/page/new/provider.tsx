@@ -23,6 +23,8 @@ import {
 } from "@/schema/content/page.schema";
 import { cn } from "@/lib/utils";
 import { LANG } from "@/constant/globals.constant";
+import { PageMutation } from "@/lib/mutation/page.mutation";
+import { useMutation } from "@tanstack/react-query";
 
 const initialState: ContextState = {
     status: "draft",
@@ -47,6 +49,7 @@ export default function Provider({
     onSubmit: (status: "draft" | "published") => void;
 }) {
     const [sstate, dispatch] = useReducer(reducer, initialState);
+    const mutation = useMutation(PageMutation.new());
     const form = useForm<PageInputSchema>({
         resolver: zodResolver(pageSchema),
         defaultValues: {
@@ -66,7 +69,7 @@ export default function Provider({
         form.setValue("status", status);
         dispatch({ type: "setStatus", status });
         void form.handleSubmit(async (data) => {
-            console.log(data);
+            mutation.mutate(data);
         }, (formError) => {
             const hasPageError = Boolean(formError.title || formError.htmlBody);
             if (hasPageError) {
@@ -75,7 +78,7 @@ export default function Provider({
         })();
     }, [form, dispatch]);
 
-    const actions = useMemo(() => ({
+    const actions:ContextActions = useMemo(() => ({
         handleDraft: () => submit("draft"),
         handlePublish: () => submit("published"),
     }), [submit]);
