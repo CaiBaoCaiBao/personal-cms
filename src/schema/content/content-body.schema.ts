@@ -19,11 +19,18 @@ const tipTapNodeSchema: z.ZodType<JSONContent> = z.lazy(() =>
     }),
 );
 
+function hasVisibleHtmlText(html: string) {
+    return html
+        .replace(/<[^>]*>/g, " ")
+        .replace(/&nbsp;/gi, " ")
+        .trim().length > 0;
+}
+
 export function buildContentBodySchema(status: ContentStatus) {
     return z.object({
         htmlBody: status === "draft"
             ? z.string()
-            : z.string().min(1, "发布的正文不能为空"),
+            : z.string().refine(hasVisibleHtmlText, "发布的正文不能为空"),
         jsonBody: tipTapNodeSchema,
     });
 };

@@ -3,10 +3,11 @@ import { AppHeaderSlot } from "@/components/app-header";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft, Save, Send } from "lucide-react";
 import Link from "next/link";
-import { useContextDispatch } from "./context";
+import { useContextDispatch, useContextActions } from "./context";
 
 export function PageHeader() {
     const dispatch = useContextDispatch();
+    const actions = useContextActions();
     return (
         <AppHeaderSlot className="flex items-center justify-between">
             <div className="flex items-center gap-2">
@@ -21,7 +22,7 @@ export function PageHeader() {
                 </Button>
             </div>
             <div className="flex items-center gap-2">
-                <Button size="sm" variant="ghost">
+                <Button size="sm" variant="ghost" onClick={actions.handleDraft}>
                     <Save />
                     <span className="sr-only sm:not-sr-only">Save Draft</span>
                 </Button>

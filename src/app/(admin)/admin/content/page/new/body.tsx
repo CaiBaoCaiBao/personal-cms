@@ -28,7 +28,7 @@ import { SeoPanel } from "./seo-panel";
 import Editor from "@/components/editor";
 
 export function PageBody() {
-    const { control, } = useFormContext<PageInputSchema>();
+    const { control, setValue } = useFormContext<PageInputSchema>();
     const state = useContextState();
     const dispatch = useContextDispatch();
     return (
@@ -99,13 +99,50 @@ export function PageBody() {
                                     }}
                                 />
                             </InputGroup>
+                            {fieldState.error?.message && (
+                                <FieldError errors={[
+                                    { message: fieldState.error.message }
+                                ]} />
+                            )}
                         </Field>
                     )
                 }}
             />
-            <Editor.Root className="mt-4 flex flex-1 flex-col mb-8">
-                <Editor.Body />
-            </Editor.Root>
+            <Controller
+                name="htmlBody"
+                control={control}
+                render={({ field, fieldState }) => {
+                    return (
+                        <Field
+                            className="mt-4 mb-8 flex min-h-0 flex-1 flex-col"
+                            data-invalid={fieldState.invalid || undefined}
+                        >
+                            <FieldLabel className="sr-only">Body</FieldLabel>
+                            <Editor.Root
+                                className="flex min-h-0 flex-1 flex-col"
+                                onUpdate={(html, json) => {
+                                    field.onChange(html);
+                                    setValue("jsonBody", json, {
+                                        shouldDirty: true,
+                                        shouldValidate: true,
+                                    });
+                                    dispatch({ type: "setDirty", dirty: true });
+                                }}
+                            >
+                                <Editor.Body
+                                    id="page-html-body"
+                                    aria-invalid={fieldState.invalid || undefined}
+                                />
+                            </Editor.Root>
+                            {fieldState.error?.message && (
+                                <FieldError errors={[
+                                    { message: fieldState.error.message }
+                                ]} />
+                            )}
+                        </Field>
+                    )
+                }}
+            />
             <SeoPanel
                 open={state.seoOpen}
                 onOpenChange={() => dispatch({ type: "setSeoOpen", seoOpen: false })}

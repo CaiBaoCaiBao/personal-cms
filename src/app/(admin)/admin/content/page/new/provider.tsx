@@ -12,19 +12,22 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import {
     PageContextState,
     PageContextDispatch,
+    PageContextActions,
     type ContextState,
     type ContextDispatch,
+    type ContextActions,
 } from "./context";
 import {
     PageInputSchema,
     pageSchema
 } from "@/schema/content/page.schema";
 import { cn } from "@/lib/utils";
+import { LANG } from "@/constant/globals.constant";
 
 const initialState: ContextState = {
     status: "draft",
     seoOpen: false,
-    dirty: false
+    dirty: false,
 }
 
 function reducer(state: ContextState, dispatch: ContextDispatch): ContextState {
@@ -40,13 +43,16 @@ export default function Provider({
     className,
     children,
     ...props
-}: React.ComponentProps<"div">) {
+}: React.ComponentProps<"div"> & {
+    onSubmit: (status: "draft" | "published") => void;
+}) {
     const [sstate, dispatch] = useReducer(reducer, initialState);
     const form = useForm<PageInputSchema>({
         resolver: zodResolver(pageSchema),
         defaultValues: {
             title: "",
             status: "draft",
+            locale: LANG[0],
             seoTitle: "",
             path: "",
             description: "",
@@ -55,13 +61,35 @@ export default function Provider({
             type: "page",
         }
     })
+
+    const submit = useCallback((status: "draft" | "published") => {
+        form.setValue("status", status);
+        dispatch({ type: "setStatus", status });
+        void form.handleSubmit(async (data) => {
+            console.log(data);
+        }, (formError) => {
+            const hasPageError = Boolean(formError.title || formError.htmlBody);
+            if (hasPageError) {
+                dispatch({ type: "setSeoOpen", seoOpen: false });
+            }
+        })();
+    }, [form, dispatch]);
+
+    const actions = useMemo(() => ({
+        handleDraft: () => submit("draft"),
+        handlePublish: () => submit("published"),
+    }), [submit]);
+
+
     return (
         <FormProvider {...form}>
             <PageContextDispatch.Provider value={dispatch}>
                 <PageContextState.Provider value={sstate}>
-                    <div className={cn(className)}>
-                        {children}
-                    </div>
+                    <PageContextActions.Provider value={actions}>
+                        <div className={cn(className)} {...props}>
+                            {children}
+                        </div>
+                    </PageContextActions.Provider>
                 </PageContextState.Provider>
             </PageContextDispatch.Provider>
         </FormProvider>

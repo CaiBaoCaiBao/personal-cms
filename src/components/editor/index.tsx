@@ -7,6 +7,7 @@ import {
     useEditor
 } from "@tiptap/react";
 import { cn } from "@/lib/utils";
+import { useRef } from "react";
 
 import "./editor.css";
 
@@ -27,6 +28,9 @@ function EditorRoot(props: EditorRootProps) {
         onUpdate,
     } = props;
 
+    const onUpdateRef = useRef(onUpdate);
+    onUpdateRef.current = onUpdate;
+
     const editor = useEditor({
         extensions: extensions({}),
         content: content,
@@ -35,6 +39,7 @@ function EditorRoot(props: EditorRootProps) {
         onUpdate: ({ editor }) => {
             const html = editor.getHTML();
             const json = editor.getJSON();
+            onUpdateRef.current?.(html,json);
         },
         editorProps: {
             attributes: {

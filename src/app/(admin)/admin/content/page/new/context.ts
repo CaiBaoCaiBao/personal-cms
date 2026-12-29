@@ -16,8 +16,14 @@ export type ContextDispatch =
     | { type: "setSeoOpen"; seoOpen: boolean }
     | { type: "setDirty"; dirty: boolean };
 
+export type ContextActions = {
+    handleDraft: () => void;
+    handlePublish: () => void;
+}
+
 export const PageContextState = createContext<ContextState | null>(null);
 export const PageContextDispatch = createContext<Dispatch<ContextDispatch> | null>(null);
+export const PageContextActions = createContext<ContextActions | null>(null);
 
 export function useContextState() {
     const ctx = useContext(PageContextState);
@@ -28,5 +34,11 @@ export function useContextState() {
 export function useContextDispatch() {
     const ctx = useContext(PageContextDispatch);
     if (!ctx) throw new Error("useContextDispatch must be used within a ContextProvider");
+    return ctx;
+}
+
+export function useContextActions() {
+    const ctx = useContext(PageContextActions);
+    if (!ctx) throw new Error("useContextActions must be used within a ContextProvider");
     return ctx;
 }

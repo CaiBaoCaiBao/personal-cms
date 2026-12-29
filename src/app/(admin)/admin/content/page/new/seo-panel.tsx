@@ -20,6 +20,7 @@ import {
 } from "@/components/ui/drawer";
 import { Button } from "@/components/ui/button";
 import { SeoForm } from "./seo-form";
+import { useContextActions } from "./context";
 
 interface Props {
     open: boolean;
@@ -30,7 +31,7 @@ export function SeoPanel({
     open, onOpenChange
 }: Props) {
     const isMobile = useIsMobile();
-
+    const actions = useContextActions();
     if (!isMobile) {
         return (
             <Dialog open={open} onOpenChange={onOpenChange}>
@@ -55,7 +56,7 @@ export function SeoPanel({
                                 Cancel
                             </Button>
                         } />
-                        <Button size="sm">Save</Button>
+                        <Button size="sm" onClick={actions.handlePublish}>Save</Button>
                     </DialogFooter>
                 </DialogContent>
             </Dialog>
@@ -81,7 +82,7 @@ export function SeoPanel({
                             Cancel
                         </Button>
                     } />
-                    <Button size="sm">Save</Button>
+                    <Button size="sm" onClick={actions.handlePublish}>Save</Button>
                 </DrawerFooter>
             </DrawerContent>
         </Drawer>
